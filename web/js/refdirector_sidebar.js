@@ -74,7 +74,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.1.0";
+  const FRONTEND_VERSION = "1.1.1";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -140,7 +140,7 @@ function renderRefDirectorPanel(container) {
   root.innerHTML = `
     <!-- Compact Top Header -->
     <div class="rd-header">
-      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.1.0</span></div>
+      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.1.1</span></div>
       <div class="rd-btn-row" style="gap:4px;">
         <span class="rd-pill rd-pill-slot" data-role="provider-pill" data-act="open-settings-pill" style="cursor:pointer;">检测 API...</span>
         <button class="rd-btn rd-btn-sm" data-act="settings" data-role="settings-toggle-btn">⚙️ 设置 ▾</button>

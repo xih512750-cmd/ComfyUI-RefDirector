@@ -204,6 +204,8 @@ def call_vlm_with_images(
     model = str(pdict.get("model") or "").strip()
     api_key = str(pdict.get("api_key") or "").strip()
     eff_tm = str(thinking_mode if thinking_mode is not None else cfg.get("thinking_mode", "high")).strip().lower()
+    if eff_tm not in ("high", "low", "disabled"):
+        eff_tm = "high"
 
     if not api_base or not model:
         raise RuntimeError(f"视觉模型配置不完整（服务商: {pid}），请检查 API Base URL 与模型名。")
@@ -212,69 +214,143 @@ def call_vlm_with_images(
 
     enc_imgs = [_encode_image_b64(im, max_side=image_max_side, quality=image_quality) for im in (images or [])]
 
+    is_local = _is_localhost_url(api_base)
+    is_cn_dom = _is_cn_direct_host(api_base)
+    explicit_proxy = rd_config.get_requests_proxies(cfg)
+    req_timeout = (15, max(25, int(timeout)))
+
+    def _post_with_retry(target_url: str, body: Dict[str, Any], hdrs: Dict[str, str]) -> requests.Response:
+        last_exc: Optional[Exception] = None
+        for attempt in range(2):
+            sess = requests.Session()
+            try:
+                if is_local:
+                    sess.trust_env = False
+                    proxies = None
+                elif is_cn_dom and explicit_proxy is None:
+                    sess.trust_env = (attempt == 1)
+                    proxies = None
+                else:
+                    proxies = explicit_proxy
+                r = sess.post(target_url, headers=hdrs, json=body, timeout=req_timeout, proxies=proxies)
+                if r.status_code in (429, 502, 503, 504) and attempt == 0:
+                    time.sleep(1.5)
+                    continue
+                return r
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as exc:
+                last_exc = exc
+                if attempt == 0:
+                    time.sleep(1.0)
+                    continue
+                if isinstance(exc, requests.exceptions.Timeout):
+                    raise RuntimeError(f"接口响应超时（>{req_timeout[1]}s，请稍后重试或切换模型）。") from exc
+                raise
+            finally:
+                sess.close()
+        assert last_exc is not None
+        raise last_exc
+
     if proto == "ollama":
         url = f"{api_base}/api/chat" if not api_base.endswith("/api/chat") else api_base
         msg_obj: Dict[str, Any] = {"role": "user", "content": prompt_text}
         if enc_imgs:
             msg_obj["images"] = [b64 for b64, _ in enc_imgs]
-        payload = {"model": model, "stream": False, "messages": [msg_obj]}
-        headers = {"Content-Type": "application/json", "User-Agent": _HTTP_UA}
-    else:
-        url = api_base if api_base.endswith("/chat/completions") else f"{api_base}/chat/completions"
-        if enc_imgs:
-            content_parts: List[Dict[str, Any]] = [{"type": "text", "text": prompt_text}]
-            for b64, mime in enc_imgs:
-                content_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
-            user_content: Any = content_parts
-        else:
-            user_content = prompt_text
-        payload = {
-            "model": model,
-            "messages": [{"role": "user", "content": user_content}],
-            "max_tokens": int(max_tokens),
-            "temperature": 0.45,
-        }
-        if "deepseek" in model.lower() and eff_tm in ("high", "low", "disabled"):
-            if eff_tm == "disabled":
-                payload["thinking"] = {"type": "disabled"}
-            else:
-                payload["thinking"] = {"type": "enabled"}
+        payload: Dict[str, Any] = {"model": model, "stream": False, "messages": [msg_obj]}
         headers = {"Content-Type": "application/json", "User-Agent": _HTTP_UA}
         if api_key:
             headers["Authorization"] = f"Bearer {api_key}"
+        resp = _post_with_retry(url, payload, headers)
+        if resp.status_code >= 400:
+            raise RuntimeError(f"Ollama HTTP {resp.status_code}: {sanitize_error_msg(resp.text[:280])}")
+        data = resp.json()
+        _record_usage(data)
+        return str((data.get("message") or {}).get("content") or "").strip()
 
-    last_err: Optional[Exception] = None
-    for proxies in _build_proxy_candidates(url, cfg):
-        try:
-            resp = requests.post(url, headers=headers, json=payload, timeout=timeout, proxies=proxies)
-            if resp.status_code >= 400:
-                snippet = sanitize_error_msg(resp.text[:260])
-                # Retry once without `thinking` field if endpoint rejects custom field
-                if resp.status_code == 400 and "thinking" in payload:
-                    p2 = dict(payload)
-                    p2.pop("thinking", None)
-                    resp2 = requests.post(url, headers=headers, json=p2, timeout=timeout, proxies=proxies)
-                    if resp2.status_code < 400:
-                        resp = resp2
-                    else:
-                        raise RuntimeError(f"HTTP {resp2.status_code}: {sanitize_error_msg(resp2.text[:260])}")
-                else:
-                    raise RuntimeError(f"HTTP {resp.status_code}: {snippet}")
-            data = resp.json()
-            if proto == "ollama":
-                _record_usage(data)
-                return str((data.get("message") or {}).get("content") or "").strip()
-            _record_usage(data.get("usage"))
-            choices = data.get("choices") or []
-            if not choices:
-                raise RuntimeError("模型返回 choices 为空")
-            msg = choices[0].get("message") or {}
-            txt = str(msg.get("content") or "").strip()
-            return txt
-        except Exception as e:
-            last_err = e
-            continue
-    raise RuntimeError(sanitize_error_msg(str(last_err or "API 请求失败")))
+    url = api_base if api_base.endswith("/chat/completions") else f"{api_base}/chat/completions"
+    if enc_imgs:
+        content_parts: List[Dict[str, Any]] = [{"type": "text", "text": prompt_text}]
+        for b64, mime in enc_imgs:
+            content_parts.append({"type": "image_url", "image_url": {"url": f"data:{mime};base64,{b64}"}})
+        user_content: Any = content_parts
+    else:
+        user_content = prompt_text
+
+    payload = {
+        "model": model,
+        "messages": [{"role": "user", "content": user_content}],
+        "max_tokens": int(max_tokens),
+    }
+    low_model = model.lower()
+    low_base = api_base.lower()
+    is_deepseek = ("deepseek" in low_model) or ("deepseek.com" in low_base)
+    is_gemini = ("gemini" in low_model) or ("generativelanguage.googleapis.com" in low_base)
+
+    # Allocate generous max_tokens when thinking is enabled so reasoning tokens never starve final JSON content!
+    if is_deepseek:
+        if eff_tm == "disabled":
+            payload["thinking"] = {"type": "disabled"}
+            payload["temperature"] = 0.45
+        else:
+            payload["thinking"] = {"type": "enabled"}
+            payload["reasoning_effort"] = eff_tm
+            payload["max_tokens"] = max(int(max_tokens), 8192 if eff_tm == "high" else 4096)
+    elif is_gemini:
+        payload["temperature"] = 0.45
+        if eff_tm == "disabled":
+            payload["reasoning_effort"] = "none"
+        else:
+            payload["reasoning_effort"] = eff_tm
+            payload["max_tokens"] = max(int(max_tokens), 8192 if eff_tm == "high" else 4096)
+    else:
+        payload["temperature"] = 0.45
+
+    headers = {"Content-Type": "application/json", "User-Agent": _HTTP_UA}
+    if api_key:
+        headers["Authorization"] = f"Bearer {api_key}"
+
+    def _extract_choice_text(resp_json: Dict[str, Any]) -> Tuple[str, str]:
+        _record_usage(resp_json.get("usage"))
+        choices = resp_json.get("choices") or []
+        if not choices:
+            raise RuntimeError("模型返回 choices 为空")
+        msg = choices[0].get("message") or {}
+        content = msg.get("content")
+        if isinstance(content, list):
+            content = "".join(str(p.get("text") or "") for p in content if isinstance(p, dict))
+        txt = str(content or "").strip()
+        reasoning = str(msg.get("reasoning_content") or "").strip()
+        return txt, reasoning
+
+    resp = _post_with_retry(url, payload, headers)
+    if resp.status_code == 400 and ("thinking" in payload or "reasoning_effort" in payload):
+        p2 = dict(payload)
+        p2.pop("thinking", None)
+        p2.pop("reasoning_effort", None)
+        p2["max_tokens"] = max(int(p2.get("max_tokens", 2048)), 4096)
+        resp = _post_with_retry(url, p2, headers)
+
+    if resp.status_code >= 400:
+        raise RuntimeError(f"HTTP {resp.status_code}: {sanitize_error_msg(resp.text[:320])}")
+
+    txt, reasoning = _extract_choice_text(resp.json())
+    # If thinking budget starved visible content, automatically retry ONCE with thinking disabled so user never gets empty output!
+    if not txt and (is_deepseek or is_gemini) and eff_tm != "disabled":
+        p_fast = {
+            "model": model,
+            "messages": [{"role": "user", "content": user_content}],
+            "max_tokens": max(int(max_tokens), 3072),
+            "temperature": 0.45,
+        }
+        if is_deepseek:
+            p_fast["thinking"] = {"type": "disabled"}
+        elif is_gemini:
+            p_fast["reasoning_effort"] = "none"
+        resp_fast = _post_with_retry(url, p_fast, headers)
+        if resp_fast.status_code < 400:
+            txt_fast, _ = _extract_choice_text(resp_fast.json())
+            if txt_fast:
+                return txt_fast
+    return txt or reasoning
 
 
 def test_provider_connection(

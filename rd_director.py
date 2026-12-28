@@ -22,6 +22,7 @@ Core Capabilities:
 
 from __future__ import annotations
 
+import json
 import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -671,18 +672,39 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             vlm_prompt,
             images,
             provider_override=provider_override,
-            max_tokens=2048,
+            max_tokens=4096,
             timeout=95,
             thinking_mode=tm,
         )
         parsed = rd_vlm.extract_json_from_text(raw)
         blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
+        if not blocks_raw and isinstance(parsed, dict):
+            # Support flat JSON keys if a model omitted the nested `blocks` wrapper
+            blocks_raw = {
+                "global_guard": parsed.get("global_guard") or "",
+                "subject_expression": parsed.get("subject_expression") or "",
+                "environment_props": parsed.get("environment_props") or "",
+            }
+        # Regex salvage if JSON was truncated mid-stream
+        if not any(str(blocks_raw.get(k) or "").strip() for k in ("global_guard", "subject_expression", "environment_props")) and raw:
+            for k in ("global_guard", "subject_expression", "environment_props"):
+                m_k = re.search(rf'"{k}"\s*:\s*"((?:\\.|[^"\\])*)"', raw, flags=re.S)
+                if m_k:
+                    try:
+                        blocks_raw[k] = json.loads(f'"{m_k.group(1)}"')
+                    except Exception:
+                        blocks_raw[k] = m_k.group(1)
+
         b_global = _strip_director_dirty_syntax(str(blocks_raw.get("global_guard") or ""), is_zero_neg=is_zero_neg)
         b_subj = _strip_director_dirty_syntax(str(blocks_raw.get("subject_expression") or ""), is_zero_neg=is_zero_neg)
         b_env = _strip_director_dirty_syntax(str(blocks_raw.get("environment_props") or ""), is_zero_neg=is_zero_neg)
 
         pieces = [p for p in (b_global, b_subj, b_env) if p]
-        final_prompt = ", ".join(pieces) if pieces else _strip_director_dirty_syntax(raw, is_zero_neg=is_zero_neg)
+        if pieces:
+            final_prompt = ", ".join(pieces)
+        else:
+            fallback_flat = str(parsed.get("final_prompt") or parsed.get("prompt") or "").strip()
+            final_prompt = _strip_director_dirty_syntax(fallback_flat or raw, is_zero_neg=is_zero_neg)
         if not final_prompt:
             raise ValueError("视觉导演未能生成有效提示词，请重试。")
 

@@ -5,6 +5,12 @@
 
 # 📋 更新日志（Changelog）
 
+## v1.1.1（2026-12-29）— 热修：彻底修复 DeepSeek / Gemini 思考模型生成提示词返回空文本的问题
+- **🐛 根治「视觉导演未能生成有效提示词，请重试」报错（`rd_vlm.py` / `rd_director.py`）**：
+  - 对齐 DeepSeek (`deepseek-flash`) 与 Gemini 2.5/3 思考模型调用规范：开启思考时正确传递 `reasoning_effort` 并将 `max_tokens` 自动提至 `4096`（轻度）/ `8192`（高度），彻底避免思考链耗尽 `2048` 额度导致正文 `content` 为空；
+  - 新增 **空正文自动兜底重试**：若思考链仍耗尽输出额度，自动以关闭思考快速补跑一次，保障 100% 稳定返回；
+  - 补齐国内 API 直连优先（`trust_env=False` 防代理卡顿）、列表型 `content` 解析及流式截断 JSON 容错提取。
+
 ## v1.1.0（2026-12-29）— Tela 式四步在线发散工作台重构 · 角色库空列表修复 · 微表情 LoRA 智能检测 · 自动跟随画布比例
 - **🐛 修复内置角色库显示为空的 Bug**：补齐 `/refdirector/builtin_characters` 的 `ok: True` 返回字段，并修复大屏画廊向导演台传递角色时的 `selectedBuiltinId` 匹配问题。
 - **🎬 重构为 Tela 式四步向导大工作台（大白话低门槛）**：
