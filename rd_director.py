@@ -30,8 +30,9 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 from PIL import Image
 
 try:
-    from . import rd_config, rd_gallery, rd_vlm
+    from . import rd_characters, rd_config, rd_gallery, rd_vlm
 except ImportError:
+    import rd_characters  # type: ignore
     import rd_config  # type: ignore
     import rd_gallery  # type: ignore
     import rd_vlm  # type: ignore
@@ -110,7 +111,23 @@ _ZERO_NO_PAREN_RE = re.compile(
     re.IGNORECASE,
 )
 _BRIGHT_LORE_HINT_RE = re.compile(
-    r"(?:元气|活泼|开朗|阳光|明朗|搞怪|俏皮|治愈|甜美|灿烂|活力|欢快|可爱|cheerful|energetic|sunny|playful|bright|lively|bubbly|warm)",
+    r"(?:元气|活泼|开朗|阳光|明朗|搞怪|俏皮|治愈|甜美|灿烂|活力|欢快|可爱|午后|咖啡|日系|晴天|白天|日常|约会|"
+    r"cheerful|energetic|sunny|playful|bright|lively|bubbly|warm|afternoon|cafe|daylight|sunlit)",
+    re.IGNORECASE,
+)
+_DARK_SCENE_HINT_RE = re.compile(
+    r"(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro)",
+    re.IGNORECASE,
+)
+_DARK_STYLE_TRIGGER_RE = re.compile(
+    r"(?:chiaroscuro|tenebrism|caravaggio|rembrandt|drkm4ge|dark[_ -]?mood|dark[_ -]?style|noir|gothic|gloomy|abyss|baroque)",
+    re.IGNORECASE,
+)
+_ABSTRACT_CHAR_CLICHE_RE = re.compile(
+    r"(?:(?:keeping|maintaining|preserving|retaining|with)\s+(?:her|his|their)\s+"
+    r"(?:recognizable|signature|iconic|distinctive|familiar|original)\s+"
+    r"(?:character\s+)?(?:facial\s+structure|hair\s+silhouette|appearance|look|features|design|proportions)"
+    r"(?:\s+and\s+(?:recognizable|signature|iconic|distinctive|familiar|original)?\s*(?:hair\s+silhouette|facial\s+structure|features|appearance|hairstyle))?)",
     re.IGNORECASE,
 )
 
@@ -206,6 +223,7 @@ def audit_lora_conflicts(
     *,
     gen_mode: str = "diverge",
     break_outfit: Optional[bool] = None,
+    direction: str = "daily_candid",
     mood_override: str = "auto",
     strip_outfit: bool = False,
     has_custom_outfit: bool = False,
@@ -279,18 +297,21 @@ def audit_lora_conflicts(
                 })
 
     wants_bright = mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy") or (
-        mode_norm == "diverge" and mood_norm == "auto" and bool(_BRIGHT_LORE_HINT_RE.search(lore_hint or ""))
+        mode_norm == "diverge"
+        and mood_norm == "auto"
+        and not _DARK_SCENE_HINT_RE.search(lore_hint or "")
+        and (str(direction or "").lower() in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(lore_hint or "")))
     )
     if wants_bright:
-        dark_cap = 0.22 if mood_norm == "bright_energetic" else 0.26
+        dark_cap = 0.18 if mood_norm in ("bright_energetic", "gentle_healing") else 0.22
         for dk in [x for x in enabled if x["role"] == "dark_contrast"]:
-            if dk["weight"] > 0.35:
+            if dk["weight"] > 0.25:
                 warnings.append({
                     "id": f"dark_mood_clash:{dk['filename']}",
                     "kind": "dark_mood_clash",
                     "severity": "warn",
-                    "title": f"明亮/柔光目标下暗调 LoRA 偏高（{dk['weight']:.2f}）",
-                    "detail": f"《{dk['display_name']}》会压暗肤色与整体明度，与当前明亮/治愈基调冲突；建议降至 {dark_cap:.2f}。",
+                    "title": f"明亮/日常场景下暗调 LoRA 偏高（{dk['weight']:.2f}）",
+                    "detail": f"《{dk['display_name']}》易把浅色/银白发染成青蓝偏暗，建议降至 {dark_cap:.2f}（生成提示词时已自动清洗其暗调触发词）。",
                     "source": dk["source"],
                     "lora_key": dk["rel_path"] or dk["filename"],
                     "lora_name": dk["display_name"],
@@ -319,7 +340,27 @@ def audit_lora_conflicts(
     style_items = [x for x in enabled if x["role"] in ("style", "dark_contrast")]
     style_sum = round(sum(x["weight"] for x in style_items), 2)
     cap_lim = max(1.0, float(max_total_style_weight or 3.5))
-    if style_items and style_sum > cap_lim + 0.05:
+    # Patch 4: Style-Overpowering-Character Face Shield!
+    if char_loras and style_items:
+        primary_char_w = max(x["weight"] for x in char_loras)
+        face_cap = round(min(cap_lim, max(1.55, primary_char_w * 2.20)), 2)
+        if style_sum > face_cap + 0.08:
+            ratio = round(face_cap / style_sum, 3)
+            warnings.append({
+                "id": "style_overpower_char",
+                "kind": "style_overpower_char",
+                "severity": "warn",
+                "title": f"画风总权重碾压角色（画风 {style_sum:.2f} vs 角色 {primary_char_w:.2f}）",
+                "detail": f"当前 {len(style_items)} 款风格 LoRA 总和达角色的 {style_sum / max(0.1, primary_char_w):.1f} 倍，极易把角色洗成路人脸或染偏发色！建议一键按 {int(round(ratio * 100))}% 等比收敛至 {face_cap:.2f} 护脸。",
+                "source": "style_all",
+                "lora_key": "__ALL_STYLE__",
+                "lora_name": "全部画风 LoRA",
+                "current_weight": style_sum,
+                "suggested_weight": face_cap,
+                "scale_ratio": ratio,
+                "action": "scale_down",
+            })
+    elif style_items and style_sum > cap_lim + 0.05:
         ratio = round(cap_lim / style_sum, 3)
         warnings.append({
             "id": "total_weight_high",
@@ -350,6 +391,7 @@ def audit_lora_conflicts(
 def _strip_director_dirty_syntax(text: str, *, is_zero_neg: bool = True) -> str:
     s = _clean_prompt_output(text)
     s = _DIRECTOR_BRACKET_LABEL_RE.sub("", s)
+    s = _ABSTRACT_CHAR_CLICHE_RE.sub("", s)
     s = re.sub(r"\s*\n+\s*", ", ", s)
     if is_zero_neg:
         s = _ZERO_NO_PAREN_RE.sub("", s)
@@ -402,12 +444,14 @@ DIRECTOR_DIRECTION_GUIDES: Dict[str, Dict[str, str]] = {
 def generate_director_prompt(
     *,
     reference_image: Optional[Image.Image] = None,
+    char_ref_image: Optional[Image.Image] = None,
     gallery_card: Optional[Dict[str, Any]] = None,
     gen_mode: str = "diverge",
     break_outfit: Optional[bool] = None,
     direction: str = "daily_candid",
     custom_direction: str = "",
     theme_tag: str = "",
+    use_character_lore: bool = True,
     enhance_micro_expression: bool = False,
     avoid_scenarios: Sequence[str] = (),
     mood_override: str = "auto",
@@ -477,10 +521,12 @@ def generate_director_prompt(
     char_name = str(cinfo.get("name_zh") or cinfo.get("name_en") or "").strip()
     char_name_en = str(cinfo.get("name_en") or "").strip()
     char_franchise = str(cinfo.get("franchise") or "").strip()
-    char_triggers = str(cinfo.get("trigger_words") or "").strip()
+    char_triggers_raw = str(cinfo.get("trigger_words") or "").strip()
     char_invariants = str(cinfo.get("visual_invariants") or cinfo.get("identity_anchor") or "").strip()
     char_hair_eye = str(cinfo.get("hair_eye_lock") or "").strip()
+    char_age_body = str(cinfo.get("age_body_lock") or "").strip()
     char_outfit = str(cinfo.get("canonical_outfit") or "").strip()
+    char_ooc_taboos = str(cinfo.get("ooc_taboos") or "").strip()
     lore_hint = str(cinfo.get("lore_hint") or "").strip()
     custom_dir_clean = str(custom_direction or "").strip()
     theme_clean = str(theme_tag or "").strip()
@@ -499,10 +545,72 @@ def generate_director_prompt(
             "error": "请先在第 1 步确认画风底子或在第 2 步选定角色后再开始发散生成。",
         }
 
+    # Locate active character LoRA rel_path for automatic 4-tier visual grounding!
+    char_lora_rel = str(cinfo.get("rel_path") or "").strip()
+    if not char_lora_rel:
+        for raw in merged_loras:
+            if isinstance(raw, dict) and raw.get("checked") is not False and raw.get("on") is not False:
+                if _classify_lora_role(raw) == "character":
+                    char_lora_rel = str(raw.get("rel_path") or raw.get("filename") or "").strip()
+                    if not char_name:
+                        char_name = str(raw.get("display_name") or raw.get("filename") or "").strip()
+                    break
+
+    # Patch 1: Load cached / built-in profile OR auto-fetch character preview image(s) on first run!
+    cached_prof = rd_characters.load_cached_char_profile(rel_path=char_lora_rel, name=char_name) if (char_lora_rel or char_name) else None
+    bc_match = None
+    if not cached_prof and (char_name or char_name_en):
+        bc_match = rd_characters.match_builtin_character(char_name or char_name_en, char_name_en or char_name)
+
+    if cached_prof:
+        if not char_invariants:
+            char_invariants = str(cached_prof.get("visual_invariants") or "").strip()
+        if not char_age_body:
+            char_age_body = str(cached_prof.get("age_body_lock") or "").strip()
+        if not char_franchise:
+            char_franchise = str(cached_prof.get("franchise") or "").strip()
+        if not char_ooc_taboos:
+            char_ooc_taboos = str(cached_prof.get("ooc_taboos") or "").strip()
+        if cached_prof.get("lore_personality"):
+            cp_lore = str(cached_prof.get("lore_personality") or "").strip()
+            if cp_lore and cp_lore not in lore_hint:
+                lore_hint = f"{cp_lore}; {lore_hint}".strip("; ")
+    elif bc_match:
+        if not char_invariants:
+            char_invariants = str(bc_match.get("identity_anchor") or bc_match.get("hair_eye_lock") or "").strip()
+        if not char_franchise:
+            char_franchise = str(bc_match.get("franchise_zh") or bc_match.get("franchise_en") or "").strip()
+        if not char_outfit:
+            char_outfit = str(bc_match.get("canonical_outfit") or "").strip()
+
+    char_vision_imgs: List[Image.Image] = []
+    char_vision_source = "none"
+    if char_ref_image is not None:
+        char_vision_imgs = [char_ref_image]
+        char_vision_source = "user_upload"
+    elif char_lora_rel and (not char_invariants or not char_age_body):
+        # Zero-friction first-run grounding: grab 1-2 real preview images of this character LoRA directly!
+        char_vision_imgs, char_vision_source = rd_characters.resolve_character_lora_preview_images(
+            char_lora_rel, max_images=2, allow_network=True
+        )
+
+    # Zero-Hallucination Safety Gate: if user mounted an unknown character LoRA with NO profile AND NO image anywhere
+    if char_lora_rel and not char_invariants and not char_hair_eye and not char_vision_imgs and bc_match is None:
+        return {
+            "ok": False,
+            "final_prompt": "",
+            "needs_char_ref": True,
+            "error": (
+                f"未找到角色 LoRA《{char_name or char_lora_rel}》的本地或 C 站预览图；"
+                "为防 AI 靠英文文件名瞎编外貌与体型，请在第 2 步「贴一张角色图」或简写一句发色/发型/身高后再生成！"
+            ),
+        }
+
     conflict_audit = audit_lora_conflicts(
         merged_loras,
         gen_mode=mode_norm,
         break_outfit=eff_break_outfit,
+        direction=dir_key,
         mood_override=mood_norm,
         strip_outfit=bool(eff_break_outfit or strip_outfit or bool((custom_outfit or "").strip())),
         has_custom_outfit=bool((custom_outfit or "").strip()),
@@ -510,6 +618,7 @@ def generate_director_prompt(
         lore_hint=f"{lore_hint} {custom_dir_clean} {extra_instruction}",
     )
 
+    # Patch 2: Strictly separate CHARACTER triggers (go FIRST!) from STYLE triggers (go LAST + dark scrubbing!)
     _SKIP_GENERIC_TRIGS = {
         "comical_expression", "masterpiece", "best quality", "very aesthetic",
         "style", "lighting", "contrast", "shadows", "highlights", "dramatic",
@@ -520,29 +629,67 @@ def generate_director_prompt(
         "base_outfit", "alt_skin", "default_dress", "default_uniform",
     }
 
-    def _add_clean_trig(val: Any) -> None:
-        if len(all_trigs) >= 6:
-            return
+    combined_scene_hint = f"{custom_dir_clean} {extra_instruction} {lore_hint}"
+    is_bright_or_daytime = (
+        mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy")
+        or (
+            mood_norm == "auto"
+            and not _DARK_SCENE_HINT_RE.search(combined_scene_hint)
+            and (dir_key in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(combined_scene_hint)))
+        )
+    )
+
+    char_trigs_list: List[str] = []
+    style_trigs_list: List[str] = []
+    seen_char_t = set()
+    seen_style_t = set()
+    scrubbed_dark_triggers: List[str] = []
+
+    def _clean_trig_str(val: Any) -> str:
         if isinstance(val, dict):
             if val.get("metadata") and not (val.get("user") or val.get("civitai")):
-                return
+                return ""
             val = val.get("word") or val.get("text") or ""
         s = str(val or "").strip().strip(",")
         if not s or (s.startswith("{") and ("'word'" in s or '"word"' in s)) or "\n" in s:
-            return
+            return ""
         if len(s) > 48 or len(s.split()) > 5:
+            return ""
+        if s.lower() in _SKIP_GENERIC_TRIGS:
+            return ""
+        return s
+
+    def _add_char_trig(val: Any) -> None:
+        if len(char_trigs_list) >= 3:
+            return
+        s = _clean_trig_str(val)
+        if not s:
             return
         low = s.lower()
-        if low in _SKIP_GENERIC_TRIGS:
-            return
         if eff_break_outfit and low in _OUTFIT_ANCHOR_TRIGS:
             return
-        if low not in seen_t:
-            seen_t.add(low)
-            all_trigs.append(s)
+        norm_low = re.sub(r"[()\[\]]+", "", low)
+        if norm_low not in seen_char_t:
+            seen_char_t.add(norm_low)
+            char_trigs_list.append(s)
 
-    all_trigs: List[str] = []
-    seen_t = set()
+    def _add_style_trig(val: Any, is_dark_lora: bool = False) -> None:
+        if len(style_trigs_list) >= 4:
+            return
+        s = _clean_trig_str(val)
+        if not s:
+            return
+        low = s.lower()
+        # Patch 2: Never inject Caravaggio / tenebrism / chiaroscuro into bright/daytime/cafe scenes!
+        if is_bright_or_daytime and (is_dark_lora or _DARK_STYLE_TRIGGER_RE.search(s)):
+            if s not in scrubbed_dark_triggers:
+                scrubbed_dark_triggers.append(s)
+            return
+        norm_low = re.sub(r"[()\[\]]+", "", low)
+        if norm_low not in seen_style_t and norm_low not in seen_char_t:
+            seen_style_t.add(norm_low)
+            style_trigs_list.append(s)
+
     lora_lines: List[str] = []
     has_active_style_lora = False
     for raw in merged_loras:
@@ -558,30 +705,71 @@ def generate_director_prompt(
         lora_lines.append(f"- [{role}] {disp} (weight={w:.2f})")
         t_raw = raw.get("triggers") if isinstance(raw.get("triggers"), list) else re.split(r"[,;\n]+", str(raw.get("trigger_words") or raw.get("triggers") or ""))
         for t in t_raw:
-            _add_clean_trig(t)
-    for t in re.split(r"[,;\n]+", f"{card_trigs}, {char_triggers}"):
-        _add_clean_trig(t)
-    triggers_str = ", ".join(all_trigs)
+            if role == "character":
+                _add_char_trig(t)
+            elif role in ("style", "dark_contrast"):
+                _add_style_trig(t, is_dark_lora=(role == "dark_contrast"))
+    for t in re.split(r"[,;\n]+", char_triggers_raw):
+        _add_char_trig(t)
+    for t in re.split(r"[,;\n]+", card_trigs):
+        _add_style_trig(t, is_dark_lora=False)
 
+    char_triggers_str = ", ".join(char_trigs_list)
+    style_triggers_str = ", ".join(style_trigs_list)
+    all_protected_trigs = ", ".join(char_trigs_list + style_trigs_list)
+
+    # Build character & lore instructions (Patch 1 + Patch 3 + use_character_lore toggle!)
     char_lines: List[str] = []
     if char_name or char_name_en:
         label = f"{char_name} ({char_name_en})" if (char_name and char_name_en and char_name != char_name_en) else (char_name or char_name_en)
         if char_franchise:
             label += f" — from {char_franchise}"
         char_lines.append(f"- Target Character: {label}")
+    if char_triggers_str:
+        char_lines.append(f"- PRIMARY CHARACTER TRIGGER (MUST PLACE FIRST AT POSITION 0): {char_triggers_str}")
+    if char_age_body:
+        char_lines.append(f"- LOCKED AGE, HEIGHT & BODY PROPORTIONS (UNBREAKABLE): {char_age_body}")
     if char_invariants:
-        char_lines.append(f"- Locked Visual Invariants (MUST preserve exact hair/eyes/ears/horns/headgear): {char_invariants}")
+        char_lines.append(f"- LOCKED CONCRETE PHYSICAL APPEARANCE (MUST WRITE EXPLICITLY): {char_invariants}")
     elif char_hair_eye:
-        char_lines.append(f"- Locked Hair & Eyes: {char_hair_eye}")
+        char_lines.append(f"- LOCKED HAIR & EYES: {char_hair_eye}")
+    elif char_vision_imgs:
+        char_lines.append(
+            "- VISUAL GROUNDING FROM ATTACHED CHARACTER SHOWCASE IMAGE(S): Carefully inspect the attached character preview image(s) "
+            "and write EVERY concrete physical detail you actually see: exact hair color & highlights/streaks, exact hairstyle geometry "
+            "(e.g. low twin tails, short bob, long straight — DO NOT change it!), bang coverage (e.g. bangs covering one eye), "
+            "exact eye color/pupils, exact hairpins/horns/ears/tail shapes, AND her TRUE age & stature (e.g. petite ~140cm young teen girl vs tall adult woman)!"
+        )
+
     if custom_outfit.strip():
         char_lines.append(f"- Explicit Custom Outfit (MUST wear this): {custom_outfit.strip()}")
     elif eff_break_outfit:
-        char_lines.append("- WARDROBE CHOICE = BREAK ORIGINAL COSTUME (打破原皮换新穿搭): Do NOT use the character's default/canon battle uniform! Design a fresh, tasteful, character-fitting outfit matching the chosen creative direction.")
+        char_lines.append(
+            "- WARDROBE CHOICE = BREAK ORIGINAL COSTUME (打破原皮换新穿搭): Replace ONLY her clothing/shoes/accessories with a fresh outfit. "
+            "UNBREAKABLE RED LINE: NEVER change her hair color, hairstyle structure (e.g. keep low twin tails as low twin tails, NEVER retie into a side ponytail!), "
+            "bang coverage, signature hairpins/horns/ears, eye color, OR her true age & height/body proportions!"
+        )
     else:
-        canon_bit = f": {char_outfit}" if char_outfit else " (preserve the character's iconic original/canon outfit accurately without replacing it)"
+        canon_bit = f": {char_outfit}" if char_outfit else " (preserve the character's iconic original/canon outfit accurately)"
         char_lines.append(f"- WARDROBE CHOICE = KEEP ORIGINAL CANON OUTFIT (保留角色原皮服装){canon_bit}.")
-    if lore_hint:
-        char_lines.append(f"- Lore / Personality Hint: {lore_hint}")
+
+    if use_character_lore:
+        lore_rule_parts = [
+            "CHARACTER LORE, AGE & PERSONALITY ALIGNMENT ENABLED (关联角色背景、性格与年龄设定):",
+            "1) Before choosing clothing, pose, and props, strictly verify the character's REAL age/height, canon personality, and franchise world.",
+            "2) If the character is petite/young/teen (e.g. ~135-150cm), design youthful/playful/cozy age-appropriate clothes and everyday items — STRICTLY FORBID mature adult-woman tropes (NO slip dresses, NO thin leather waist belts, NO reading newspapers, NO wine glasses, NO office heels).",
+            "3) Avoid OOC actions that contradict her canon personality.",
+        ]
+        if lore_hint:
+            lore_rule_parts.append(f"4) Known personality/lore context: {lore_hint}")
+        if char_ooc_taboos:
+            lore_rule_parts.append(f"5) Explicit OOC taboos to AVOID: {char_ooc_taboos}")
+        char_lines.append("\n  ".join(lore_rule_parts))
+    else:
+        char_lines.append(
+            "- FREE DIVERGENCE MODE (未强制绑定背景性格): You may explore bold creative/AU scenarios freely, "
+            "while STILL strictly preserving concrete hair color/style/bangs/eyes/accessories and real age/height proportions!"
+        )
     char_block = "\n".join(char_lines) if char_lines else "- No fixed character named; design an appealing original subject matching the direction."
 
     audit_summary = (
@@ -614,7 +802,7 @@ def generate_director_prompt(
         anti_drift_rule = (
             "ANTI-DRIFT RULE FOR ZERO-NEGATIVE NATURAL-LANGUAGE MODELS (Krea 2 / Flux / MOSS / Z-Image):\n"
             "- NEVER use SD-style parenthesized negative clauses like `(ZERO ..., NO ...)` inside the positive prompt.\n"
-            "- Lock drift-prone anatomy & hands using POSITIVE affirmative phrasing (e.g. 'clean bare human ears', 'relaxed empty hands cradling a cup', 'single solo subject').\n"
+            "- Lock drift-prone anatomy, hair color & hands using POSITIVE affirmative phrasing.\n"
             "- Leave `negative_prompt_patch` as `[]`."
         )
     else:
@@ -628,7 +816,7 @@ def generate_director_prompt(
         lora_purify_rule = (
             "\n- LORA-FIRST ZERO-MEDIUM RULE (CRITICAL): Active style LoRAs control brushwork and medium! "
             "DO NOT write generic medium labels ('anime illustration', 'cel shading', 'watercolor', 'impasto', '2D anime style', 'oil painting'). "
-            "Describe lighting polarity, camera lens, depth of field, color temperature, surface materials, micro-expression, and story props — preserving active trigger words verbatim."
+            "Describe lighting polarity, camera lens, depth of field, color temperature, surface materials, micro-expression, and story props."
         )
 
     ar_rule = ""
@@ -637,15 +825,39 @@ def generate_director_prompt(
         dim_bit = f" ({canvas_width}x{canvas_height})" if (canvas_width > 0 and canvas_height > 0) else ""
         ar_rule = f"\n- ACTIVE WORKFLOW CANVAS ASPECT RATIO: {ar_desc}{dim_bit}. Compose naturally for this frame orientation so head and hands fit comfortably."
 
+    # Build explicit multi-image manifest so VLM never confuses character reference images vs style reference image!
+    images: List[Image.Image] = []
+    img_manifest_lines: List[str] = []
+    if char_vision_imgs:
+        for idx_ci, cim in enumerate(char_vision_imgs, start=1):
+            images.append(cim)
+            img_manifest_lines.append(
+                f"- Image {len(images)}: TARGET CHARACTER REFERENCE #{idx_ci} (study exact hair color/streaks, exact hairstyle, bang eye-coverage, eye color, hair ornaments/horns/ears, and true age/height/body proportions!)."
+            )
+    if eff_ref_img is not None:
+        images.append(eff_ref_img)
+        img_manifest_lines.append(
+            f"- Image {len(images)}: VISUAL STYLE REFERENCE ONLY (strip its original character completely; extract ONLY camera feel, lighting mood, and depth of field)."
+        )
+    img_manifest = (
+        "ATTACHED IMAGES:\n" + "\n".join(img_manifest_lines)
+        if img_manifest_lines
+        else "No reference images attached — rely strictly on the locked character invariants and mounted LoRA roles below."
+    )
+
     corridor_ctx = f"\nOptional Visual Style Base: 「{card_title}」" + (f" (cue: {card_scene_hint})" if card_scene_hint else "") if card_title else ""
     draft_block = f"\nExisting prompt draft (if helpful):\n{user_draft.strip()[:600]}" if (user_draft or "").strip() else ""
     extra_block = f"\nExtra user idea (MUST weave in): {extra_instruction.strip()[:400]}" if (extra_instruction or "").strip() else ""
-    ref_hint = "An attached visual style image is provided — strip its original character and extract ONLY its lighting feel, depth of field, and visual mood." if eff_ref_img is not None else "Style comes from the active mounted style LoRAs listed below — focus on storytelling, character fidelity, micro-expression, lighting mood, and foreground props."
+    dark_scrub_note = (
+        f"\n- BRIGHT/DAYTIME COLOR-CAST PROTECTION: Keep hair colors crisp and true to the character (e.g. keep silver/white hair genuinely bright silver-white, NOT dyed dark teal/blue by heavy dark shadows!). Scrubbed dark triggers: {', '.join(scrubbed_dark_triggers)}."
+        if scrubbed_dark_triggers
+        else ""
+    )
 
     vlm_prompt = f"""You are an elite Visual Director & Prompt Architect for {base_disp}.
-{ref_hint}{corridor_ctx}
+{img_manifest}{corridor_ctx}
 
-Target Character & Wardrobe Choice:
+Target Character, Physical Locks & Wardrobe Policy:
 {char_block}
 
 Active Mounted LoRAs (Style Base + Character + Tools):
@@ -654,25 +866,32 @@ Active Mounted LoRAs (Style Base + Character + Tools):
 Pre-Flight LoRA Conflict Audit:
 {audit_summary}
 
-Active Trigger Words to weave naturally at the start of `global_guard` (never duplicate):
-{triggers_str or "(None)"}
+STRICT TOKEN ORDERING POLICY (CRITICAL — NEVER PUT STYLE TRIGGERS BEFORE CHARACTER!):
+1) `global_guard` MUST start with: `{char_triggers_str or '1girl, solo'}` -> `1girl, solo` (or exact subject count) -> EXACT age/height/body proportions -> CONCRETE physical appearance (exact hair color & highlights, exact hairstyle geometry, bang eye coverage, eye color, signature hairpins/horns/ears) -> framing & camera angle.
+2) `subject_expression` MUST describe: outfit (breaking/keeping as chosen, strictly age-appropriate if lore alignment is enabled) + pose + vivid 5-part micro-expression & hand gesture.
+3) `environment_props` MUST describe: 2-3 softly blurred foreground storytelling props + mid/background setting + clean lighting & atmosphere, ending cleanly with these mood-safe style triggers ONLY at the tail: `{style_triggers_str or '(none)'}`.
+
+HARD ANTI-HALLUCINATION & ANTI-CLICHE RULES (ZERO TOLERANCE):
+- NEVER write abstract useless filler phrases like "keeping her recognizable facial structure", "signature hair silhouette", "iconic appearance", or "distinctive features"! ALWAYS describe concrete colors and geometric shapes instead.
+- NEVER invent jewelry, embroidery, or doodles by literally translating an English filename/trigger word (for example, do NOT invent dragon pendants or sun embroidery just because a filename contains "dracaene" or "sunbringer"!).
+- When breaking the original outfit, NEVER alter hair color, hairstyle structure (low twin tails MUST stay low twin tails!), bangs, eye color, hair ornaments/horns/ears, or age/height proportions.{dark_scrub_note}
 
 {direction_block}{avoid_block}
 
 Mood & Lighting Directive ({mood_spec['label']}):
 - {mood_spec['en_rule']}
 
-MICRO-EXPRESSION 5-PART MANDATE (CRITICAL):
+MICRO-EXPRESSION 5-PART MANDATE:
 - NEVER write lazy bare words like "happy", "sad", "cute", or "smiling".
-- Always specify ALL 5 micro-details naturally in `subject_expression`:
-  (1) eyebrow angle/curve, (2) exact eye gaze focus & pupil sparkle, (3) cheek blush/tension, (4) subtle lip/mouth micro-motion, (5) an in-progress or gently interrupted hand/finger gesture.{expr_boost_rule}
-- FOREGROUND PROPS: Include 2-3 concrete everyday/storytelling props softly blurred in the foreground or table edge for rich depth (strictly ZERO foreign weapons unless explicitly asked!).
+- Specify ALL 5 micro-details naturally in `subject_expression`:
+  (1) eyebrow angle/curve, (2) eye gaze focus & pupil sparkle, (3) cheek blush/tension, (4) subtle lip micro-motion, (5) in-progress/interrupted hand gesture.{expr_boost_rule}
+- FOREGROUND PROPS: 2-3 concrete age-appropriate everyday/storytelling props softly blurred in the foreground (ZERO foreign weapons unless asked!).
 
 {anti_drift_rule}
 
 Output Format Rule for the 3 prompt blocks:
 - {fmt_rule}{lora_purify_rule}{ar_rule}
-- NEVER put bracket headers like `[Global & Guard]:` inside the block strings themselves — write pure prompt text only!{draft_block}{extra_block}
+- NEVER put bracket headers like `[Global & Guard]:` inside the block strings — pure prompt text only!{draft_block}{extra_block}
 
 Return STRICT JSON ONLY (no markdown outside JSON):
 {{
@@ -680,15 +899,22 @@ Return STRICT JSON ONLY (no markdown outside JSON):
   "micro_expression_zh": "微表情与手部小动作速览（眉/眼/颊/唇/手，<=48字）",
   "foreground_props_zh": ["前景小物件1", "前景小物件2", "前景小物件3"],
   "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
+  "extracted_char_profile": {{
+    "franchise": "所属作品中文名（如 绝区零，不确定留空）",
+    "age_body_lock": "Concrete English age, stature & body proportion phrase (e.g. 'petite young teen girl around 140cm, small youthful slender frame')",
+    "visual_invariants": "Concrete English hair color/streaks, exact hairstyle geometry, bangs, eye color, hairpins/horns/ears/tail seen on the character",
+    "lore_personality": "简短中文性格与设定要点（<=60字）",
+    "ooc_taboos": "简短中文违和雷区（如幼态角色禁穿成人吊带裙/看报纸，<=45字）",
+    "summary_zh": "一句话中文外貌+身高+性格档案速览（<=60字）"
+  }},
   "blocks": {{
-    "global_guard": "Triggers + subject count/framing + camera perspective + lighting mood + positive composition anchor",
-    "subject_expression": "Character locked visual invariants + outfit (broken/kept as chosen) + pose + vivid 5-part micro-expression & hand gesture",
-    "environment_props": "Softly blurred foreground storytelling props + mid/background space + atmospheric light"
+    "global_guard": "Character trigger + 1girl, solo + exact age/height/body proportions + concrete hair/bangs/eyes/accessories invariants + camera framing",
+    "subject_expression": "Age-appropriate outfit + pose + vivid 5-part micro-expression & hand gesture",
+    "environment_props": "Softly blurred foreground storytelling props + background setting + clean lighting/atmosphere + style triggers at the tail"
   }},
   "negative_prompt_patch": []
 }}"""
 
-    images = [eff_ref_img] if eff_ref_img is not None else []
     cfg = rd_config.load_raw_config()
     tm = "disabled" if str(cfg.get("thinking_mode", "high")).lower() == "disabled" else "low"
     try:
@@ -703,13 +929,11 @@ Return STRICT JSON ONLY (no markdown outside JSON):
         parsed = rd_vlm.extract_json_from_text(raw)
         blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
         if not blocks_raw and isinstance(parsed, dict):
-            # Support flat JSON keys if a model omitted the nested `blocks` wrapper
             blocks_raw = {
                 "global_guard": parsed.get("global_guard") or "",
                 "subject_expression": parsed.get("subject_expression") or "",
                 "environment_props": parsed.get("environment_props") or "",
             }
-        # Regex salvage if JSON was truncated mid-stream
         if not any(str(blocks_raw.get(k) or "").strip() for k in ("global_guard", "subject_expression", "environment_props")) and raw:
             for k in ("global_guard", "subject_expression", "environment_props"):
                 m_k = re.search(rf'"{k}"\s*:\s*"((?:\\.|[^"\\])*)"', raw, flags=re.S)
@@ -732,15 +956,39 @@ Return STRICT JSON ONLY (no markdown outside JSON):
         if not final_prompt:
             raise ValueError("视觉导演未能生成有效提示词，请重试。")
 
-        if triggers_str:
-            missing_t = [t for t in all_trigs if t.lower() not in final_prompt.lower()]
-            if missing_t:
-                final_prompt = f"{', '.join(missing_t)}, {final_prompt}"
+        # Patch 2: Enforce CHARACTER trigger FIRST (position 0) and mood-safe STYLE triggers LAST (tail)!
+        if char_trigs_list:
+            missing_c = [t for t in char_trigs_list if t.lower() not in final_prompt.lower()]
+            if missing_c:
+                final_prompt = f"{', '.join(missing_c)}, {final_prompt}"
+        if style_trigs_list:
+            missing_s = [t for t in style_trigs_list if t.lower() not in final_prompt.lower()]
+            if missing_s:
+                final_prompt = f"{final_prompt}, {', '.join(missing_s)}"
+
+        # Scrub any leaked dark style triggers in bright/daytime scenes
+        if is_bright_or_daytime and scrubbed_dark_triggers:
+            for dt in scrubbed_dark_triggers:
+                final_prompt = re.sub(rf"(?:^|,\s*){re.escape(dt)}(?=\s*,|$)", "", final_prompt, flags=re.IGNORECASE)
+            final_prompt = re.sub(r"\s*,\s*(?:,\s*)+", ", ", final_prompt).strip(" ,")
 
         stripped_hits = 0
         purified_applied = bool(lora_first_purify and has_active_style_lora and fmt != "nai_artist")
         if purified_applied:
-            final_prompt, stripped_hits = purify_prompt_for_loras(final_prompt, triggers=triggers_str, style_mode=fmt)
+            final_prompt, stripped_hits = purify_prompt_for_loras(final_prompt, triggers=all_protected_trigs, style_mode=fmt)
+
+        # Auto-cache vision-extracted character profile so future runs are instant & user-editable!
+        saved_profile = cached_prof
+        ext_prof = parsed.get("extracted_char_profile")
+        if isinstance(ext_prof, dict) and (char_lora_rel or char_name) and (ext_prof.get("visual_invariants") or ext_prof.get("age_body_lock")):
+            save_res = rd_characters.save_cached_char_profile(
+                ext_prof,
+                rel_path=char_lora_rel,
+                name=char_name,
+                source="vision_auto" if char_vision_imgs else "llm_auto",
+            )
+            if save_res.get("ok"):
+                saved_profile = save_res.get("profile")
 
         raw_neg = parsed.get("negative_prompt_patch")
         neg_list: List[str] = []
@@ -755,6 +1003,7 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "ok": True,
             "gen_mode": mode_norm,
             "break_outfit": eff_break_outfit,
+            "use_character_lore": bool(use_character_lore),
             "direction": dir_key,
             "direction_label": dir_spec["label"],
             "mood_override": mood_norm,
@@ -762,6 +1011,9 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "style_mode": fmt,
             "is_zero_neg_model": is_zero_neg,
             "source_gallery_title": card_title,
+            "char_vision_source": char_vision_source,
+            "scrubbed_dark_triggers": scrubbed_dark_triggers,
+            "character_profile": saved_profile,
             "final_prompt": final_prompt,
             "blocks": {"global_guard": b_global, "subject_expression": b_subj, "environment_props": b_env},
             "story_summary_zh": story_zh,

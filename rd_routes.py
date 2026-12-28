@@ -62,8 +62,11 @@ async def handle_status(request: web.Request) -> web.Response:
                 "plugin": "ComfyUI-RefDirector",
                 "version": rd_config.PLUGIN_VERSION,
                 "features": [
-                    "tela_4step_workbench",
+                    "guided_4step_workbench",
                     "local_char_lora_picker",
+                    "auto_char_visual_grounding",
+                    "char_lore_personality_toggle",
+                    "face_shield_conflict_audit",
                     "micro_expression_lora_helper",
                     "auto_workflow_aspect",
                     "style_gallery_72",
@@ -397,6 +400,34 @@ async def handle_outfits_generate(request: web.Request) -> web.Response:
     return web.json_response(res)
 
 
+async def handle_get_char_profile(request: web.Request) -> web.Response:
+    rel_path = str(request.query.get("rel_path") or "").strip()
+    name = str(request.query.get("name") or "").strip()
+    res = await asyncio.to_thread(rd_characters.get_character_grounding_info, rel_path, name)
+    return web.json_response(res)
+
+
+async def handle_save_char_profile(request: web.Request) -> web.Response:
+    blocked = _check_loopback(request)
+    if blocked is not None:
+        return blocked
+    try:
+        body = await request.json()
+    except Exception:
+        return _json_err("无效的 JSON 请求体")
+    rel_path = str((body or {}).get("rel_path") or "").strip()
+    name = str((body or {}).get("name") or "").strip()
+    profile = body.get("profile") if isinstance(body.get("profile"), dict) else body
+    res = await asyncio.to_thread(
+        rd_characters.save_cached_char_profile,
+        profile,
+        rel_path=rel_path,
+        name=name,
+        source="user_edited",
+    )
+    return web.json_response(res, status=200 if res.get("ok") else 400)
+
+
 async def handle_lora_conflict_audit(request: web.Request) -> web.Response:
     try:
         body = await request.json()
@@ -406,6 +437,7 @@ async def handle_lora_conflict_audit(request: web.Request) -> web.Response:
         body.get("active_loras") if isinstance(body.get("active_loras"), list) else [],
         gen_mode=str(body.get("gen_mode") or "diverge").strip(),
         break_outfit=body.get("break_outfit") if "break_outfit" in body else None,
+        direction=str(body.get("direction") or "daily_candid").strip(),
         mood_override=str(body.get("mood_override") or "auto").strip(),
         strip_outfit=bool(body.get("strip_outfit", False)),
         has_custom_outfit=bool(body.get("has_custom_outfit", False)),
@@ -430,18 +462,28 @@ async def handle_director_prompt(request: web.Request) -> web.Response:
         except Exception:
             ref_im = None
 
+    char_ref_im: Optional[Image.Image] = None
+    char_img_b64 = str(body.get("char_ref_image_b64") or "").strip()
+    if char_img_b64:
+        try:
+            char_ref_im = _decode_b64_pil(char_img_b64)
+        except Exception:
+            char_ref_im = None
+
     def _run_dir() -> Dict[str, Any]:
         tracker = rd_vlm.TokenUsageTracker()
         tok = rd_vlm.set_current_token_tracker(tracker)
         try:
             r = rd_director.generate_director_prompt(
                 reference_image=ref_im,
+                char_ref_image=char_ref_im,
                 gallery_card=body.get("gallery_card") if isinstance(body.get("gallery_card"), dict) else None,
                 gen_mode=str(body.get("gen_mode") or "diverge").strip(),
                 break_outfit=body.get("break_outfit") if "break_outfit" in body else None,
                 direction=str(body.get("direction") or "daily_candid").strip(),
                 custom_direction=str(body.get("custom_direction") or "").strip(),
                 theme_tag=str(body.get("theme_tag") or "").strip(),
+                use_character_lore=bool(body.get("use_character_lore", True)),
                 enhance_micro_expression=bool(body.get("enhance_micro_expression", False)),
                 avoid_scenarios=body.get("avoid_scenarios") if isinstance(body.get("avoid_scenarios"), list) else (),
                 mood_override=str(body.get("mood_override") or "auto").strip(),
@@ -502,6 +544,8 @@ def register_routes() -> bool:
         routes.get("/refdirector/local_char_loras")(handle_local_char_loras)
         routes.post("/refdirector/inspect_loras")(handle_inspect_loras)
         routes.get("/refdirector/expression_lora_status")(handle_expression_lora_status)
+        routes.get("/refdirector/char_profile")(handle_get_char_profile)
+        routes.post("/refdirector/char_profile")(handle_save_char_profile)
         routes.post("/refdirector/character_lookup")(handle_character_lookup)
         routes.post("/refdirector/external_library/import")(handle_external_library_import)
         routes.get("/refdirector/outfits")(handle_outfits_list)

@@ -26,7 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 from urllib.parse import urlparse
 
 PLUGIN_DIR = Path(__file__).resolve().parent
-PLUGIN_VERSION = "1.1.2"
+PLUGIN_VERSION = "1.2.0"
 GITHUB_REPO_SLUG = "xih512750-cmd/ComfyUI-RefDirector"
 TEMPLATE_CONFIG_PATH = PLUGIN_DIR / "config.example.json"
 
@@ -240,6 +240,12 @@ def get_secrets_path() -> Path:
 
 def get_external_library_dir() -> Path:
     d = get_comfy_user_config_dir() / "external_libraries"
+    d.mkdir(parents=True, exist_ok=True)
+    return d
+
+
+def get_char_profiles_dir() -> Path:
+    d = get_comfy_user_config_dir() / "char_profiles"
     d.mkdir(parents=True, exist_ok=True)
     return d
 

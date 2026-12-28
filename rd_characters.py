@@ -17,8 +17,14 @@ Design Philosophy (Quality over Quantity):
 
 from __future__ import annotations
 
+import hashlib
+import io
 import re
-from typing import Any, Dict, List, Optional, Sequence
+import time
+from typing import Any, Dict, List, Optional, Sequence, Tuple
+
+import requests
+from PIL import Image, ImageOps
 
 _BUILD_PROVENANCE_B64 = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="
 _BUILD_PROVENANCE_ID = "f704f6c9c34ac2dd5c7005f3"
@@ -1842,4 +1848,330 @@ def lookup_character_for_director(
             "canonical_outfit": bc.get("canonical_outfit", ""),
         } if bc else None,
         "search_links": rd_vlm.build_platform_search_links(search_q, base_spec),
+    }
+
+
+# ===========================================================================
+# v1.2.0 — Zero-Friction 4-Tier Character Visual Grounding & Profile Cache
+# ===========================================================================
+
+_VIDEO_EXT_RE = re.compile(r"\.(?:mp4|webm|mov|avi|mkv)(?:\?|$)", re.IGNORECASE)
+
+
+def make_char_profile_key(rel_path: str = "", name: str = "") -> str:
+    """Stable filename-safe cache key for a character LoRA or named character."""
+    rp = str(rel_path or "").strip()
+    if rp:
+        base = _os.path.basename(rp.replace("\\", "/")).lower()
+        stem = re.sub(r"[^a-z0-9\u4e00-\u9fff_-]+", "_", _Path(base).stem).strip("_")[:36] or "char"
+        h = hashlib.sha1(base.encode("utf-8")).hexdigest()[:10]
+        return f"lora_{stem}_{h}"
+    nm = str(name or "").strip().lower()
+    if nm:
+        slug = re.sub(r"[^a-z0-9\u4e00-\u9fff_-]+", "_", nm).strip("_")[:36] or "char"
+        h = hashlib.sha1(nm.encode("utf-8")).hexdigest()[:10]
+        return f"name_{slug}_{h}"
+    return ""
+
+
+def load_cached_char_profile(rel_path: str = "", name: str = "") -> Optional[Dict[str, Any]]:
+    key = make_char_profile_key(rel_path=rel_path, name=name)
+    if not key:
+        return None
+    p = rd_config.get_char_profiles_dir() / f"{key}.json"
+    if not p.is_file():
+        return None
+    try:
+        data = _json.loads(p.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and (data.get("visual_invariants") or data.get("age_body_lock") or data.get("lore_personality")):
+            return data
+    except Exception:
+        pass
+    return None
+
+
+def save_cached_char_profile(
+    profile: Dict[str, Any],
+    *,
+    rel_path: str = "",
+    name: str = "",
+    source: str = "vision_auto",
+) -> Dict[str, Any]:
+    key = make_char_profile_key(rel_path=rel_path, name=name)
+    if not key:
+        return {"ok": False, "error": "缺少角色标识，无法保存档案。"}
+    existing = load_cached_char_profile(rel_path=rel_path, name=name) or {}
+    # Never overwrite a user_edited profile with an auto-extracted one!
+    if existing.get("source") == "user_edited" and source != "user_edited":
+        return {"ok": True, "profile_key": key, "profile": existing, "kept_user_edit": True}
+
+    def _clean(v: Any, max_len: int = 500) -> str:
+        return str(v or "").strip()[:max_len]
+
+    merged = {
+        "profile_key": key,
+        "rel_path": str(rel_path or existing.get("rel_path") or "").strip(),
+        "name": _clean(name or profile.get("name") or existing.get("name") or "", 120),
+        "franchise": _clean(profile.get("franchise") if "franchise" in profile else existing.get("franchise"), 120),
+        "visual_invariants": _clean(profile.get("visual_invariants") if "visual_invariants" in profile else existing.get("visual_invariants"), 600),
+        "age_body_lock": _clean(profile.get("age_body_lock") if "age_body_lock" in profile else existing.get("age_body_lock"), 260),
+        "lore_personality": _clean(profile.get("lore_personality") if "lore_personality" in profile else existing.get("lore_personality"), 420),
+        "ooc_taboos": _clean(profile.get("ooc_taboos") if "ooc_taboos" in profile else existing.get("ooc_taboos"), 320),
+        "summary_zh": _clean(profile.get("summary_zh") if "summary_zh" in profile else existing.get("summary_zh"), 180),
+        "source": source,
+        "updated_at": int(time.time()),
+    }
+    out_p = rd_config.get_char_profiles_dir() / f"{key}.json"
+    tmp_p = out_p.with_suffix(".json.tmp")
+    tmp_p.write_text(_json.dumps(merged, ensure_ascii=False, indent=2), encoding="utf-8")
+    tmp_p.replace(out_p)
+    return {"ok": True, "profile_key": key, "profile": merged}
+
+
+def _collect_sidecar_preview_urls(abs_lora_path: _Path) -> Tuple[List[str], str]:
+    """Read preview image URLs & sha256 from sidecar .rgthree-info.json / .civitai.info / .info."""
+    urls: List[str] = []
+    seen = set()
+    sha256_hex = ""
+    for suf in (".safetensors.rgthree-info.json", ".civitai.info", ".info"):
+        sp = abs_lora_path.with_suffix(suf) if not suf.startswith(".safetensors") else _Path(str(abs_lora_path) + suf[len(".safetensors"):])
+        if not sp.is_file():
+            continue
+        try:
+            data = _json.loads(sp.read_text(encoding="utf-8", errors="ignore"))
+            if not isinstance(data, dict):
+                continue
+            if not sha256_hex:
+                sha_cand = str(data.get("sha256") or "").strip()
+                if not sha_cand and isinstance(data.get("files"), list) and data["files"]:
+                    hashes = (data["files"][0] or {}).get("hashes") or {}
+                    sha_cand = str(hashes.get("SHA256") or "").strip()
+                if len(sha_cand) >= 32:
+                    sha256_hex = sha_cand
+            img_lists = []
+            if isinstance(data.get("images"), list):
+                img_lists.append(data["images"])
+            raw_civ = (data.get("raw") or {}).get("civitai") if isinstance(data.get("raw"), dict) else None
+            if isinstance(raw_civ, dict) and isinstance(raw_civ.get("images"), list):
+                img_lists.append(raw_civ["images"])
+            for lst in img_lists:
+                # Prefer SFW (nsfwLevel <= 2) images first
+                sorted_imgs = sorted(
+                    [x for x in lst if isinstance(x, dict) and x.get("url")],
+                    key=lambda x: (int(x.get("nsfwLevel", 1) or 1) > 2, int(x.get("nsfwLevel", 1) or 1)),
+                )
+                for im_obj in sorted_imgs:
+                    u = str(im_obj.get("url") or "").strip()
+                    if not u or u in seen or _VIDEO_EXT_RE.search(u):
+                        continue
+                    if str(im_obj.get("type") or "").lower() == "video":
+                        continue
+                    if rd_config.is_valid_http_url(u):
+                        seen.add(u)
+                        urls.append(u)
+        except Exception:
+            continue
+    return urls[:6], sha256_hex
+
+
+def _download_image_pil(url: str, timeout: int = 12) -> Optional[Image.Image]:
+    if not rd_config.is_valid_http_url(url):
+        return None
+    cfg = rd_config.load_raw_config()
+    custom_p = rd_config.get_requests_proxies(cfg)
+    proxy_opts = [custom_p, None, {"http": "", "https": ""}] if custom_p else [None, {"http": "", "https": ""}]
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ComfyUI-RefDirector/1.2"}
+    for prx in proxy_opts:
+        try:
+            r = requests.get(url, headers=headers, proxies=prx, timeout=timeout)
+            if r.status_code == 200 and r.content and len(r.content) > 512:
+                im = Image.open(io.BytesIO(r.content))
+                im = ImageOps.exif_transpose(im).convert("RGB")
+                if max(im.size) > 768:
+                    im.thumbnail((768, 768), Image.Resampling.LANCZOS)
+                return im
+        except Exception:
+            continue
+    return None
+
+
+def _lookup_civitai_preview_urls_by_sha256(abs_lora_path: _Path, known_sha256: str = "") -> List[str]:
+    """Tier-4 bare .safetensors fallback: look up official Civitai showcase images by file SHA256."""
+    sha = str(known_sha256 or "").strip()
+    if not sha and abs_lora_path.is_file():
+        try:
+            h = hashlib.sha256()
+            with abs_lora_path.open("rb") as f:
+                while True:
+                    chunk = f.read(1024 * 1024)
+                    if not chunk:
+                        break
+                    h.update(chunk)
+            sha = h.hexdigest()
+        except Exception:
+            return []
+    if len(sha) < 32:
+        return []
+    url = f"https://civitai.com/api/v1/model-versions/by-hash/{sha}"
+    cfg = rd_config.load_raw_config()
+    custom_p = rd_config.get_requests_proxies(cfg)
+    proxy_opts = [custom_p, None, {"http": "", "https": ""}] if custom_p else [None, {"http": "", "https": ""}]
+    headers = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) ComfyUI-RefDirector/1.2"}
+    for prx in proxy_opts:
+        try:
+            r = requests.get(url, headers=headers, proxies=prx, timeout=10)
+            if r.status_code == 200:
+                data = r.json()
+                imgs = data.get("images") if isinstance(data, dict) else []
+                out: List[str] = []
+                for im in imgs or []:
+                    if not isinstance(im, dict):
+                        continue
+                    u = str(im.get("url") or "").strip()
+                    if u and not _VIDEO_EXT_RE.search(u) and str(im.get("type") or "").lower() != "video":
+                        out.append(u)
+                return out[:4]
+            if r.status_code == 404:
+                return []
+        except Exception:
+            continue
+    return []
+
+
+def resolve_character_lora_preview_images(
+    rel_path: str,
+    *,
+    max_images: int = 2,
+    allow_network: bool = True,
+) -> Tuple[List[Image.Image], str]:
+    """
+    4-tier zero-friction character visual grounding:
+      1) Local sibling preview images (<stem>.preview.png/.jpg/.webp, <stem>.png/.jpg/.webp)
+      2) Cached downloaded thumbnails in char_profiles/thumbs/<key>_*.jpg
+      3) Official showcase image URLs inside .rgthree-info.json / .civitai.info / .info (lazy-cached!)
+      4) Bare .safetensors SHA256 lookup on Civitai API (lazy-cached!)
+    Returns (pil_images, source_tag).
+    """
+    rp = str(rel_path or "").strip()
+    if not rp:
+        return [], "none"
+    abs_p = _resolve_lora_abs_path(rp)
+    if abs_p is None:
+        return [], "none"
+
+    key = make_char_profile_key(rel_path=rp)
+    thumbs_dir = rd_config.get_char_profiles_dir() / "thumbs"
+    thumbs_dir.mkdir(parents=True, exist_ok=True)
+
+    # Tier 1: Local sibling preview images
+    parent = abs_p.parent
+    stem = abs_p.stem
+    local_imgs: List[Image.Image] = []
+    for cand_name in (
+        f"{stem}.preview.png", f"{stem}.preview.jpg", f"{stem}.preview.jpeg", f"{stem}.preview.webp",
+        f"{stem}.png", f"{stem}.jpg", f"{stem}.jpeg", f"{stem}.webp",
+    ):
+        cp = parent / cand_name
+        if cp.is_file():
+            try:
+                im = ImageOps.exif_transpose(Image.open(cp)).convert("RGB")
+                if max(im.size) > 768:
+                    im.thumbnail((768, 768), Image.Resampling.LANCZOS)
+                local_imgs.append(im)
+                if len(local_imgs) >= max_images:
+                    return local_imgs, "local_preview"
+            except Exception:
+                continue
+    if local_imgs:
+        return local_imgs, "local_preview"
+
+    # Tier 2: Already cached showcase thumbnails from earlier fetch
+    cached_files = sorted(thumbs_dir.glob(f"{key}_*.jpg"))
+    if cached_files:
+        loaded: List[Image.Image] = []
+        for cf in cached_files[:max_images]:
+            try:
+                loaded.append(Image.open(cf).convert("RGB"))
+            except Exception:
+                continue
+        if loaded:
+            return loaded, "cached_showcase"
+
+    if not allow_network:
+        return [], "none"
+
+    # Tier 3: Sidecar .rgthree-info.json / .civitai.info URLs
+    urls, known_sha = _collect_sidecar_preview_urls(abs_p)
+    src_tag = "sidecar_showcase"
+    # Tier 4: Bare .safetensors SHA256 Civitai lookup
+    if not urls:
+        urls = _lookup_civitai_preview_urls_by_sha256(abs_p, known_sha256=known_sha)
+        src_tag = "civitai_hash_showcase"
+
+    fetched: List[Image.Image] = []
+    for idx, u in enumerate(urls):
+        im = _download_image_pil(u, timeout=12)
+        if im is not None:
+            fetched.append(im)
+            try:
+                im.save(thumbs_dir / f"{key}_{idx}.jpg", format="JPEG", quality=86, optimize=True)
+            except Exception:
+                pass
+            if len(fetched) >= max_images:
+                break
+    return fetched, (src_tag if fetched else "none")
+
+
+def get_character_grounding_info(rel_path: str = "", name: str = "") -> Dict[str, Any]:
+    """Fast local-only inspection for Step 2 UI: returns cached/built-in profile & preview availability."""
+    rp = str(rel_path or "").strip()
+    nm = str(name or "").strip()
+    key = make_char_profile_key(rel_path=rp, name=nm)
+    cached = load_cached_char_profile(rel_path=rp, name=nm)
+    bc = match_builtin_character(nm, nm) if nm else None
+    if bc is None and rp:
+        stem = _Path(rp.replace("\\", "/")).stem
+        bc = match_builtin_character(stem, stem)
+
+    has_local = False
+    has_sidecar_urls = False
+    has_cached_thumbs = False
+    if rp:
+        abs_p = _resolve_lora_abs_path(rp)
+        if abs_p is not None:
+            parent, stem = abs_p.parent, abs_p.stem
+            has_local = any(
+                (parent / f"{stem}{s}").is_file()
+                for s in (".preview.png", ".preview.jpg", ".preview.jpeg", ".preview.webp", ".png", ".jpg", ".jpeg", ".webp")
+            )
+            urls, _ = _collect_sidecar_preview_urls(abs_p)
+            has_sidecar_urls = len(urls) > 0
+            thumbs_dir = rd_config.get_char_profiles_dir() / "thumbs"
+            has_cached_thumbs = bool(list(thumbs_dir.glob(f"{key}_*.jpg"))) if thumbs_dir.is_dir() else False
+
+    eff_profile = cached
+    if eff_profile is None and bc is not None:
+        eff_profile = {
+            "profile_key": key,
+            "rel_path": rp,
+            "name": bc.get("name_zh") or bc.get("name_en") or nm,
+            "franchise": bc.get("franchise_zh") or bc.get("franchise_en") or "",
+            "visual_invariants": bc.get("identity_anchor") or bc.get("hair_eye_lock") or "",
+            "age_body_lock": "",
+            "lore_personality": "",
+            "ooc_taboos": "",
+            "summary_zh": f"已内置：{bc.get('name_zh', '')}（{bc.get('franchise_zh', '')}）",
+            "source": "builtin",
+        }
+
+    return {
+        "ok": True,
+        "profile_key": key,
+        "profile": eff_profile,
+        "has_cached_profile": cached is not None,
+        "has_builtin_match": bc is not None,
+        "has_local_preview": has_local,
+        "has_sidecar_urls": has_sidecar_urls,
+        "has_cached_thumbs": has_cached_thumbs,
+        "can_auto_vision": bool(has_local or has_cached_thumbs or has_sidecar_urls or bool(rp)),
     }

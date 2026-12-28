@@ -740,7 +740,7 @@ export function injectStyles() {
       line-height: 1.45;
       color: #e2e8f0;
     }
-    /* v1.1.0 Tela-Style Big Guided Workbench & Stepper */
+    /* v1.1.0 Guided 4-Step Big Workbench & Stepper */
     .rd-workbench {
       background: linear-gradient(165deg, #131b2c 0%, #111827 100%);
       border: 1px solid rgba(167, 139, 250, 0.36);

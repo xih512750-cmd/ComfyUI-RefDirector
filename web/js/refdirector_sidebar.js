@@ -1,12 +1,13 @@
 /**
- * ComfyUI-RefDirector — Tela-Style 4-Step Visual Director Divergence Workbench (v1.1.0)
+ * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.2.0)
  *
  * Online-First 4-Step Guided Flow (Primary Stage):
  *   Step 1: Read active canvas LoRA loader & confirm Style Base LoRAs (+ 0-token conflict check)
- *   Step 2: Auto-detect Character LoRA from canvas -> else pick Local Character LoRA or search by name
+ *   Step 2: Auto-detect Character LoRA from canvas -> auto 4-tier visual grounding (no manual card!) ->
+ *           else pick Local Character LoRA or search by name (+ optional paste-image / edit profile)
  *   Step 3: Explicitly choose Keep vs Break Canon Outfit -> Top Custom Direction + 4 clear directions ->
- *           Optional Micro-Expression Boost LoRA (auto-detect local `better-expression` or direct Civitai link)
- *   Step 4: Auto-follow active ComfyUI workflow aspect ratio -> Generate & Re-roll -> 1-click write to canvas
+ *           Character Lore/Age/Personality Alignment Toggle (Anti-OOC) + Optional Micro-Expression Boost LoRA
+ *   Step 4: Auto-follow active ComfyUI workflow aspect ratio -> Face-Shield Conflict Audit -> Generate & Re-roll -> 1-click write to canvas
  *
  * Bottom Single Collapsible Box:
  *   Offline Floor Toolbox (0-API · 72 Gallery + 136 Built-in Characters + Offline Outfits — clearly marked limited ceiling)
@@ -74,7 +75,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.1.2";
+  const FRONTEND_VERSION = "1.2.0";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -89,12 +90,16 @@ function renderRefDirectorPanel(container) {
     charSourceType: "none",
     selectedCharLora: null, // { rel_path, filename, display_name, strength_model, triggers, fromCanvas }
     selectedCharNameInfo: null, // { name_zh, name_en, franchise, identity_anchor, hair_eye_lock, canonical_outfit }
+    charProfileInfo: null, // v1.2.0 auto visual grounding + cached profile info
+    charRefImageB64: "", // optional user pasted/uploaded character image override
+    charProfileEditorOpen: false,
     localCharLoras: [],
     localCharShowAll: false,
     charLookupResult: null,
-    // Step 3: Divergence controls (explicit breakOutfit + top custom + 4 presets + optional micro-expression)
+    // Step 3: Divergence controls (explicit breakOutfit + lore alignment + top custom + 4 presets + optional micro-expression)
     breakOutfit: true,
     autoLowerCharWeight: true,
+    useCharacterLore: true,
     direction: "daily_candid", // custom | daily_candid | date_warm | theme_shoot | polish_only
     themeTag: "古风国韵",
     mood: "auto",
@@ -140,7 +145,7 @@ function renderRefDirectorPanel(container) {
   root.innerHTML = `
     <!-- Compact Top Header -->
     <div class="rd-header">
-      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.1.2</span></div>
+      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.2.0</span></div>
       <div class="rd-btn-row" style="gap:4px;">
         <span class="rd-pill rd-pill-slot" data-role="provider-pill" data-act="open-settings-pill" style="cursor:pointer;">检测 API...</span>
         <button class="rd-btn rd-btn-sm" data-act="settings" data-role="settings-toggle-btn">⚙️ 设置 ▾</button>
@@ -234,7 +239,7 @@ function renderRefDirectorPanel(container) {
         </select>
       </div>
 
-      <!-- Tela-Style 4-Step Progress Bar -->
+      <!-- Guided 4-Step Progress Bar -->
       <div class="rd-stepper" data-role="stepper">
         <button type="button" class="rd-step-pill active" data-act="goto-step" data-step="1">① 画风底子</button>
         <button type="button" class="rd-step-pill" data-act="goto-step" data-step="2">② 选角色</button>
@@ -372,6 +377,15 @@ function renderRefDirectorPanel(container) {
               <option value="cinematic_cool">🎬 电影质感 · 戏剧光影</option>
               <option value="follow_ref">🎨 顺着画风本身的气氛走</option>
             </select>
+          </div>
+
+          <!-- 3.35 Character Lore / Age / Personality Alignment Toggle (Anti-OOC, v1.2.0) -->
+          <div style="background:#0c1322; border:1px solid #24334f; border-radius:7px; padding:6px 8px; display:flex; flex-direction:column; gap:3px;">
+            <label class="rd-check-row" style="font-size:11.5px; color:#e0e7ff; font-weight:600;">
+              <input type="checkbox" data-in="use_character_lore" checked />
+              <span>🧠 关联角色故事背景、性格与年龄设定 <span style="font-size:10px; font-weight:500; color:#6ee7b7;">（防 OOC · 推荐开启）</span></span>
+            </label>
+            <div style="font-size:10px; color:#94a3b8; line-height:1.4;">开启后会先核对角色真实身高年龄与性格，不给幼态角色塞成熟服饰/违和道具；取消可自由跨界发散（仍死锁发型、发色与身高）。</div>
           </div>
 
           <!-- 3.4 Optional Micro-Expression Boost LoRA (Auto-detect local better-expression or show Civitai link!) -->
@@ -555,7 +569,7 @@ function renderRefDirectorPanel(container) {
     }
   }
 
-  // ===== Tela-Style 4-Step Wizard Navigation & 1-Line Summaries =====
+  // ===== Guided 4-Step Wizard Navigation & 1-Line Summaries =====
   function updateStepSummaries() {
     const confirmedStyles = state.canvasLoras.filter((l) => l.role !== "character" && l.role !== "expression" && l.useAsStyle);
     const s1 = $('[data-role="step1-summary"]');
@@ -604,8 +618,9 @@ function renderRefDirectorPanel(container) {
     const b3 = $('[data-role="step3-badge"]');
     if (s3) {
       const wTxt = state.breakOutfit ? "打破原皮" : "保留原皮";
+      const lTxt = state.useCharacterLore ? "" : " · 自由发散";
       const eTxt = state.enhanceMicroExpr ? " · 微表情加强" : "";
-      s3.innerHTML = `<b>③ 发散路线</b>：${wTxt} · ${escapeHtml(dirLabels[state.direction] || "日常抓拍")}${eTxt}`;
+      s3.innerHTML = `<b>③ 发散路线</b>：${wTxt} · ${escapeHtml(dirLabels[state.direction] || "日常抓拍")}${lTxt}${eTxt}`;
     }
     if (b3) {
       b3.className = state.stepDone[3] ? "rd-pill rd-pill-ok" : "rd-pill rd-pill-slot";
@@ -677,12 +692,20 @@ function renderRefDirectorPanel(container) {
     if (autoAdvanceChar) {
       const canvasChar = state.canvasLoras.find((x) => x.role === "character");
       if (canvasChar && (state.charSourceType === "none" || state.charSourceType === "canvas_lora")) {
+        const changed = state.selectedCharLora?.rel_path !== canvasChar.rel_path;
         state.charSourceType = "canvas_lora";
         state.selectedCharLora = { ...canvasChar, fromCanvas: true };
         state.stepDone[2] = true;
+        if (changed) {
+          state.charProfileInfo = null;
+          state.charRefImageB64 = "";
+          loadCharProfileInfo();
+        }
       } else if (!canvasChar && state.charSourceType === "canvas_lora") {
         state.charSourceType = "none";
         state.selectedCharLora = null;
+        state.charProfileInfo = null;
+        state.charRefImageB64 = "";
         state.stepDone[2] = false;
       }
     }
@@ -781,6 +804,104 @@ function renderRefDirectorPanel(container) {
       .join("");
   }
 
+  // ===== v1.2.0 Auto Character Visual Grounding & Optional Profile Editor =====
+  function getCurrentCharTarget() {
+    if ((state.charSourceType === "canvas_lora" || state.charSourceType === "local_lora") && state.selectedCharLora) {
+      return {
+        rel_path: state.selectedCharLora.rel_path || "",
+        name: state.selectedCharLora.display_name || state.selectedCharLora.filename || "",
+      };
+    }
+    if (state.charSourceType === "ai_name" && state.selectedCharNameInfo) {
+      return {
+        rel_path: "",
+        name: state.selectedCharNameInfo.name_zh || state.selectedCharNameInfo.name_en || "",
+      };
+    }
+    return { rel_path: "", name: "" };
+  }
+
+  async function loadCharProfileInfo() {
+    const tgt = getCurrentCharTarget();
+    if (!tgt.rel_path && !tgt.name) {
+      state.charProfileInfo = null;
+      return;
+    }
+    try {
+      const res = await apiGet(`/refdirector/char_profile?rel_path=${encodeURIComponent(tgt.rel_path)}&name=${encodeURIComponent(tgt.name)}`);
+      const nowTgt = getCurrentCharTarget();
+      if (nowTgt.rel_path !== tgt.rel_path || nowTgt.name !== tgt.name) return;
+      if (res?.ok) {
+        state.charProfileInfo = res;
+        renderStep2CharUI();
+      }
+    } catch {}
+  }
+
+  function buildCharGroundingHtml(hasLoraChar) {
+    const info = state.charProfileInfo;
+    const prof = info?.profile || null;
+    let statusLine = `<span style="color:#94a3b8;">🔍 正在检测外貌档案与预览图...</span>`;
+    if (state.charRefImageB64) {
+      statusLine = `<span style="color:#6ee7b7;">🖼️ 已附角色参考图：本次将直接按此图死锁发色、发型与身高！</span>`;
+    } else if (prof && (prof.summary_zh || prof.visual_invariants || prof.age_body_lock)) {
+      const brief = prof.summary_zh || `${prof.age_body_lock || ""} ${prof.visual_invariants || ""}`.trim().slice(0, 78);
+      const srcTag = info.profile_source === "builtin" ? "内置精编" : info.profile_source === "user_edited" ? "已手校存档" : "已自动存档";
+      statusLine = `<span style="color:#6ee7b7;">🪪 外貌/身高已锁定（${srcTag}）：</span><span style="color:#cbd5e1;">${escapeHtml(brief)}</span>`;
+    } else if (info?.can_auto_vision) {
+      statusLine = `<span style="color:#7dd3fc;">👁️ 首次生成将自动看此 LoRA 预览图锁死发色/发型/身高并存档（无需手动建卡）</span>`;
+    } else if (info && info.ok && hasLoraChar && !info.can_auto_vision) {
+      statusLine = `<span style="color:#fde68a;">⚠️ 未找到此 LoRA 的本地/C站预览图：防盲猜请点右侧「✏️ 贴图/纠偏」贴一张角色图或简写外貌</span>`;
+    } else if (!hasLoraChar && state.selectedCharNameInfo) {
+      statusLine = `<span style="color:#7dd3fc;">🧠 将按角色名与人设自动校验发色、发型与真实身高（可点右侧纠偏/贴图）</span>`;
+    }
+
+    const editorHtml = state.charProfileEditorOpen
+      ? `<div style="margin-top:5px; padding-top:6px; border-top:1px dashed #2e3f5e; display:flex; flex-direction:column; gap:5px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap;">
+            <div style="display:flex; align-items:center; gap:6px;">
+              ${state.charRefImageB64 ? `<img src="${escapeHtml(state.charRefImageB64)}" style="width:36px; height:36px; object-fit:cover; border-radius:5px; border:1px solid #38bdf8;" />` : ""}
+              <button type="button" class="rd-btn rd-btn-sm" data-act="pick-char-ref-img" style="font-size:10.5px;">📷 贴/传角色图（支持 Ctrl+V）</button>
+              <input type="file" accept="image/*" data-role="char-ref-input" class="rd-hidden" />
+              ${state.charRefImageB64 ? `<button type="button" class="rd-btn rd-btn-sm" data-act="clear-char-ref-img" style="padding:1px 6px; font-size:10px;">✕ 清除图</button>` : ""}
+            </div>
+          </div>
+          <input class="rd-input" style="font-size:10.5px; padding:4px 6px;" data-cprof="age_body_lock" value="${escapeHtml(prof?.age_body_lock || "")}" placeholder="年龄与身高体型（如：petite 140cm young teen girl / 140cm幼态娇小少女）" />
+          <input class="rd-input" style="font-size:10.5px; padding:4px 6px;" data-cprof="visual_invariants" value="${escapeHtml(prof?.visual_invariants || "")}" placeholder="死锁外貌特征（如：silver-grey hair, low twin tails, bangs covering one eye, golden eyes, small horns）" />
+          <input class="rd-input" style="font-size:10.5px; padding:4px 6px;" data-cprof="lore_personality" value="${escapeHtml(prof?.lore_personality || "")}" placeholder="性格与故事设定（选填，用于防 OOC，如：绝区零小挽昼，元气略带傲娇）" />
+          <input class="rd-input" style="font-size:10.5px; padding:4px 6px;" data-cprof="ooc_taboos" value="${escapeHtml(prof?.ooc_taboos || "")}" placeholder="违和雷区（选填，如：幼态禁穿成人吊带裙、禁看报纸）" />
+          <button type="button" class="rd-btn rd-btn-sm rd-btn-accent" data-act="save-char-profile" style="font-size:10.5px;">💾 保存为永久外貌档案（以后自动生效）</button>
+        </div>`
+      : "";
+
+    return `
+      <div style="background:#0c1322; border:1px solid #24334f; border-radius:6px; padding:5px 7px; font-size:10.5px; line-height:1.45;">
+        <div style="display:flex; align-items:flex-start; justify-content:space-between; gap:6px;">
+          <div style="flex:1; min-width:0;">${statusLine}</div>
+          <button type="button" class="rd-btn rd-btn-sm" data-act="toggle-char-profile-edit" style="padding:1px 6px; font-size:10px; white-space:nowrap;">${state.charProfileEditorOpen ? "收起 ▴" : "✏️ 纠偏/贴图"}</button>
+        </div>
+        ${editorHtml}
+      </div>`;
+  }
+
+  function wireCharGroundingInputs(selBox) {
+    const fileIn = selBox.querySelector('[data-role="char-ref-input"]');
+    if (fileIn) {
+      fileIn.addEventListener("change", (ev) => {
+        const f = ev.target.files?.[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          if (typeof reader.result === "string") {
+            state.charRefImageB64 = reader.result;
+            renderStep2CharUI();
+          }
+        };
+        reader.readAsDataURL(f);
+      });
+    }
+  }
+
   function renderStep2CharUI() {
     const selBox = $('[data-role="step2-selected-box"]');
     const pickWrap = $('[data-role="step2-picker-wrap"]');
@@ -813,6 +934,7 @@ function renderRefDirectorPanel(container) {
             <span class="rd-slider-val" data-role="step2-char-wval">${Number(lc.strength_model || 0.80).toFixed(2)}</span>
           </div>
           ${multiWarn}
+          ${buildCharGroundingHtml(true)}
         </div>`;
       selBox.querySelector('[data-in="step2_char_weight"]')?.addEventListener("input", (ev) => {
         const v = Number(ev.target.value);
@@ -822,19 +944,22 @@ function renderRefDirectorPanel(container) {
         if (vl) vl.textContent = v.toFixed(2);
         renderLoraAuditBar();
       });
+      wireCharGroundingInputs(selBox);
       selBox.classList.remove("rd-hidden");
       pickWrap?.classList.add("rd-hidden");
     } else if (state.charSourceType === "ai_name" && state.selectedCharNameInfo) {
       const ci = state.selectedCharNameInfo;
       selBox.innerHTML = `
-        <div style="background:#0e1a28; border:1px solid rgba(56,189,248,0.55); border-radius:8px; padding:7px 8px; display:flex; flex-direction:column; gap:4px;">
+        <div style="background:#0e1a28; border:1px solid rgba(56,189,248,0.55); border-radius:8px; padding:7px 8px; display:flex; flex-direction:column; gap:5px;">
           <div style="display:flex; justify-content:space-between; align-items:center;">
             <span style="font-size:10.5px; color:#7dd3fc; font-weight:600;">✨ 不装 LoRA · 由在线模型直接锁定角色外貌</span>
             <button type="button" class="rd-btn rd-btn-sm" data-act="change-step2-char" style="padding:1px 6px; font-size:10.5px;">换一个角色</button>
           </div>
           <div style="font-weight:700; color:#e0f2fe; font-size:12px;">👤 ${escapeHtml(ci.name_zh || ci.name_en)}${ci.name_en && ci.name_en !== ci.name_zh ? ` / ${escapeHtml(ci.name_en)}` : ""}</div>
           ${ci.hair_eye_lock ? `<div style="font-size:10.5px; color:#94a3b8;">${escapeHtml(ci.hair_eye_lock)}</div>` : ""}
+          ${buildCharGroundingHtml(false)}
         </div>`;
+      wireCharGroundingInputs(selBox);
       selBox.classList.remove("rd-hidden");
       pickWrap?.classList.add("rd-hidden");
     } else {
@@ -899,9 +1024,10 @@ function renderRefDirectorPanel(container) {
     }
   }
 
-  // ===== Zero-Token 5-Rule LoRA Conflict Auditor =====
+  // ===== Zero-Token LoRA Conflict & Face-Shield Auditor (v1.2.0) =====
   const _DARK_RE = /(?:chiaroscuro|drkm4ge|dark[_ -]?mood|dark[_ -]?style|noir|gothic|gloomy|abyss|shadow[_ -]?light|high[_ -]?contrast|暗调|明暗对照|暗黑|深渊)/i;
-  const _BRIGHT_RE = /(?:元气|活泼|开朗|阳光|明朗|搞怪|俏皮|治愈|甜美|灿烂|活力|欢快|可爱|cheerful|energetic|sunny|playful|bright)/i;
+  const _BRIGHT_RE = /(?:元气|活泼|开朗|阳光|明朗|搞怪|俏皮|治愈|甜美|灿烂|活力|欢快|可爱|午后|咖啡|日系|晴天|白天|日常|约会|cheerful|energetic|sunny|playful|bright|warm|afternoon|cafe|daylight)/i;
+  const _DARK_SCENE_RE = /(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro)/i;
 
   function collectActiveLorasForDirector() {
     const out = [];
@@ -957,16 +1083,17 @@ function renderRefDirectorPanel(container) {
         action: "lower_char",
       });
     }
+    const sceneHintTxt = `${$('[data-in="custom_direction"]')?.value || ""} ${$('[data-in="extra_idea"]')?.value || ""}`;
     const wantsBright = ["bright_energetic", "gentle_healing", "lazy_cozy"].includes(state.mood) ||
-      (state.mood === "auto" && _BRIGHT_RE.test($('[data-in="custom_direction"]')?.value || ""));
+      (state.mood === "auto" && !_DARK_SCENE_RE.test(sceneHintTxt) && (["daily_candid", "date_warm"].includes(state.direction) || _BRIGHT_RE.test(sceneHintTxt)));
     if (wantsBright) {
-      const cap = state.mood === "bright_energetic" ? 0.22 : 0.26;
-      enabled.filter((x) => x.role === "dark_contrast" && x.strength_model > 0.35).forEach((dk) => {
+      const cap = ["bright_energetic", "gentle_healing"].includes(state.mood) ? 0.18 : 0.22;
+      enabled.filter((x) => x.role === "dark_contrast" && x.strength_model > 0.25).forEach((dk) => {
         warnings.push({
           kind: "dark_mood_clash",
           severity: "warn",
-          title: `明亮/柔光气氛下暗调 LoRA 偏高（${dk.strength_model.toFixed(2)}）`,
-          detail: `《${dk.display_name}》会压暗肤色，建议降至 ${cap.toFixed(2)}。`,
+          title: `明亮/日常场景下暗调 LoRA 偏高（${dk.strength_model.toFixed(2)}）`,
+          detail: `《${dk.display_name}》易把浅色/银白发染偏青暗，建议降至 ${cap.toFixed(2)}（生成提示词时已自动过滤其暗调触发词）。`,
           lora_key: dk.rel_path,
           suggested_weight: cap,
           action: "adjust_style",
@@ -981,6 +1108,26 @@ function renderRefDirectorPanel(container) {
         detail: "高于 0.85 容易表情过夸张，建议调回 0.75。",
         action: "lower_expr",
       });
+    }
+    // Patch 4: Style-Overpowering-Character Face Shield!
+    const styleItems = enabled.filter((x) => x.role === "style" || x.role === "dark_contrast");
+    const styleSum = Number(styleItems.reduce((s, x) => s + Number(x.strength_model || 0), 0).toFixed(2));
+    const activeCharItem = enabled.find((x) => x.role === "character");
+    if (activeCharItem && styleItems.length) {
+      const charW = Number(activeCharItem.strength_model || 0.72);
+      const faceCap = Number(Math.min(3.5, Math.max(1.55, charW * 2.2)).toFixed(2));
+      if (styleSum > faceCap + 0.08) {
+        const ratio = Number((faceCap / styleSum).toFixed(3));
+        warnings.push({
+          kind: "style_overpower_char",
+          severity: "warn",
+          title: `画风总权重碾压角色（画风 ${styleSum.toFixed(2)} vs 角色 ${charW.toFixed(2)}）`,
+          detail: `当前 ${styleItems.length} 款画风总和达角色的 ${(styleSum / Math.max(0.1, charW)).toFixed(1)} 倍，极易把角色洗成路人脸或偏色！建议一键按 ${Math.round(ratio * 100)}% 等比收敛至 ${faceCap.toFixed(2)} 护脸。`,
+          scale_ratio: ratio,
+          suggested_weight: faceCap,
+          action: "scale_down",
+        });
+      }
     }
     return { has_conflicts: warnings.length > 0, severity: warnings.some((w) => w.severity === "err") ? "err" : warnings.length ? "warn" : "ok", warnings };
   }
@@ -1025,14 +1172,28 @@ function renderRefDirectorPanel(container) {
 
     syncActiveWorkflowAspect();
     const activeLoras = collectActiveLorasForDirector();
+    const unsavedAge = ($('[data-cprof="age_body_lock"]')?.value || "").trim();
+    const unsavedInv = ($('[data-cprof="visual_invariants"]')?.value || "").trim();
+    const unsavedLore = ($('[data-cprof="lore_personality"]')?.value || "").trim();
+    const unsavedTaboo = ($('[data-cprof="ooc_taboos"]')?.value || "").trim();
     const charInfo = state.charSourceType === "ai_name" && state.selectedCharNameInfo
-      ? { ...state.selectedCharNameInfo, lore_hint: extraIdea }
+      ? {
+          ...state.selectedCharNameInfo,
+          ...(unsavedAge ? { age_body_lock: unsavedAge } : {}),
+          ...(unsavedInv ? { visual_invariants: unsavedInv } : {}),
+          ...(unsavedTaboo ? { ooc_taboos: unsavedTaboo } : {}),
+          lore_hint: [unsavedLore, extraIdea].filter(Boolean).join("; "),
+        }
       : state.selectedCharLora
         ? {
+            rel_path: state.selectedCharLora.rel_path || "",
             name_zh: state.selectedCharLora.display_name || state.selectedCharLora.filename,
             name_en: "",
             trigger_words: (state.selectedCharLora.triggers || []).join(", "),
-            lore_hint: extraIdea,
+            ...(unsavedAge ? { age_body_lock: unsavedAge } : {}),
+            ...(unsavedInv ? { visual_invariants: unsavedInv } : {}),
+            ...(unsavedTaboo ? { ooc_taboos: unsavedTaboo } : {}),
+            lore_hint: [unsavedLore, extraIdea].filter(Boolean).join("; "),
           }
         : extraIdea
           ? { lore_hint: extraIdea }
@@ -1042,12 +1203,20 @@ function renderRefDirectorPanel(container) {
     const rrBtn = $('[data-role="director-reroll-btn"]');
     if (runBtn) runBtn.disabled = true;
     if (rrBtn) rrBtn.disabled = true;
-    showToast("main-msg", isReroll ? "🎲 正在避开旧方案，构思一个全新脑洞..." : "✨ 视觉导演正在结合画风底子与角色构思发散画面...", "info");
+    showToast(
+      "main-msg",
+      isReroll
+        ? "🎲 正在避开旧方案，构思一个全新脑洞..."
+        : "✨ 视觉导演正在核对外貌/身高档案并结合画风构思发散画面...",
+      "info"
+    );
 
     try {
       const res = await apiPost("/refdirector/director_prompt", {
         gallery_card: state.selectedGalleryCard || null,
+        char_ref_image_b64: state.charRefImageB64 || "",
         break_outfit: state.breakOutfit,
+        use_character_lore: state.useCharacterLore,
         direction: state.direction,
         custom_direction: customDir,
         theme_tag: state.direction === "theme_shoot" ? state.themeTag : "",
@@ -1064,19 +1233,48 @@ function renderRefDirectorPanel(container) {
         canvas_height: state.workflowH,
         extra_instruction: extraIdea,
       });
+      if (res?.needs_char_ref) {
+        state.charProfileEditorOpen = true;
+        renderStep2CharUI();
+        setActiveStep(2);
+        showToast("main-msg", res.error || "请贴一张角色图或简写外貌身高后再生成。", "err");
+        return;
+      }
       if (res?.ok && res.final_prompt) {
         pwEditor.value = res.final_prompt;
         state.lastDirectorNegPatch = Array.isArray(res.negative_prompt_patch) ? res.negative_prompt_patch : [];
         if (res.story_summary_zh) state.avoidScenarios.push(res.story_summary_zh);
+        if (res.character_profile) {
+          state.charProfileInfo = {
+            ok: true,
+            has_cached_profile: true,
+            profile_source: res.character_profile.source || "vision_auto",
+            profile: res.character_profile,
+            can_auto_vision: true,
+          };
+          renderStep2CharUI();
+        }
         const tokStr = recordTokens(res.token_usage);
         const brief = $('[data-role="dir-story-brief"]');
         if (brief) {
           const propsStr = (res.foreground_props_zh || []).join(" · ");
+          const scrubbedStr = (res.scrubbed_dark_triggers || []).join(", ");
+          const visionBadge = res.char_vision_source && res.char_vision_source !== "none"
+            ? `<span class="rd-pill rd-pill-link" style="font-size:9.5px; padding:1px 5px;">👁️ 已看图锁外貌</span>`
+            : "";
+          const loreBadge = res.use_character_lore
+            ? `<span class="rd-pill rd-pill-ok" style="font-size:9.5px; padding:1px 5px;">🧠 已防OOC</span>`
+            : "";
           brief.innerHTML = `
-            <div style="display:flex; justify-content:space-between; align-items:center;">
+            <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <b style="color:#f0abfc;">🎬 本次发散方案（${escapeHtml(res.direction_label || "")} · ${res.break_outfit ? "新穿搭" : "保留原皮"}）</b>
-              <span class="rd-pill rd-pill-ok" style="font-size:10px; padding:1px 6px;">${res.is_zero_neg_model ? "纯净正词" : "正负双路"}</span>
+              <div style="display:flex; gap:4px; flex-wrap:wrap;">
+                ${visionBadge}${loreBadge}
+                <span class="rd-pill rd-pill-ok" style="font-size:9.5px; padding:1px 5px;">${res.is_zero_neg_model ? "纯净正词" : "正负双路"}</span>
+              </div>
             </div>
+            ${res.character_profile?.summary_zh ? `<div style="color:#bae6fd;">🪪 <b>已锁外貌与身高：</b>${escapeHtml(res.character_profile.summary_zh)}</div>` : ""}
+            ${scrubbedStr ? `<div style="color:#a7f3d0;">🛡️ <b>已防偏色清洗暗调触发词：</b><code>${escapeHtml(scrubbedStr)}</code></div>` : ""}
             ${res.story_summary_zh ? `<div>📖 <b>画面故事：</b>${escapeHtml(res.story_summary_zh)}</div>` : ""}
             ${res.micro_expression_zh ? `<div>✨ <b>神态与小动作：</b>${escapeHtml(res.micro_expression_zh)}</div>` : ""}
             ${propsStr ? `<div>🎞️ <b>前景虚化小物件：</b>${escapeHtml(propsStr)}</div>` : ""}
@@ -1289,7 +1487,10 @@ function renderRefDirectorPanel(container) {
             canonical_outfit: character.canonical_outfit,
           };
           state.breakOutfit = !includeOutfit;
+          state.charProfileInfo = null;
+          state.charRefImageB64 = "";
           state.stepDone[2] = true;
+          loadCharProfileInfo();
         }
         renderStep2CharUI();
         syncBreakOutfitUI();
@@ -1420,6 +1621,33 @@ function renderRefDirectorPanel(container) {
     state.mood = ev.target.value || "auto";
     renderLoraAuditBar();
   });
+  $('[data-in="use_character_lore"]')?.addEventListener("change", (ev) => {
+    state.useCharacterLore = ev.target.checked;
+    updateStepSummaries();
+  });
+  root.addEventListener("paste", (ev) => {
+    if (state.activeStep !== 2 || !state.charProfileEditorOpen) return;
+    const items = ev.clipboardData?.items;
+    if (!items) return;
+    for (const it of items) {
+      if (it.type && it.type.startsWith("image/")) {
+        const f = it.getAsFile();
+        if (f) {
+          ev.preventDefault();
+          const reader = new FileReader();
+          reader.onload = () => {
+            if (typeof reader.result === "string") {
+              state.charRefImageB64 = reader.result;
+              renderStep2CharUI();
+              showToast("main-msg", "🖼️ 已粘贴角色参考图！下次生成将直接按此图锁死外貌与身高。", "ok");
+            }
+          };
+          reader.readAsDataURL(f);
+        }
+        break;
+      }
+    }
+  });
   $('[data-in="enhance_micro_expr"]')?.addEventListener("change", (ev) => {
     state.enhanceMicroExpr = ev.target.checked;
     if (!state.exprLoraStatus) loadExpressionLoraStatus();
@@ -1513,10 +1741,15 @@ function renderRefDirectorPanel(container) {
       if (l.role === "character") {
         state.charSourceType = "canvas_lora";
         state.selectedCharLora = { ...l, fromCanvas: true };
+        state.charProfileInfo = null;
+        state.charRefImageB64 = "";
         state.stepDone[2] = true;
+        loadCharProfileInfo();
       } else if (state.selectedCharLora?.rel_path === l.rel_path) {
         state.charSourceType = "none";
         state.selectedCharLora = null;
+        state.charProfileInfo = null;
+        state.charRefImageB64 = "";
         state.stepDone[2] = false;
       }
       renderCanvasStyleList();
@@ -1544,16 +1777,64 @@ function renderRefDirectorPanel(container) {
       state.charSourceType = "local_lora";
       state.selectedCharLora = { ...item, strength_model: Number(item.default_weight || 0.8), strength_clip: Number(item.default_weight || 0.8), fromCanvas: false };
       state.selectedCharNameInfo = null;
+      state.charProfileInfo = null;
+      state.charRefImageB64 = "";
+      state.charProfileEditorOpen = false;
       state.stepDone[2] = true;
       renderStep2CharUI();
       renderLocalCharLoraList();
+      loadCharProfileInfo();
     } else if (act === "change-step2-char") {
       state.charSourceType = "none";
       state.selectedCharLora = null;
       state.selectedCharNameInfo = null;
+      state.charProfileInfo = null;
+      state.charRefImageB64 = "";
+      state.charProfileEditorOpen = false;
       state.stepDone[2] = false;
       renderStep2CharUI();
       if (!state.localCharLoras.length) loadLocalCharLoras();
+    } else if (act === "toggle-char-profile-edit") {
+      state.charProfileEditorOpen = !state.charProfileEditorOpen;
+      renderStep2CharUI();
+    } else if (act === "pick-char-ref-img") {
+      $('[data-role="char-ref-input"]')?.click();
+    } else if (act === "clear-char-ref-img") {
+      state.charRefImageB64 = "";
+      renderStep2CharUI();
+    } else if (act === "save-char-profile") {
+      const tgt = getCurrentCharTarget();
+      if (!tgt.rel_path && !tgt.name) return;
+      const payload = {
+        rel_path: tgt.rel_path,
+        name: tgt.name,
+        profile: {
+          age_body_lock: ($('[data-cprof="age_body_lock"]')?.value || "").trim(),
+          visual_invariants: ($('[data-cprof="visual_invariants"]')?.value || "").trim(),
+          lore_personality: ($('[data-cprof="lore_personality"]')?.value || "").trim(),
+          ooc_taboos: ($('[data-cprof="ooc_taboos"]')?.value || "").trim(),
+        },
+      };
+      btn.disabled = true;
+      try {
+        const res = await apiPost("/refdirector/char_profile", payload);
+        if (res?.ok && res.profile) {
+          state.charProfileInfo = {
+            ok: true,
+            has_cached_profile: true,
+            profile_source: "user_edited",
+            profile: res.profile,
+            can_auto_vision: true,
+          };
+          state.charProfileEditorOpen = false;
+          renderStep2CharUI();
+          showToast("main-msg", "💾 角色外貌与身高档案已永久保存，以后生成直接生效！", "ok");
+        } else {
+          showToast("main-msg", res?.error || "保存失败", "err");
+        }
+      } finally {
+        btn.disabled = false;
+      }
     } else if (act === "run-char-search") {
       const q = ($('[data-in="char_search_query"]')?.value || "").trim();
       const box = $('[data-role="char-search-result"]');
@@ -1568,8 +1849,11 @@ function renderRefDirectorPanel(container) {
           state.charSourceType = "local_lora";
           state.selectedCharLora = { ...res.local_lora, display_name: res.name_zh || res.local_lora.filename, fromCanvas: false };
           state.selectedCharNameInfo = null;
+          state.charProfileInfo = null;
+          state.charRefImageB64 = "";
           state.stepDone[2] = true;
           renderStep2CharUI();
+          loadCharProfileInfo();
           box.innerHTML = `<div style="color:#6ee7b7; font-size:11px;">✅ 本机已装角色 LoRA，已自动选中！</div>`;
         } else if (res?.ok) {
           const links = res.search_links || {};
@@ -1615,8 +1899,11 @@ function renderRefDirectorPanel(container) {
             triggers: d.trained_words || [],
             fromCanvas: false,
           };
+          state.charProfileInfo = null;
+          state.charRefImageB64 = "";
           state.stepDone[2] = true;
           renderStep2CharUI();
+          loadCharProfileInfo();
           btn.textContent = "✅ 已安装";
         } else {
           btn.textContent = "重试";
@@ -1641,8 +1928,11 @@ function renderRefDirectorPanel(container) {
         hair_eye_lock: bh.hair_eye_lock || "",
         canonical_outfit: bh.canonical_outfit || "",
       };
+      state.charProfileInfo = null;
+      state.charRefImageB64 = "";
       state.stepDone[2] = true;
       renderStep2CharUI();
+      loadCharProfileInfo();
     } else if (act === "confirm-step-2") {
       state.stepDone[2] = true;
       setActiveStep(3);
@@ -1650,6 +1940,9 @@ function renderRefDirectorPanel(container) {
       state.charSourceType = "none";
       state.selectedCharLora = null;
       state.selectedCharNameInfo = null;
+      state.charProfileInfo = null;
+      state.charRefImageB64 = "";
+      state.charProfileEditorOpen = false;
       state.stepDone[2] = true;
       renderStep2CharUI();
       setActiveStep(3);
@@ -1710,14 +2003,33 @@ function renderRefDirectorPanel(container) {
       await runDirectorGenerate(true);
     } else if (act === "apply-audit-fixes") {
       const audit = state.lastLoraAudit || computeLocalAudit();
-      for (const w of audit.warnings || []) {
+      const ws = audit.warnings || [];
+      // Apply proportional style scale-down first, then clamp dark_contrast LoRAs so dark LoRA stays <= cap
+      for (const w of ws) {
+        if (w.action === "scale_down" && w.scale_ratio) {
+          const r = Number(w.scale_ratio);
+          state.canvasLoras
+            .filter((x) => x.role !== "character" && x.role !== "expression" && x.useAsStyle)
+            .forEach((x) => {
+              const nw = Math.max(0.1, Number((Number(x.strength_model || 0.4) * r).toFixed(2)));
+              x.strength_model = nw;
+              x.strength_clip = nw;
+            });
+          renderCanvasStyleList();
+        }
+      }
+      for (const w of ws) {
         if (w.action === "lower_char" && state.selectedCharLora) {
           state.selectedCharLora.strength_model = 0.72;
           state.selectedCharLora.strength_clip = 0.72;
           renderStep2CharUI();
         } else if (w.action === "adjust_style" && w.lora_key) {
           const hit = state.canvasLoras.find((x) => x.rel_path === w.lora_key);
-          if (hit) { hit.strength_model = Number(w.suggested_weight || 0.24); hit.strength_clip = hit.strength_model; }
+          if (hit) {
+            const cap = Number(w.suggested_weight || 0.22);
+            hit.strength_model = Math.min(Number(hit.strength_model || cap), cap);
+            hit.strength_clip = hit.strength_model;
+          }
           renderCanvasStyleList();
         } else if (w.action === "lower_expr") {
           state.exprLoraWeight = 0.75;
@@ -1725,7 +2037,7 @@ function renderRefDirectorPanel(container) {
         }
       }
       renderLoraAuditBar();
-      showToast("main-msg", "✅ 已调整为安全权重，写入画布时自动生效！", "ok");
+      showToast("main-msg", "✅ 已一键收敛为护脸安全权重，写入画布时自动生效！", "ok");
     } else if (act === "pw-read-canvas") {
       const r = readPromptFromCanvas();
       if (r.ok) { pwEditor.value = r.text; showToast("main-msg", "📥 已读取画布正面提示词。", "ok"); }
@@ -1795,8 +2107,11 @@ function renderRefDirectorPanel(container) {
           hair_eye_lock: hit.hair_eye_lock,
           canonical_outfit: hit.canonical_outfit,
         };
+        state.charProfileInfo = null;
+        state.charRefImageB64 = "";
         state.stepDone[2] = true;
         renderStep2CharUI();
+        loadCharProfileInfo();
         const cur = pwEditor.value.trim();
         const anchor = hit.prompt_with_outfit || hit.identity_anchor || "";
         if (anchor && !cur.toLowerCase().includes(anchor.slice(0, 28).toLowerCase())) {
