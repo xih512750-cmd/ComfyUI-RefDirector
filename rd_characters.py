@@ -1503,8 +1503,67 @@ def _resolve_lora_abs_path(rel_path: str) -> Optional[_Path]:
     return None
 
 
+_NOISE_TRIGGER_TOKENS = {
+    "masterpiece", "best quality", "very aesthetic", "high quality", "absurdres",
+    "style", "lighting", "contrast", "shadows", "highlights", "dramatic", "dark",
+    "illuminated", "evocative", "volumetric", "oil painting", "brushstroke",
+    "comical_expression", "1girl", "1boy", "solo", "anime", "illustration",
+}
+
+
+def _extract_clean_triggers_from_sidecar(data: Dict[str, Any], max_items: int = 4) -> List[str]:
+    """Safely extract concise real trigger words from .info / .civitai.info / .rgthree-info.json.
+    Handles rgthree dict entries (`{'word': ..., 'civitai': True, 'user': True, 'metadata': True}`)
+    and strictly ignores `metadata: True` training-dataset captions!"""
+    candidates: List[str] = []
+    seen = set()
+
+    def _push(raw_word: Any) -> None:
+        s = str(raw_word or "").strip().strip(",")
+        if not s:
+            return
+        # Guard against raw dict-repr strings or full prose captions
+        if (s.startswith("{") and ("'word'" in s or '"word"' in s)) or "\n" in s:
+            return
+        if len(s) > 48 or len(s.split()) > 5:
+            return
+        low = s.lower()
+        if low in _NOISE_TRIGGER_TOKENS or low in seen:
+            return
+        seen.add(low)
+        candidates.append(s)
+
+    def _ingest(val: Any) -> None:
+        if isinstance(val, list):
+            for entry in val:
+                if isinstance(entry, dict):
+                    # rgthree-info.json mixes real triggers (civitai/user=True) with hundreds of dataset captions (metadata=True)!
+                    is_explicit = bool(entry.get("user") or entry.get("civitai"))
+                    is_meta_only = bool(entry.get("metadata")) and not is_explicit
+                    if is_meta_only:
+                        continue
+                    w = entry.get("word") or entry.get("text") or ""
+                    for part in re.split(r"[,;\n]+", str(w)):
+                        _push(part)
+                elif isinstance(entry, str):
+                    for part in re.split(r"[,;\n]+", entry):
+                        _push(part)
+        elif isinstance(val, str):
+            for part in re.split(r"[,;\n]+", val):
+                _push(part)
+
+    _ingest(data.get("trainedWords"))
+    _ingest(data.get("trained_words"))
+    _ingest(data.get("activation text"))
+    _ingest(data.get("activation_text"))
+    civ_block = (data.get("raw") or {}).get("civitai") if isinstance(data.get("raw"), dict) else None
+    if isinstance(civ_block, dict):
+        _ingest(civ_block.get("trainedWords"))
+    return candidates[:max_items]
+
+
 def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
-    """Read local display name, trainedWords triggers & notes from sidecar .info / .civitai.info / .rgthree-info.json."""
+    """Read local display name, clean trainedWords triggers & notes from sidecar .info / .civitai.info / .rgthree-info.json."""
     stem = _Path(str(rel_path or "").replace("\\", "/")).stem
     out: Dict[str, Any] = {
         "rel_path": rel_path,
@@ -1524,15 +1583,18 @@ def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
             data = _json.loads(sp.read_text(encoding="utf-8", errors="ignore"))
             if not isinstance(data, dict):
                 continue
-            name_cand = str(data.get("anomalous_custom_name") or data.get("name") or (data.get("model") or {}).get("name") or "").strip()
+            name_cand = str(
+                data.get("anomalous_custom_name")
+                or (data.get("model") or {}).get("name")
+                or (((data.get("raw") or {}).get("civitai") or {}).get("model") or {}).get("name")
+                or data.get("name")
+                or ""
+            ).strip()
             if name_cand and out["display_name"] == stem:
                 out["display_name"] = name_cand
-            tw = data.get("trainedWords") or data.get("trained_words") or []
-            if isinstance(tw, list):
-                for w in tw:
-                    ws = str(w or "").strip()
-                    if ws and ws not in out["triggers"]:
-                        out["triggers"].append(ws)
+            for ws in _extract_clean_triggers_from_sidecar(data, max_items=4):
+                if ws not in out["triggers"] and len(out["triggers"]) < 4:
+                    out["triggers"].append(ws)
             note = str(data.get("anomalous_custom_notes") or "").strip()
             if note and not out["note"]:
                 out["note"] = note[:240]

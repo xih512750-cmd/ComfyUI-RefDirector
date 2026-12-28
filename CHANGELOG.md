@@ -5,6 +5,11 @@
 
 # 📋 更新日志（Changelog）
 
+## v1.1.2（2026-12-29）— 热修：修复 `.rgthree-info.json` 触发词解析泄漏字典与训练集长句的问题
+- **🐛 根治生成提示词开头出现 `{'word': ..., 'metadata': True}` 脏内容（`rd_characters.py` / `rd_director.py`）**：
+  - 正确解包 `.rgthree-info.json` 字典格式的 `trainedWords`（`word` 字段），并严格过滤掉纯 `metadata: true` 的数百条训练集标注长句，仅保留真正的 `civitai` / `user` 简短有效触发词；
+  - 选用 **`✨ 打破原皮 · 换新穿搭`** 时，自动过滤角色 LoRA 中的 `default_outfit`、`alt_skin` 等原皮服装触发词，防止拉回原皮穿搭。
+
 ## v1.1.1（2026-12-29）— 热修：彻底修复 DeepSeek / Gemini 思考模型生成提示词返回空文本的问题
 - **🐛 根治「视觉导演未能生成有效提示词，请重试」报错（`rd_vlm.py` / `rd_director.py`）**：
   - 对齐 DeepSeek (`deepseek-flash`) 与 Gemini 2.5/3 思考模型调用规范：开启思考时正确传递 `reasoning_effort` 并将 `max_tokens` 自动提至 `4096`（轻度）/ `8192`（高度），彻底避免思考链耗尽 `2048` 额度导致正文 `content` 为空；

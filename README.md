@@ -17,7 +17,7 @@
 [![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-red.svg)](LICENSE)
 [![Zero VRAM](https://img.shields.io/badge/VRAM-0%20VRAM%20%7C%20requests%20only-brightgreen)]()
 
-## ✨ 核心能力（v1.1.1 — Tela 式四步在线发散工作台 + 离线保底折叠箱）
+## ✨ 核心能力（v1.1.2 — Tela 式四步在线发散工作台 + 离线保底折叠箱）
 1. **🎬 在线 AI 四步发散工作台（核心主舞台 · 大白话一步步引导）**：
    - **① 确认画风底子**：自动扫描当前 ComfyUI 画布权重 LoRA 加载器里开启的 LoRA，智能区分画风/角色/表情，由玩家勾选确认画风基底；
    - **② 选定角色**：优先自动识别画布加载器里的角色 LoRA；未挂载时提供「📂 从本机 LoRA 库选角色」与「🔍 输入角色名搜 C 站下载 / 直接让 AI 按外貌来画」；
@@ -33,7 +33,7 @@ git clone https://github.com/xih512750-cmd/ComfyUI-RefDirector.git
 cd ComfyUI-RefDirector
 pip install -r requirements.txt
 ```
-> 或直接下载 Release 附件 **`ComfyUI-RefDirector-v1.1.1.zip`** 解压到 `ComfyUI/custom_nodes/ComfyUI-RefDirector/`，**彻底重启 ComfyUI** 并按 `Ctrl + Shift + R` 强刷浏览器，左侧栏即出现 **「🎬 视觉导演」**。
+> 或直接下载 Release 附件 **`ComfyUI-RefDirector-v1.1.2.zip`** 解压到 `ComfyUI/custom_nodes/ComfyUI-RefDirector/`，**彻底重启 ComfyUI** 并按 `Ctrl + Shift + R` 强刷浏览器，左侧栏即出现 **「🎬 视觉导演」**。
 
 📋 完整更新日志见：[CHANGELOG.md](CHANGELOG.md) ｜ 🔒 密钥仅保存在插件仓外 `ComfyUI/user/default/ComfyUI-RefDirector/secrets.json`（已装 `ComfyUI-RefStyleLoRA` 时自动共享密钥）。
 

@@ -510,6 +510,37 @@ def generate_director_prompt(
         lore_hint=f"{lore_hint} {custom_dir_clean} {extra_instruction}",
     )
 
+    _SKIP_GENERIC_TRIGS = {
+        "comical_expression", "masterpiece", "best quality", "very aesthetic",
+        "style", "lighting", "contrast", "shadows", "highlights", "dramatic",
+        "dark", "illuminated", "evocative", "volumetric", "oil painting", "brushstroke",
+    }
+    _OUTFIT_ANCHOR_TRIGS = {
+        "default_outfit", "canon_outfit", "original_outfit", "default_costume",
+        "base_outfit", "alt_skin", "default_dress", "default_uniform",
+    }
+
+    def _add_clean_trig(val: Any) -> None:
+        if len(all_trigs) >= 6:
+            return
+        if isinstance(val, dict):
+            if val.get("metadata") and not (val.get("user") or val.get("civitai")):
+                return
+            val = val.get("word") or val.get("text") or ""
+        s = str(val or "").strip().strip(",")
+        if not s or (s.startswith("{") and ("'word'" in s or '"word"' in s)) or "\n" in s:
+            return
+        if len(s) > 48 or len(s.split()) > 5:
+            return
+        low = s.lower()
+        if low in _SKIP_GENERIC_TRIGS:
+            return
+        if eff_break_outfit and low in _OUTFIT_ANCHOR_TRIGS:
+            return
+        if low not in seen_t:
+            seen_t.add(low)
+            all_trigs.append(s)
+
     all_trigs: List[str] = []
     seen_t = set()
     lora_lines: List[str] = []
@@ -525,18 +556,11 @@ def generate_director_prompt(
             has_active_style_lora = True
         disp = str(raw.get("display_name") or raw.get("filename") or raw.get("rel_path") or "").strip()
         lora_lines.append(f"- [{role}] {disp} (weight={w:.2f})")
-        # Skip comical_expression trigger unless user explicitly wants comedy exaggeration; keep style/char triggers!
         t_raw = raw.get("triggers") if isinstance(raw.get("triggers"), list) else re.split(r"[,;\n]+", str(raw.get("trigger_words") or raw.get("triggers") or ""))
         for t in t_raw:
-            ts = str(t or "").strip()
-            if ts and ts.lower() != "comical_expression" and ts.lower() not in seen_t:
-                seen_t.add(ts.lower())
-                all_trigs.append(ts)
+            _add_clean_trig(t)
     for t in re.split(r"[,;\n]+", f"{card_trigs}, {char_triggers}"):
-        ts = t.strip()
-        if ts and ts.lower() != "comical_expression" and ts.lower() not in seen_t:
-            seen_t.add(ts.lower())
-            all_trigs.append(ts)
+        _add_clean_trig(t)
     triggers_str = ", ".join(all_trigs)
 
     char_lines: List[str] = []
