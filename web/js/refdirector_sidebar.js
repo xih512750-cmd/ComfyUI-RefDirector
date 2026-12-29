@@ -1,5 +1,5 @@
 /**
- * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.2.0)
+ * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.3.0)
  *
  * Online-First 4-Step Guided Flow (Primary Stage):
  *   Step 1: Read active canvas LoRA loader & confirm Style Base LoRAs (+ 0-token conflict check)
@@ -75,7 +75,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.2.0";
+  const FRONTEND_VERSION = "1.3.0";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -96,11 +96,15 @@ function renderRefDirectorPanel(container) {
     localCharLoras: [],
     localCharShowAll: false,
     charLookupResult: null,
-    // Step 3: Divergence controls (explicit breakOutfit + lore alignment + top custom + 4 presets + optional micro-expression)
+    // Step 3: Canvas prompt check + divergence controls (v1.3.0 same_vibe_diverge!)
+    canvasPromptText: "",
+    canvasPromptNodeName: "",
+    canvasPromptConfirmed: "unconfirmed", // "unconfirmed" | "match" | "ignore"
+    canvasPromptExpanded: false,
     breakOutfit: true,
     autoLowerCharWeight: true,
     useCharacterLore: true,
-    direction: "daily_candid", // custom | daily_candid | date_warm | theme_shoot | polish_only
+    direction: "daily_candid", // custom | same_vibe_diverge | daily_candid | date_warm | theme_shoot | polish_only
     themeTag: "古风国韵",
     mood: "auto",
     enhanceMicroExpr: false,
@@ -145,7 +149,7 @@ function renderRefDirectorPanel(container) {
   root.innerHTML = `
     <!-- Compact Top Header -->
     <div class="rd-header">
-      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.2.0</span></div>
+      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.3.0</span></div>
       <div class="rd-btn-row" style="gap:4px;">
         <span class="rd-pill rd-pill-slot" data-role="provider-pill" data-act="open-settings-pill" style="cursor:pointer;">检测 API...</span>
         <button class="rd-btn rd-btn-sm" data-act="settings" data-role="settings-toggle-btn">⚙️ 设置 ▾</button>
@@ -315,16 +319,19 @@ function renderRefDirectorPanel(container) {
         </div>
       </div>
 
-      <!-- ================= STEP 3: OUTFIT BREAK + CUSTOM & 4 DIRECTIONS + MICRO-EXPRESSION ================= -->
+      <!-- ================= STEP 3: CANVAS PROMPT CHECK + OUTFIT BREAK + SAME-VIBE / CUSTOM / 4 DIRECTIONS ================= -->
       <div class="rd-step-block" data-role="step-card-3">
         <div class="rd-step-summary" data-act="goto-step" data-step="3">
-          <span class="rd-step-summary-txt" data-role="step3-summary"><b>第 3 步 · 选择发散路线</b>（是否换装 + 发散方向 + 微表情）</span>
+          <span class="rd-step-summary-txt" data-role="step3-summary"><b>第 3 步 · 核对画布提示词 & 选发散路线</b></span>
           <span class="rd-pill rd-pill-slot" data-role="step3-badge">待完成</span>
         </div>
         <div data-role="step3-body" class="rd-hidden" style="display:flex; flex-direction:column; gap:8px;">
+          <!-- 3.0 Active Canvas Positive Prompt Verification Card (v1.3.0) -->
+          <div data-role="canvas-prompt-check-card" style="background:#0c1322; border:1px solid #24334f; border-radius:8px; padding:7px 8px; display:flex; flex-direction:column; gap:5px;"></div>
+
           <!-- 3.1 Explicit User Choice: Break Original Outfit vs Keep Original Outfit -->
           <div style="display:flex; flex-direction:column; gap:4px;">
-            <div style="font-size:11px; color:#cbd5e1; font-weight:600;">① 衣服怎么处理？（由你亲自决定）</div>
+            <div style="font-size:11px; color:#cbd5e1; font-weight:600;">② 衣服怎么处理？（由你亲自决定）</div>
             <div class="rd-tier-group" style="display:flex;">
               <button type="button" class="rd-tier-btn active" style="flex:1; text-align:center;" data-act="set-break-outfit" data-break="1" title="脱掉原皮服装，让 AI 按发散场景自由设计契合角色的新穿搭">✨ 打破原皮 · 换新穿搭</button>
               <button type="button" class="rd-tier-btn" style="flex:1; text-align:center;" data-act="set-break-outfit" data-break="0" title="保留角色原本的招牌服装，重点发散新场景、互动与微表情">👗 保留原皮服装</button>
@@ -335,14 +342,19 @@ function renderRefDirectorPanel(container) {
             </label>
           </div>
 
-          <!-- 3.2 Divergence Direction: TOP Custom + 4 Clear Preset Buttons -->
+          <!-- 3.2 Divergence Direction: TOP Custom + Same-Vibe Visual Transcreation + 4 Clear Preset Buttons -->
           <div style="display:flex; flex-direction:column; gap:5px;">
-            <div style="font-size:11px; color:#cbd5e1; font-weight:600;">② 选择发散方向（单选）</div>
+            <div style="font-size:11px; color:#cbd5e1; font-weight:600;">③ 选择发散方向（单选）</div>
             <button type="button" class="rd-dir-btn rd-dir-btn-custom" data-act="set-direction" data-dir="custom">
               <b>✍️ 自定义发散方向（自由填写 · 拉高上限）</b>
               <span>不受任何固定模板限制，写下你想拍的任何脑洞、服装风格或故事瞬间</span>
             </button>
             <textarea class="rd-textarea rd-hidden" data-in="custom_direction" style="min-height:62px; font-size:11.5px;" placeholder="例：雨夜便利店屋檐下躲雨，手里捧着刚买的热关东煮，回头朝镜头俏皮一笑；或者：穿宽松白衬衫在落地窗前撸猫晒太阳..."></textarea>
+
+            <button type="button" class="rd-dir-btn" data-act="set-direction" data-dir="same_vibe_diverge" data-role="same-vibe-dir-btn" style="border-color:rgba(56,189,248,0.48); background:rgba(14,32,54,0.75);">
+              <b>🌀 同类型视觉发散（保构成美学 · 换构图与角色元素，非 1:1 复刻）</b>
+              <span data-role="same-vibe-dir-sub">沿用上方确认后的画布提示词视觉语法，按当前角色世界观转译建筑/符号并重构动作与走线</span>
+            </button>
 
             <div class="rd-dir-grid">
               <button type="button" class="rd-dir-btn active" data-act="set-direction" data-dir="daily_candid">
@@ -368,7 +380,7 @@ function renderRefDirectorPanel(container) {
 
           <!-- 3.3 Mood & Lighting -->
           <div style="display:flex; align-items:center; gap:6px;">
-            <label style="font-size:11px; color:#cbd5e1; white-space:nowrap;">③ 画面气氛</label>
+            <label style="font-size:11px; color:#cbd5e1; white-space:nowrap;">④ 画面气氛</label>
             <select class="rd-select" data-in="dir_mood" style="flex:1; padding:4px 6px; font-size:11px;">
               <option value="auto">🧠 跟着角色性格自动配光（不崩人设 · 推荐）</option>
               <option value="bright_energetic">☀️ 明亮元气 · 阳光高饱和</option>
@@ -609,6 +621,7 @@ function renderRefDirectorPanel(container) {
 
     const dirLabels = {
       custom: "自定义方向",
+      same_vibe_diverge: "同类型视觉发散",
       daily_candid: "日常抓拍",
       date_warm: "温柔约会",
       theme_shoot: `主题·${state.themeTag}`,
@@ -650,12 +663,116 @@ function renderRefDirectorPanel(container) {
       if (body) body.classList.toggle("rd-hidden", i !== state.activeStep);
     }
     if (state.activeStep === 2 && !state.localCharLoras.length) loadLocalCharLoras();
-    if (state.activeStep === 3 && !state.exprLoraStatus) loadExpressionLoraStatus();
+    if (state.activeStep === 3) {
+      if (!state.exprLoraStatus) loadExpressionLoraStatus();
+      syncCanvasPromptRef(false);
+    }
     if (state.activeStep === 4) {
       syncActiveWorkflowAspect();
       renderLoraAuditBar();
     }
     updateStepSummaries();
+  }
+
+  // ===== v1.3.0 Canvas Positive Prompt Read & 0-Token Pairing Verification =====
+  function syncCanvasPromptRef(forceRefreshFromCanvas = false) {
+    const r = readPromptFromCanvas();
+    const incoming = r?.ok ? String(r.text || "").trim() : "";
+    const nodeName = r?.ok ? String(r.nodeName || "正面提示词") : "";
+    if (forceRefreshFromCanvas || !state.canvasPromptText || (incoming && incoming !== state.canvasPromptText && state.canvasPromptConfirmed === "unconfirmed")) {
+      const changed = incoming !== state.canvasPromptText;
+      state.canvasPromptText = incoming;
+      state.canvasPromptNodeName = nodeName;
+      if (changed && forceRefreshFromCanvas) {
+        state.canvasPromptConfirmed = "unconfirmed";
+      }
+    }
+    renderCanvasPromptCheckCard();
+    syncDirectionUI();
+  }
+
+  function analyzeCanvasPromptMatch() {
+    const txt = (state.canvasPromptText || "").trim();
+    if (!txt) return { empty: true, hits: [], status: "empty" };
+    const low = txt.toLowerCase();
+    const hits = [];
+    const seen = new Set();
+    const pushHit = (tok) => {
+      const clean = String(tok || "").trim();
+      if (!clean || clean.length < 3) return;
+      const k = clean.toLowerCase();
+      if (seen.has(k)) return;
+      if (low.includes(k)) {
+        seen.add(k);
+        hits.push(clean);
+      }
+    };
+    state.canvasLoras
+      .filter((l) => l.role !== "character" && l.role !== "expression" && l.useAsStyle)
+      .forEach((l) => (l.triggers || []).forEach(pushHit));
+    if (state.selectedCharLora) {
+      (state.selectedCharLora.triggers || []).forEach(pushHit);
+    }
+    if (state.selectedCharNameInfo) {
+      pushHit(state.selectedCharNameInfo.name_en);
+      pushHit(state.selectedCharNameInfo.name_zh);
+    }
+    return {
+      empty: false,
+      hits: hits.slice(0, 4),
+      status: hits.length > 0 ? "likely_match" : "uncertain",
+    };
+  }
+
+  function renderCanvasPromptCheckCard() {
+    const card = $('[data-role="canvas-prompt-check-card"]');
+    if (!card) return;
+    const chk = analyzeCanvasPromptMatch();
+    const txt = (state.canvasPromptText || "").trim();
+    const isMatch = state.canvasPromptConfirmed === "match" && Boolean(txt);
+    const isIgnore = state.canvasPromptConfirmed === "ignore";
+
+    let hintHtml = "";
+    if (chk.empty) {
+      hintHtml = `<span style="color:#94a3b8;">⚪ 当前画布正面提示词为空（如需同类型发散，可点右侧「展开/手填」直接贴一段参考词）</span>`;
+    } else if (chk.status === "likely_match") {
+      hintHtml = `<span style="color:#6ee7b7;">🟢 命中当前 LoRA/角色词（<code>${escapeHtml(chk.hits.join(", "))}</code>），高度疑似是一套！请确认：</span>`;
+    } else {
+      hintHtml = `<span style="color:#fde68a;">🟡 未检测到当前 LoRA/角色触发词（可能是上一轮旧词），请核对是否与当前加载器配套：</span>`;
+    }
+
+    const previewBody = state.canvasPromptExpanded
+      ? `<textarea class="rd-textarea" data-in="canvas_prompt_ref_edit" style="min-height:76px; font-size:10.5px; line-height:1.45;" placeholder="这里显示当前画布正面提示词，也可直接粘贴任意参考提示词用于「🌀 同类型视觉发散」...">${escapeHtml(txt)}</textarea>`
+      : txt
+        ? `<div style="background:#080d18; border:1px solid #1e293b; border-radius:5px; padding:5px 7px; font-size:10.5px; color:#cbd5e1; line-height:1.4; max-height:46px; overflow:hidden; word-break:break-word;">${escapeHtml(txt.slice(0, 220))}${txt.length > 220 ? "..." : ""}</div>`
+        : "";
+
+    card.style.borderColor = isMatch ? "rgba(56,189,248,0.65)" : isIgnore ? "#2b3549" : "#24334f";
+    card.innerHTML = `
+      <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+        <span style="font-size:11px; font-weight:700; color:#e0f2fe;">① 核对当前画布提示词${state.canvasPromptNodeName ? ` <span style="font-weight:400; color:#64748b;">(${escapeHtml(state.canvasPromptNodeName)})</span>` : ""}</span>
+        <div class="rd-btn-row" style="gap:4px;">
+          <button type="button" class="rd-btn rd-btn-sm" style="padding:1px 6px; font-size:10px;" data-act="toggle-canvas-prompt-expand">${state.canvasPromptExpanded ? "收起 ▴" : "展开/手填"}</button>
+          <button type="button" class="rd-btn rd-btn-sm" style="padding:1px 6px; font-size:10px;" data-act="refresh-canvas-prompt" title="重新从 ComfyUI 画布读取正面提示词">🔄 重读</button>
+        </div>
+      </div>
+      <div style="font-size:10.5px; line-height:1.4;">${hintHtml}</div>
+      ${previewBody}
+      <div class="rd-tier-group" style="display:flex;">
+        <button type="button" class="rd-tier-btn ${isMatch ? "active" : ""}" style="flex:1; text-align:center; font-size:10.5px;" data-act="confirm-canvas-prompt" data-cpv="match" ${!txt ? "disabled" : ""}>✅ 是配套的（可同类型发散）</button>
+        <button type="button" class="rd-tier-btn ${isIgnore ? "active" : ""}" style="flex:1; text-align:center; font-size:10.5px;" data-act="confirm-canvas-prompt" data-cpv="ignore">❌ 不是 / 旧词（彻底忽略）</button>
+      </div>
+    `;
+
+    card.querySelector('[data-in="canvas_prompt_ref_edit"]')?.addEventListener("input", (ev) => {
+      state.canvasPromptText = String(ev.target.value || "").trim();
+      if (!state.canvasPromptText && state.canvasPromptConfirmed === "match") {
+        state.canvasPromptConfirmed = "unconfirmed";
+      }
+      const matchBtn = card.querySelector('[data-cpv="match"]');
+      if (matchBtn) matchBtn.disabled = !state.canvasPromptText;
+      syncDirectionUI();
+    });
   }
 
   // ===== Step 1: Read & Confirm Canvas LoRAs as Style Base =====
@@ -1024,10 +1141,11 @@ function renderRefDirectorPanel(container) {
     }
   }
 
-  // ===== Zero-Token LoRA Conflict & Face-Shield Auditor (v1.2.0) =====
+  // ===== Zero-Token LoRA Conflict & Face-Shield Auditor (v1.3.0) =====
   const _DARK_RE = /(?:chiaroscuro|drkm4ge|dark[_ -]?mood|dark[_ -]?style|noir|gothic|gloomy|abyss|shadow[_ -]?light|high[_ -]?contrast|暗调|明暗对照|暗黑|深渊)/i;
   const _BRIGHT_RE = /(?:元气|活泼|开朗|阳光|明朗|搞怪|俏皮|治愈|甜美|灿烂|活力|欢快|可爱|午后|咖啡|日系|晴天|白天|日常|约会|cheerful|energetic|sunny|playful|bright|warm|afternoon|cafe|daylight)/i;
-  const _DARK_SCENE_RE = /(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro)/i;
+  const _DARK_SCENE_RE = /(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro|tenebrism|nighttime|dark\s+background|moonlit|neon\s+night)/i;
+  const _WHITE_CANVAS_RE = /(?:off-white|clean\s+white|pure\s+white|white\s+background|white\s+canvas|minimalist\s+(?:light|white|cream)|ivory\s+canvas|high-key|sunlit|daylight|极简白底|冷白留白|白色画布)/i;
 
   function collectActiveLorasForDirector() {
     const out = [];
@@ -1084,8 +1202,11 @@ function renderRefDirectorPanel(container) {
       });
     }
     const sceneHintTxt = `${$('[data-in="custom_direction"]')?.value || ""} ${$('[data-in="extra_idea"]')?.value || ""}`;
-    const wantsBright = ["bright_energetic", "gentle_healing", "lazy_cozy"].includes(state.mood) ||
-      (state.mood === "auto" && !_DARK_SCENE_RE.test(sceneHintTxt) && (["daily_candid", "date_warm"].includes(state.direction) || _BRIGHT_RE.test(sceneHintTxt)));
+    const refPromptConfirmed = state.canvasPromptConfirmed === "match" ? (state.canvasPromptText || "").trim() : "";
+    const wantsBright = state.direction === "same_vibe_diverge" && state.mood === "auto"
+      ? (_WHITE_CANVAS_RE.test(refPromptConfirmed) && !_DARK_SCENE_RE.test(refPromptConfirmed))
+      : ["bright_energetic", "gentle_healing", "lazy_cozy"].includes(state.mood) ||
+        (state.mood === "auto" && !_DARK_SCENE_RE.test(sceneHintTxt) && (["daily_candid", "date_warm"].includes(state.direction) || _BRIGHT_RE.test(sceneHintTxt)));
     if (wantsBright) {
       const cap = ["bright_energetic", "gentle_healing"].includes(state.mood) ? 0.18 : 0.22;
       enabled.filter((x) => x.role === "dark_contrast" && x.strength_model > 0.25).forEach((dk) => {
@@ -1169,6 +1290,12 @@ function renderRefDirectorPanel(container) {
       showToast("main-msg", "你选了「✍️ 自定义发散方向」，请先写下想画的主题或脑洞再生成！", "err");
       return;
     }
+    const useCanvasRef = state.canvasPromptConfirmed === "match" && Boolean((state.canvasPromptText || "").trim());
+    if (state.direction === "same_vibe_diverge" && !useCanvasRef) {
+      setActiveStep(3);
+      showToast("main-msg", "你选了「🌀 同类型视觉发散」，请先在第 3 步核对并点「✅ 是配套的」确认当前画布提示词（或展开粘贴一段参考词）！", "err");
+      return;
+    }
 
     syncActiveWorkflowAspect();
     const activeLoras = collectActiveLorasForDirector();
@@ -1215,6 +1342,8 @@ function renderRefDirectorPanel(container) {
       const res = await apiPost("/refdirector/director_prompt", {
         gallery_card: state.selectedGalleryCard || null,
         char_ref_image_b64: state.charRefImageB64 || "",
+        canvas_prompt_ref: useCanvasRef ? state.canvasPromptText.trim() : "",
+        use_canvas_prompt_ref: useCanvasRef,
         break_outfit: state.breakOutfit,
         use_character_lore: state.useCharacterLore,
         direction: state.direction,
@@ -1258,7 +1387,11 @@ function renderRefDirectorPanel(container) {
         const brief = $('[data-role="dir-story-brief"]');
         if (brief) {
           const propsStr = (res.foreground_props_zh || []).join(" · ");
+          const transStr = (res.transcreated_motifs_zh || []).join(" ｜ ");
           const scrubbedStr = (res.scrubbed_dark_triggers || []).join(", ");
+          const sameVibeBadge = res.used_canvas_prompt_ref
+            ? `<span class="rd-pill rd-pill-link" style="font-size:9.5px; padding:1px 5px;">🌀 同源视觉语法</span>`
+            : "";
           const visionBadge = res.char_vision_source && res.char_vision_source !== "none"
             ? `<span class="rd-pill rd-pill-link" style="font-size:9.5px; padding:1px 5px;">👁️ 已看图锁外貌</span>`
             : "";
@@ -1269,15 +1402,16 @@ function renderRefDirectorPanel(container) {
             <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px;">
               <b style="color:#f0abfc;">🎬 本次发散方案（${escapeHtml(res.direction_label || "")} · ${res.break_outfit ? "新穿搭" : "保留原皮"}）</b>
               <div style="display:flex; gap:4px; flex-wrap:wrap;">
-                ${visionBadge}${loreBadge}
+                ${sameVibeBadge}${visionBadge}${loreBadge}
                 <span class="rd-pill rd-pill-ok" style="font-size:9.5px; padding:1px 5px;">${res.is_zero_neg_model ? "纯净正词" : "正负双路"}</span>
               </div>
             </div>
             ${res.character_profile?.summary_zh ? `<div style="color:#bae6fd;">🪪 <b>已锁外貌与身高：</b>${escapeHtml(res.character_profile.summary_zh)}</div>` : ""}
+            ${transStr ? `<div style="color:#c4b5fd;">🎨 <b>同类母题转译：</b>${escapeHtml(transStr)}</div>` : ""}
             ${scrubbedStr ? `<div style="color:#a7f3d0;">🛡️ <b>已防偏色清洗暗调触发词：</b><code>${escapeHtml(scrubbedStr)}</code></div>` : ""}
-            ${res.story_summary_zh ? `<div>📖 <b>画面故事：</b>${escapeHtml(res.story_summary_zh)}</div>` : ""}
+            ${res.story_summary_zh ? `<div>📖 <b>画面构图故事：</b>${escapeHtml(res.story_summary_zh)}</div>` : ""}
             ${res.micro_expression_zh ? `<div>✨ <b>神态与小动作：</b>${escapeHtml(res.micro_expression_zh)}</div>` : ""}
-            ${propsStr ? `<div>🎞️ <b>前景虚化小物件：</b>${escapeHtml(propsStr)}</div>` : ""}
+            ${propsStr ? `<div>🎞️ <b>视觉点缀 / 前景元素：</b>${escapeHtml(propsStr)}</div>` : ""}
             ${(res.lora_slider_tips || []).length ? `<div style="color:#fde68a;">💡 <b>权重建议：</b>${escapeHtml(res.lora_slider_tips.join("；"))}</div>` : ""}
           `;
           brief.classList.remove("rd-hidden");
@@ -1589,6 +1723,17 @@ function renderRefDirectorPanel(container) {
   }
 
   function syncDirectionUI() {
+    const canSameVibe = state.canvasPromptConfirmed === "match" && Boolean((state.canvasPromptText || "").trim());
+    const svBtn = $('[data-role="same-vibe-dir-btn"]');
+    const svSub = $('[data-role="same-vibe-dir-sub"]');
+    if (svBtn) {
+      svBtn.style.opacity = canSameVibe ? "1" : "0.52";
+    }
+    if (svSub) {
+      svSub.textContent = canSameVibe
+        ? "沿用上方已确认的画布提示词视觉构成美学，按当前角色世界观转译符号并重构新构图（非 1:1 复刻）"
+        : "需先在上方第 ① 项点「✅ 是配套的」确认画布提示词后启用";
+    }
     root.querySelectorAll('[data-act="set-direction"]').forEach((b) => {
       b.classList.toggle("active", b.getAttribute("data-dir") === state.direction);
     });
@@ -1950,9 +2095,44 @@ function renderRefDirectorPanel(container) {
       state.breakOutfit = btn.getAttribute("data-break") === "1";
       syncBreakOutfitUI();
       renderLoraAuditBar();
-    } else if (act === "set-direction") {
-      state.direction = btn.getAttribute("data-dir") || "daily_candid";
+    } else if (act === "refresh-canvas-prompt") {
+      syncCanvasPromptRef(true);
+      showToast("main-msg", state.canvasPromptText ? "🔄 已重新读取画布正面提示词，请核对是否与当前 LoRA 配套。" : "当前画布正面提示词为空。", "info");
+    } else if (act === "toggle-canvas-prompt-expand") {
+      state.canvasPromptExpanded = !state.canvasPromptExpanded;
+      renderCanvasPromptCheckCard();
+    } else if (act === "confirm-canvas-prompt") {
+      const verdict = btn.getAttribute("data-cpv") === "match" ? "match" : "ignore";
+      if (verdict === "match" && !(state.canvasPromptText || "").trim()) {
+        showToast("main-msg", "当前提示词为空，请先点「展开/手填」粘贴参考提示词或「🔄 重读」画布。", "err");
+        return;
+      }
+      state.canvasPromptConfirmed = verdict;
+      if (verdict === "match") {
+        if (state.direction !== "custom") state.direction = "same_vibe_diverge";
+        showToast("main-msg", "✅ 已确认画布提示词为配套词，已为你切至「🌀 同类型视觉发散」（保留构成美学，重构构图与角色符号）！", "ok");
+      } else {
+        if (state.direction === "same_vibe_diverge") state.direction = "daily_candid";
+        showToast("main-msg", "已忽略画布旧提示词，生成时绝不会混入旧词内容。", "info");
+      }
+      renderCanvasPromptCheckCard();
       syncDirectionUI();
+      renderLoraAuditBar();
+    } else if (act === "set-direction") {
+      const nextDir = btn.getAttribute("data-dir") || "daily_candid";
+      if (nextDir === "same_vibe_diverge" && !(state.canvasPromptConfirmed === "match" && (state.canvasPromptText || "").trim())) {
+        if ((state.canvasPromptText || "").trim()) {
+          showToast("main-msg", "请先在上方第 ① 项点「✅ 是配套的」确认画布提示词属于当前这套画风后再使用同类型发散！", "info");
+        } else {
+          state.canvasPromptExpanded = true;
+          renderCanvasPromptCheckCard();
+          showToast("main-msg", "当前画布无提示词，已展开文本框——可粘贴一段参考提示词再点「✅ 是配套的」！", "info");
+        }
+        return;
+      }
+      state.direction = nextDir;
+      syncDirectionUI();
+      renderLoraAuditBar();
       if (state.direction === "custom") setTimeout(() => $('[data-in="custom_direction"]')?.focus(), 60);
     } else if (act === "pick-theme-tag") {
       state.themeTag = btn.getAttribute("data-ttag") || "古风国韵";
@@ -1991,6 +2171,10 @@ function renderRefDirectorPanel(container) {
       if (state.direction === "custom" && !($('[data-in="custom_direction"]')?.value || "").trim()) {
         $('[data-in="custom_direction"]')?.focus();
         showToast("main-msg", "你选了「✍️ 自定义发散方向」，请先在上方文本框写下想画的主题或脑洞再进入下一步！", "err");
+        return;
+      }
+      if (state.direction === "same_vibe_diverge" && !(state.canvasPromptConfirmed === "match" && (state.canvasPromptText || "").trim())) {
+        showToast("main-msg", "请先在上方第 ① 项点「✅ 是配套的」确认当前画布提示词后再进入下一步！", "err");
         return;
       }
       state.stepDone[3] = true;
@@ -2156,6 +2340,7 @@ function renderRefDirectorPanel(container) {
 
   // Initial sync
   syncBreakOutfitUI();
+  syncCanvasPromptRef(true);
   syncDirectionUI();
   syncUndoHistoryUI();
   refreshStatus();
@@ -2163,6 +2348,7 @@ function renderRefDirectorPanel(container) {
   syncActiveWorkflowAspect();
   setTimeout(() => {
     scanCanvasLoras(true);
+    syncCanvasPromptRef(false);
     syncActiveWorkflowAspect();
   }, 900);
 
@@ -2170,6 +2356,7 @@ function renderRefDirectorPanel(container) {
     root,
     onReattach() {
       scanCanvasLoras(true);
+      syncCanvasPromptRef(false);
       syncActiveWorkflowAspect();
       renderLoraAuditBar();
     },

@@ -63,6 +63,7 @@ async def handle_status(request: web.Request) -> web.Response:
                 "version": rd_config.PLUGIN_VERSION,
                 "features": [
                     "guided_4step_workbench",
+                    "canvas_prompt_verify_same_vibe",
                     "local_char_lora_picker",
                     "auto_char_visual_grounding",
                     "char_lore_personality_toggle",
@@ -443,6 +444,7 @@ async def handle_lora_conflict_audit(request: web.Request) -> web.Response:
         has_custom_outfit=bool(body.get("has_custom_outfit", False)),
         fine_expression=bool(body.get("fine_expression", True)),
         lore_hint=str(body.get("lore_hint") or "").strip(),
+        canvas_prompt_ref=str(body.get("canvas_prompt_ref") or "").strip(),
         max_total_style_weight=float(body.get("max_total_style_weight", 3.50) or 3.50),
     )
     return web.json_response(res)
@@ -483,6 +485,8 @@ async def handle_director_prompt(request: web.Request) -> web.Response:
                 direction=str(body.get("direction") or "daily_candid").strip(),
                 custom_direction=str(body.get("custom_direction") or "").strip(),
                 theme_tag=str(body.get("theme_tag") or "").strip(),
+                canvas_prompt_ref=str(body.get("canvas_prompt_ref") or "").strip(),
+                use_canvas_prompt_ref=bool(body.get("use_canvas_prompt_ref", False)),
                 use_character_lore=bool(body.get("use_character_lore", True)),
                 enhance_micro_expression=bool(body.get("enhance_micro_expression", False)),
                 avoid_scenarios=body.get("avoid_scenarios") if isinstance(body.get("avoid_scenarios"), list) else (),

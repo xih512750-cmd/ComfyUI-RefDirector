@@ -12,7 +12,7 @@ Companion plugin to ComfyUI-RefStyleLoRA (zero hard dependency; auto-shares API 
 
 from .rd_routes import register_routes
 
-__version__ = "1.2.0"
+__version__ = "1.3.0"
 __author__ = "抖音 · 歳歳念知音"
 __copyright__ = "仅供学习交流，转载请注明出处"
 __provenance_sig__ = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="

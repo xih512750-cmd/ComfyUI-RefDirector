@@ -116,7 +116,17 @@ _BRIGHT_LORE_HINT_RE = re.compile(
     re.IGNORECASE,
 )
 _DARK_SCENE_HINT_RE = re.compile(
-    r"(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro)",
+    r"(?:深夜|暗黑|哥特|废墟|雨夜|暗调|赛博夜景|恐怖|暗影|卡拉瓦乔|明暗对照|noir|gothic|midnight|horror|abyss|chiaroscuro|tenebrism|nighttime|dark\s+background|moonlit|neon\s+night)",
+    re.IGNORECASE,
+)
+_WHITE_OR_HIGHKEY_CANVAS_RE = re.compile(
+    r"(?:off-white|clean\s+white|pure\s+white|white\s+background|white\s+canvas|minimalist\s+(?:light|white|cream)|ivory\s+canvas|high-key|sunlit|daylight|bright\s+morning|极简白底|冷白留白|白色画布)",
+    re.IGNORECASE,
+)
+_GRAPHIC_POSTER_MEDIUM_RE = re.compile(
+    r"(?:off-white\s+(?:background|canvas)|white\s+(?:background|canvas)|minimalist\s+(?:canvas|background)|cast\s+(?:drop\s+)?shadow|paper\s+shadow|"
+    r"gold\s+leaf|gold\s+foil|impasto\s+(?:ribbon|stroke|slash|brush)|ink\s+(?:splash|ribbon|splatter|wash)|geometric\s+(?:circle|ring|blueprint|linework|diagram)|"
+    r"architectural\s+line(?:\s+art|work)|flat\s+graphic|collage|editorial\s+poster|泼墨|金箔|留白|平面构成|几何线框)",
     re.IGNORECASE,
 )
 _DARK_STYLE_TRIGGER_RE = re.compile(
@@ -229,6 +239,7 @@ def audit_lora_conflicts(
     has_custom_outfit: bool = False,
     fine_expression: bool = True,
     lore_hint: str = "",
+    canvas_prompt_ref: str = "",
     max_total_style_weight: float = 3.50,
 ) -> Dict[str, Any]:
     enabled: List[Dict[str, Any]] = []
@@ -296,12 +307,17 @@ def audit_lora_conflicts(
                     "action": "adjust",
                 })
 
-    wants_bright = mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy") or (
-        mode_norm == "diverge"
-        and mood_norm == "auto"
-        and not _DARK_SCENE_HINT_RE.search(lore_hint or "")
-        and (str(direction or "").lower() in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(lore_hint or "")))
-    )
+    dir_low = str(direction or "").lower()
+    cp_ref_str = str(canvas_prompt_ref or "").strip()
+    if dir_low == "same_vibe_diverge" and mood_norm == "auto":
+        wants_bright = bool(_WHITE_OR_HIGHKEY_CANVAS_RE.search(cp_ref_str)) and not bool(_DARK_SCENE_HINT_RE.search(cp_ref_str))
+    else:
+        wants_bright = mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy") or (
+            mode_norm == "diverge"
+            and mood_norm == "auto"
+            and not _DARK_SCENE_HINT_RE.search(lore_hint or "")
+            and (dir_low in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(lore_hint or "")))
+        )
     if wants_bright:
         dark_cap = 0.18 if mood_norm in ("bright_energetic", "gentle_healing") else 0.22
         for dk in [x for x in enabled if x["role"] == "dark_contrast"]:
@@ -392,6 +408,7 @@ def _strip_director_dirty_syntax(text: str, *, is_zero_neg: bool = True) -> str:
     s = _clean_prompt_output(text)
     s = _DIRECTOR_BRACKET_LABEL_RE.sub("", s)
     s = _ABSTRACT_CHAR_CLICHE_RE.sub("", s)
+    s = re.sub(r"(?:,\s*)?\(\s*none\s*\)\s*$", "", s, flags=re.IGNORECASE)
     s = re.sub(r"\s*\n+\s*", ", ", s)
     if is_zero_neg:
         s = _ZERO_NO_PAREN_RE.sub("", s)
@@ -420,7 +437,23 @@ def _resolve_gallery_card_image(card: Optional[Dict[str, Any]]) -> Optional[Imag
 DIRECTOR_DIRECTION_GUIDES: Dict[str, Dict[str, str]] = {
     "custom": {
         "label": "自定义发散方向",
-        "en_rule": "CUSTOM HIGH-CEILING DIRECTION: Follow the user's custom creative direction with bold, tasteful cinematic imagination — invent rich storytelling details, authentic character reactions, coherent lighting, and 2-3 blurred foreground life/story props that elevate the user's exact concept.",
+        "en_rule": "CUSTOM HIGH-CEILING DIRECTION: Follow the user's custom creative direction with bold, tasteful cinematic imagination — invent rich storytelling details, authentic character reactions, coherent lighting, and 2-3 medium-appropriate foreground/graphic accents that elevate the user's exact concept.",
+    },
+    "same_vibe_diverge": {
+        "label": "同类型视觉发散",
+        "en_rule": (
+            "SAME-VISUAL-GRAMMAR TRANSCREATION (保视觉构成美学 · 换构图与角色专属符号 · 严禁 1:1 复刻): "
+            "Study the confirmed canvas reference prompt to LOCK 100% of its visual design grammar (canvas ground/negative space/cast drop shadows, "
+            "core brushwork/ink/gold-leaf/impasto/linework graphic mediums, color palette & accent color discipline, and lighting polarity). "
+            "THEN COMPLETELY RE-AUTHOR THE COMPOSITION FOR THE TARGET CHARACTER (NEVER 1:1 COPY!): "
+            "(1) STRIP the original character's identity, hair, face, pose, gaze angle, and hand props; "
+            "(2) LORE-DRIVEN MOTIF TRANSCREATION — translate every specific cultural building, emblem, geometric ring, or prop in the reference prompt "
+            "into an EQUIVALENT-WEIGHT visual motif native to the target character's own franchise & lore "
+            "(for example: Roman columns + western astrolabe + folding fan -> for a Chinese mystic character: cliffside Chinese pavilions & pines + Bagua/compass linework + ink spirit birds & floating vermilion talismans); "
+            "(3) BRAND-NEW COMPOSITION FLOW — invent a distinctly different graphic flow line (e.g., bold diagonal slash, circular ink-gold vortex, sweeping S-curve, upright iconic front stance vs dynamic side turn), "
+            "fresh body gesture, and fresh 5-part micro-expression; "
+            "(4) MEDIUM-ADAPTIVE ACCENTS — strictly obey the reference prompt's artistic medium (for minimalist white-canvas/graphic-collage/poster art, use matching floating graphic accents & cast shadows — NEVER force unrelated cafe/tabletop everyday bokeh props!)."
+        ),
     },
     "daily_candid": {
         "label": "日常生活抓拍",
@@ -451,6 +484,8 @@ def generate_director_prompt(
     direction: str = "daily_candid",
     custom_direction: str = "",
     theme_tag: str = "",
+    canvas_prompt_ref: str = "",
+    use_canvas_prompt_ref: bool = False,
     use_character_lore: bool = True,
     enhance_micro_expression: bool = False,
     avoid_scenarios: Sequence[str] = (),
@@ -530,6 +565,7 @@ def generate_director_prompt(
     lore_hint = str(cinfo.get("lore_hint") or "").strip()
     custom_dir_clean = str(custom_direction or "").strip()
     theme_clean = str(theme_tag or "").strip()
+    confirmed_canvas_prompt = str(canvas_prompt_ref or "").strip() if bool(use_canvas_prompt_ref) else ""
 
     if dir_key == "custom" and not custom_dir_clean and not (extra_instruction or "").strip() and not (user_draft or "").strip():
         return {
@@ -538,7 +574,14 @@ def generate_director_prompt(
             "error": "你选择了「自定义发散方向」，请先在上方输入框写下想画的场景、氛围或脑洞！",
         }
 
-    if eff_ref_img is None and not (user_draft or "").strip() and not char_name and not (extra_instruction or "").strip() and not card_title and not custom_dir_clean and not merged_loras:
+    if dir_key == "same_vibe_diverge" and not confirmed_canvas_prompt:
+        return {
+            "ok": False,
+            "final_prompt": "",
+            "error": "你选择了「🌀 同类型视觉发散」，请先在第 3 步核对并点「✅ 是这套画风的词」确认当前画布提示词（或展开粘贴一段参考提示词）！",
+        }
+
+    if eff_ref_img is None and not confirmed_canvas_prompt and not (user_draft or "").strip() and not char_name and not (extra_instruction or "").strip() and not card_title and not custom_dir_clean and not merged_loras:
         return {
             "ok": False,
             "final_prompt": "",
@@ -616,6 +659,7 @@ def generate_director_prompt(
         has_custom_outfit=bool((custom_outfit or "").strip()),
         fine_expression=True,
         lore_hint=f"{lore_hint} {custom_dir_clean} {extra_instruction}",
+        canvas_prompt_ref=confirmed_canvas_prompt,
     )
 
     # Patch 2: Strictly separate CHARACTER triggers (go FIRST!) from STYLE triggers (go LAST + dark scrubbing!)
@@ -630,14 +674,18 @@ def generate_director_prompt(
     }
 
     combined_scene_hint = f"{custom_dir_clean} {extra_instruction} {lore_hint}"
-    is_bright_or_daytime = (
-        mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy")
-        or (
-            mood_norm == "auto"
-            and not _DARK_SCENE_HINT_RE.search(combined_scene_hint)
-            and (dir_key in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(combined_scene_hint)))
+    if dir_key == "same_vibe_diverge" and mood_norm == "auto":
+        # Follow confirmed canvas prompt polarity: scrub dark triggers ONLY if reference prompt is bright/white-canvas and not dark/nocturnal!
+        is_bright_or_daytime = bool(_WHITE_OR_HIGHKEY_CANVAS_RE.search(confirmed_canvas_prompt)) and not bool(_DARK_SCENE_HINT_RE.search(confirmed_canvas_prompt))
+    else:
+        is_bright_or_daytime = (
+            mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy")
+            or (
+                mood_norm == "auto"
+                and not _DARK_SCENE_HINT_RE.search(combined_scene_hint)
+                and (dir_key in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(combined_scene_hint)))
+            )
         )
-    )
 
     char_trigs_list: List[str] = []
     style_trigs_list: List[str] = []
@@ -848,6 +896,49 @@ def generate_director_prompt(
     corridor_ctx = f"\nOptional Visual Style Base: 「{card_title}」" + (f" (cue: {card_scene_hint})" if card_scene_hint else "") if card_title else ""
     draft_block = f"\nExisting prompt draft (if helpful):\n{user_draft.strip()[:600]}" if (user_draft or "").strip() else ""
     extra_block = f"\nExtra user idea (MUST weave in): {extra_instruction.strip()[:400]}" if (extra_instruction or "").strip() else ""
+    canvas_ref_block = ""
+    if confirmed_canvas_prompt:
+        if dir_key == "same_vibe_diverge":
+            canvas_ref_block = (
+                f"\nCONFIRMED CANVAS REFERENCE PROMPT (SOURCE OF VISUAL DESIGN GRAMMAR — DO NOT 1:1 COPY POSE/LAYOUT/OLD CHARACTER!):\n"
+                f'"""\n{confirmed_canvas_prompt[:2200]}\n"""\n'
+                "MANDATORY SAME-VIBE TRANSCREATION CHECKLIST:\n"
+                "1) LOCK 100% of its visual design grammar: canvas ground/negative space/cast drop shadows, core graphic/impasto/ink/metallic/foil mediums, restrained color palette & accent color discipline, and atmospheric/lighting polarity.\n"
+                "2) LORE-DRIVEN MOTIF TRANSCREATION: Replace EVERY specific cultural architecture, background structure, geometric diagram/emblem, and hand prop from the reference prompt with EQUIVALENT-WEIGHT visual motifs native to the target character's world & lore!\n"
+                "3) BREAK 1:1 REPLICATION: Invent a distinctly different composition flow (e.g., bold diagonal slash, sweeping arc, circular vortex, or upright centered presence vs dynamic side turn), different body pose, and different gaze/hand gesture!\n"
+                "4) STRIP ALL OLD SUBJECTS: Completely discard the reference prompt's original character, hair, eyes, and clothing; render ONLY the locked target character above!\n"
+                "5) KEEP STYLE HARMONY: Integrate the character's outfit (whether keeping canon outfit or breaking into a new outfit) seamlessly into this exact palette/material/brushwork grammar!"
+            )
+        else:
+            canvas_ref_block = (
+                f"\nCONFIRMED CANVAS PROMPT CONTEXT (user confirmed this belongs to the current LoRA setup — draw only light aesthetic/world harmony from it while prioritizing the chosen direction below; strip any old character completely):\n"
+                f'"""\n{confirmed_canvas_prompt[:1400]}\n"""'
+            )
+
+    is_graphic_collage_style = bool(
+        confirmed_canvas_prompt and _GRAPHIC_POSTER_MEDIUM_RE.search(confirmed_canvas_prompt)
+    ) or bool(_GRAPHIC_POSTER_MEDIUM_RE.search(custom_dir_clean))
+    if dir_key == "same_vibe_diverge" or is_graphic_collage_style:
+        props_mandate = (
+            "- VISUAL ACCENTS & FOREGROUND ELEMENTS (MEDIUM-ADAPTIVE — CRITICAL): Strictly match the reference prompt's artistic format! "
+            "If the visual grammar is minimalist white-canvas / graphic-design collage / impasto-ink ribbon / concept art poster, "
+            "use 2-3 cohesive floating graphic/symbolic accents native to the target character's world "
+            "(e.g., drifting talismans, ink-and-gold splashes, transformed ink spirit birds, delicate architectural linework, floating foil flecks, crisp cast paper drop-shadows) "
+            "and STRICTLY DO NOT insert unrelated tabletop/cafe bokeh objects! "
+            "Only if the reference prompt is a grounded environmental scene should you use 2-3 softly blurred environmental foreground props matching that world."
+        )
+    else:
+        props_mandate = (
+            "- FOREGROUND PROPS: 2-3 concrete age-appropriate everyday/storytelling props softly blurred in the foreground (ZERO foreign weapons unless asked!)."
+        )
+
+    mood_rule_effective = mood_spec["en_rule"]
+    if dir_key == "same_vibe_diverge" and mood_norm == "auto" and confirmed_canvas_prompt:
+        mood_rule_effective = (
+            "Faithfully preserve the confirmed canvas reference prompt's visual lighting polarity, canvas ground brightness/shadows, "
+            "and restrained color-palette discipline while keeping the target character's true hair & eye colors crisp and unstained."
+        )
+
     dark_scrub_note = (
         f"\n- BRIGHT/DAYTIME COLOR-CAST PROTECTION: Keep hair colors crisp and true to the character (e.g. keep silver/white hair genuinely bright silver-white, NOT dyed dark teal/blue by heavy dark shadows!). Scrubbed dark triggers: {', '.join(scrubbed_dark_triggers)}."
         if scrubbed_dark_triggers
@@ -855,7 +946,7 @@ def generate_director_prompt(
     )
 
     vlm_prompt = f"""You are an elite Visual Director & Prompt Architect for {base_disp}.
-{img_manifest}{corridor_ctx}
+{img_manifest}{corridor_ctx}{canvas_ref_block}
 
 Target Character, Physical Locks & Wardrobe Policy:
 {char_block}
@@ -869,7 +960,7 @@ Pre-Flight LoRA Conflict Audit:
 STRICT TOKEN ORDERING POLICY (CRITICAL — NEVER PUT STYLE TRIGGERS BEFORE CHARACTER!):
 1) `global_guard` MUST start with: `{char_triggers_str or '1girl, solo'}` -> `1girl, solo` (or exact subject count) -> EXACT age/height/body proportions -> CONCRETE physical appearance (exact hair color & highlights, exact hairstyle geometry, bang eye coverage, eye color, signature hairpins/horns/ears) -> framing & camera angle.
 2) `subject_expression` MUST describe: outfit (breaking/keeping as chosen, strictly age-appropriate if lore alignment is enabled) + pose + vivid 5-part micro-expression & hand gesture.
-3) `environment_props` MUST describe: 2-3 softly blurred foreground storytelling props + mid/background setting + clean lighting & atmosphere, ending cleanly with these mood-safe style triggers ONLY at the tail: `{style_triggers_str or '(none)'}`.
+3) `environment_props` MUST describe: medium-adaptive visual accents / foreground props + background motifs/setting + clean lighting, shadows & atmosphere{f", ending cleanly with these mood-safe style triggers ONLY at the tail: `{style_triggers_str}`" if style_triggers_str else " (do NOT append '(none)' or any placeholder text at the end)"}.
 
 HARD ANTI-HALLUCINATION & ANTI-CLICHE RULES (ZERO TOLERANCE):
 - NEVER write abstract useless filler phrases like "keeping her recognizable facial structure", "signature hair silhouette", "iconic appearance", or "distinctive features"! ALWAYS describe concrete colors and geometric shapes instead.
@@ -879,13 +970,13 @@ HARD ANTI-HALLUCINATION & ANTI-CLICHE RULES (ZERO TOLERANCE):
 {direction_block}{avoid_block}
 
 Mood & Lighting Directive ({mood_spec['label']}):
-- {mood_spec['en_rule']}
+- {mood_rule_effective}
 
 MICRO-EXPRESSION 5-PART MANDATE:
 - NEVER write lazy bare words like "happy", "sad", "cute", or "smiling".
 - Specify ALL 5 micro-details naturally in `subject_expression`:
   (1) eyebrow angle/curve, (2) eye gaze focus & pupil sparkle, (3) cheek blush/tension, (4) subtle lip micro-motion, (5) in-progress/interrupted hand gesture.{expr_boost_rule}
-- FOREGROUND PROPS: 2-3 concrete age-appropriate everyday/storytelling props softly blurred in the foreground (ZERO foreign weapons unless asked!).
+{props_mandate}
 
 {anti_drift_rule}
 
@@ -895,9 +986,10 @@ Output Format Rule for the 3 prompt blocks:
 
 Return STRICT JSON ONLY (no markdown outside JSON):
 {{
-  "story_summary_zh": "用一句接地气的大白话描述这次画面故事与穿搭瞬间（<=55字）",
+  "story_summary_zh": "用一句接地气的大白话描述这次画面构图、风格意象与瞬间（<=60字）",
+  "transcreated_motifs_zh": ["若做了同类型视觉转译，列出 1-3 条『原元素 -> 新角色专属元素』对照，否则空数组"],
   "micro_expression_zh": "微表情与手部小动作速览（眉/眼/颊/唇/手，<=48字）",
-  "foreground_props_zh": ["前景小物件1", "前景小物件2", "前景小物件3"],
+  "foreground_props_zh": ["视觉点缀/前景元素1", "视觉点缀/前景元素2", "视觉点缀/前景元素3"],
   "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
   "extracted_char_profile": {{
     "franchise": "所属作品中文名（如 绝区零，不确定留空）",
@@ -996,6 +1088,7 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             neg_list = [str(x).strip() for x in raw_neg if str(x).strip()][:10]
 
         fg_props = parsed.get("foreground_props_zh") if isinstance(parsed.get("foreground_props_zh"), list) else []
+        trans_motifs = parsed.get("transcreated_motifs_zh") if isinstance(parsed.get("transcreated_motifs_zh"), list) else []
         slider_tips = parsed.get("lora_slider_tips") if isinstance(parsed.get("lora_slider_tips"), list) else []
         story_zh = str(parsed.get("story_summary_zh") or parsed.get("lore_calibration") or "").strip()
 
@@ -1004,6 +1097,7 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "gen_mode": mode_norm,
             "break_outfit": eff_break_outfit,
             "use_character_lore": bool(use_character_lore),
+            "used_canvas_prompt_ref": bool(confirmed_canvas_prompt),
             "direction": dir_key,
             "direction_label": dir_spec["label"],
             "mood_override": mood_norm,
@@ -1018,6 +1112,7 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "blocks": {"global_guard": b_global, "subject_expression": b_subj, "environment_props": b_env},
             "story_summary_zh": story_zh,
             "lore_calibration": story_zh,
+            "transcreated_motifs_zh": [str(m).strip() for m in trans_motifs if str(m).strip()][:4],
             "micro_expression_zh": str(parsed.get("micro_expression_zh") or "").strip(),
             "foreground_props_zh": [str(p).strip() for p in fg_props if str(p).strip()][:4],
             "lora_slider_tips": [str(t).strip() for t in slider_tips if str(t).strip()][:4],
