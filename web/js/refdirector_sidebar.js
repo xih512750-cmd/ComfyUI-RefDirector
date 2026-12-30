@@ -1,5 +1,5 @@
 /**
- * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.3.1)
+ * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.4.0)
  *
  * Online-First 4-Step Guided Flow (Primary Stage):
  *   Step 1: Read active canvas LoRA loader & confirm Style Base LoRAs (+ 0-token conflict check)
@@ -75,7 +75,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.3.1";
+  const FRONTEND_VERSION = "1.4.0";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -149,10 +149,20 @@ function renderRefDirectorPanel(container) {
   root.innerHTML = `
     <!-- Compact Top Header -->
     <div class="rd-header">
-      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.3.1</span></div>
+      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" data-act="check-update" title="点击手动检查 GitHub 最新版本" style="font-size:11px; font-weight:500; color:#64748b; cursor:pointer;">v1.4.0</span></div>
       <div class="rd-btn-row" style="gap:4px;">
         <span class="rd-pill rd-pill-slot" data-role="provider-pill" data-act="open-settings-pill" style="cursor:pointer;">检测 API...</span>
         <button class="rd-btn rd-btn-sm" data-act="settings" data-role="settings-toggle-btn">⚙️ 设置 ▾</button>
+      </div>
+    </div>
+
+    <!-- Auto Update Notice & 1-Click Self-Update Banner -->
+    <div data-role="update-banner" class="rd-toast rd-toast-info rd-hidden" style="display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; border-color:rgba(99,102,241,0.55); background:rgba(79,70,229,0.16); color:#e0e7ff;">
+      <span data-role="update-text" style="flex:1; min-width:140px;">🆕 发现新版本</span>
+      <div class="rd-btn-row" style="gap:4px; flex-wrap:nowrap;">
+        <button type="button" class="rd-btn rd-btn-sm rd-btn-accent" data-act="apply-update" data-role="apply-update-btn" style="padding:2px 8px; white-space:nowrap;">⬇️ 一键更新</button>
+        <a data-role="update-link" class="rd-btn rd-btn-sm rd-link" style="color:#a5b4fc; white-space:nowrap;" href="#" target="_blank" rel="noopener noreferrer">日志 ↗</a>
+        <button type="button" class="rd-btn rd-btn-sm" data-act="dismiss-update" title="本次隐藏" style="padding:2px 6px;">✕</button>
       </div>
     </div>
 
@@ -1666,6 +1676,93 @@ function renderRefDirectorPanel(container) {
     } catch {}
   }
 
+  async function checkForUpdates(force = false) {
+    try {
+      const res = await apiGet(force ? "/refdirector/check_update?force=1" : "/refdirector/check_update");
+      if (!res?.ok) return;
+      const banner = $('[data-role="update-banner"]');
+      const txt = $('[data-role="update-text"]');
+      const lnk = $('[data-role="update-link"]');
+      const applyBtn = $('[data-role="apply-update-btn"]');
+      if (res.pending_restart_version && !res.has_update) {
+        if (txt) txt.textContent = `✅ 已更新至 v${res.pending_restart_version}，请重启 ComfyUI 并强刷网页生效！`;
+        if (applyBtn) applyBtn.classList.add("rd-hidden");
+        if (banner) {
+          banner.style.borderColor = "rgba(52,211,153,0.55)";
+          banner.style.background = "rgba(16,185,129,0.16)";
+          banner.style.color = "#a7f3d0";
+          banner.classList.remove("rd-hidden");
+        }
+        return;
+      }
+      if (!res.has_update) {
+        if (force) {
+          showToast(
+            "main-msg",
+            res.checked
+              ? `✅ 当前已是最新版本 v${res.current_version}（GitHub 最新：v${res.latest_version}）。`
+              : "⚠️ 暂时无法连接 GitHub 检查更新，请稍后重试。",
+            res.checked ? "ok" : "info"
+          );
+        }
+        return;
+      }
+      if (txt) {
+        txt.textContent = `🆕 发现新版本 v${res.latest_version}（当前 v${res.current_version}）`;
+        if (res.release_summary) txt.title = res.release_summary;
+      }
+      if (lnk) {
+        const safeUrl = safeHttpUrl(res.release_url);
+        lnk.setAttribute("href", safeUrl === "#" ? "https://github.com/xih512750-cmd/ComfyUI-RefDirector/releases" : safeUrl);
+      }
+      if (applyBtn) {
+        applyBtn.disabled = false;
+        applyBtn.textContent = "⬇️ 一键更新";
+        applyBtn.classList.remove("rd-hidden");
+      }
+      banner?.classList.remove("rd-hidden");
+    } catch {}
+  }
+
+  async function applyOneClickUpdate() {
+    const banner = $('[data-role="update-banner"]');
+    const txt = $('[data-role="update-text"]');
+    const applyBtn = $('[data-role="apply-update-btn"]');
+    if (applyBtn) {
+      applyBtn.disabled = true;
+      applyBtn.textContent = "⏳ 更新中...";
+    }
+    showToast("main-msg", "⬇️ 正在从 GitHub 官方 Release 拉取新版并安全覆盖（仓外密钥与收藏完好保留）...", "info");
+    try {
+      const res = await apiPost("/refdirector/apply_update", {});
+      if (res?.ok && res.updated) {
+        if (txt) txt.textContent = `✅ 已更新至 v${res.to_version}！请重启 ComfyUI 并按 Ctrl+Shift+R 生效`;
+        if (applyBtn) applyBtn.classList.add("rd-hidden");
+        if (banner) {
+          banner.style.borderColor = "rgba(52,211,153,0.55)";
+          banner.style.background = "rgba(16,185,129,0.16)";
+          banner.style.color = "#a7f3d0";
+        }
+        showToast("main-msg", res.message || `✅ 已自动更新至 v${res.to_version}，请重启 ComfyUI 生效！`, "ok");
+      } else if (res?.ok && res.already_latest) {
+        banner?.classList.add("rd-hidden");
+        showToast("main-msg", res.message || "✅ 当前已是最新版本。", "ok");
+      } else {
+        if (applyBtn) {
+          applyBtn.disabled = false;
+          applyBtn.textContent = "⬇️ 重试更新";
+        }
+        showToast("main-msg", res?.error || "自动更新失败，可点右侧「日志 ↗」手动下载覆盖。", "err");
+      }
+    } catch (e) {
+      if (applyBtn) {
+        applyBtn.disabled = false;
+        applyBtn.textContent = "⬇️ 重试更新";
+      }
+      showToast("main-msg", `自动更新异常：${e}`, "err");
+    }
+  }
+
   function populateProviderForm(pid) {
     const cfg = state.cachedConfig;
     if (!cfg?.providers) return;
@@ -1830,6 +1927,13 @@ function renderRefDirectorPanel(container) {
     } else if (act === "close-settings") {
       $('[data-role="settings-drawer"]').classList.add("rd-hidden");
       syncSettingsToggleBtn();
+    } else if (act === "dismiss-update") {
+      $('[data-role="update-banner"]')?.classList.add("rd-hidden");
+    } else if (act === "check-update") {
+      showToast("main-msg", "🔄 正在检查 GitHub 最新版本...", "info");
+      await checkForUpdates(true);
+    } else if (act === "apply-update") {
+      await applyOneClickUpdate();
     } else if (act === "clear-vlm-key") {
       const pid = $('[data-cfg="active_provider"]').value;
       const res = await apiPost("/refdirector/config", { providers: { [pid]: { api_key: "__CLEAR__" } } });
@@ -2353,7 +2457,8 @@ function renderRefDirectorPanel(container) {
     scanCanvasLoras(true);
     syncCanvasPromptRef(false);
     syncActiveWorkflowAspect();
-  }, 900);
+    checkForUpdates(false);
+  }, 1200);
 
   _persistedDirectorInstance = {
     root,

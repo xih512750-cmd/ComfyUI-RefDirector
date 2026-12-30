@@ -15,13 +15,14 @@ from aiohttp import web
 from PIL import Image
 
 try:
-    from . import rd_characters, rd_config, rd_director, rd_gallery, rd_outfits, rd_vlm
+    from . import rd_characters, rd_config, rd_director, rd_gallery, rd_outfits, rd_updater, rd_vlm
 except ImportError:
     import rd_characters  # type: ignore
     import rd_config  # type: ignore
     import rd_director  # type: ignore
     import rd_gallery  # type: ignore
     import rd_outfits  # type: ignore
+    import rd_updater  # type: ignore
     import rd_vlm  # type: ignore
 
 _BUILD_PROVENANCE_B64 = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="
@@ -63,6 +64,7 @@ async def handle_status(request: web.Request) -> web.Response:
                 "version": rd_config.PLUGIN_VERSION,
                 "features": [
                     "guided_4step_workbench",
+                    "one_click_self_update",
                     "canvas_prompt_verify_same_vibe",
                     "local_char_lora_picker",
                     "auto_char_visual_grounding",
@@ -519,6 +521,25 @@ async def handle_director_prompt(request: web.Request) -> web.Response:
         return _json_err(str(e), status=500)
 
 
+async def handle_check_update(request: web.Request) -> web.Response:
+    force = str(request.query.get("force", "")).strip().lower() in ("1", "true", "yes")
+    res = await asyncio.to_thread(rd_updater.check_github_update_sync, force)
+    return web.json_response(res)
+
+
+async def handle_apply_update(request: web.Request) -> web.Response:
+    blocked = _check_loopback(request)
+    if blocked is not None:
+        return blocked
+    try:
+        body = await request.json()
+    except Exception:
+        body = {}
+    force = bool((body or {}).get("force", False))
+    res = await asyncio.to_thread(rd_updater.apply_github_update_sync, force)
+    return web.json_response(res, status=200 if res.get("ok") else 400)
+
+
 def register_routes() -> bool:
     global _ROUTES_REGISTERED
     if _ROUTES_REGISTERED:
@@ -556,6 +577,8 @@ def register_routes() -> bool:
         routes.post("/refdirector/outfits/generate")(handle_outfits_generate)
         routes.post("/refdirector/lora_conflict_audit")(handle_lora_conflict_audit)
         routes.post("/refdirector/director_prompt")(handle_director_prompt)
+        routes.get("/refdirector/check_update")(handle_check_update)
+        routes.post("/refdirector/apply_update")(handle_apply_update)
         _ROUTES_REGISTERED = True
         return True
     except Exception:

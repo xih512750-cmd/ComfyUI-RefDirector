@@ -5,6 +5,12 @@
 
 # 📋 更新日志（Changelog）
 
+## v1.4.0（2026-12-30）— 自动推送新版提醒 + 插件内「⬇️ 一键自动更新」（安全校验 + 失败自动回滚）
+- **🆕 插件内置自动更新提醒与一键自更新（`rd_updater.py` / `rd_routes.py` / `refdirector_sidebar.js`）**：
+  - 打开侧边栏后台静默检测 GitHub 最新 Release（采用 302 跳转 + REST API 双保险，不触发匿名限流；也可随时点击顶部版本号 `v1.4.0` 手动检查），发现新版自动弹出横幅；
+  - 新增 **`⬇️ 一键更新`**（`POST /refdirector/apply_update`，严格本机回环防护 + 锁定官方 GitHub 域名 + ZIP CRC/防路径穿越/防符号链接/核心文件完整性核验 + 逐文件原子替换 + 异常自动回滚）；
+  - 仓外 API Key（`secrets.json`）、个人画廊收藏与角色外貌档案物理隔离，一键升级 100% 不丢失，覆盖完成后提示重启 ComfyUI 即刻生效。
+
 ## v1.3.1（2026-12-30）— 全面打通 ComfyUI 全主流 LoRA 加载器（LoraManager / 链式原生 LoraLoader / CR LoRA Stack / 子图 Subgraph）
 - **🔌 彻底修复 `LoRA 加载器 (LoraManager)`、多节点链式原生 `LoraLoader` / `LoraLoaderModelOnly` 及各类社区堆叠器无法识别的问题（`rd_canvas.js` / `rd_characters.py` / `refdirector_sidebar.js`）**：
   - **全生态读取 + 写入 + 15 步撤销同步打通**：新增原生兼容 **`ComfyUI-Lora-Manager`（`Lora Loader (LoraManager)` / `Lora Stacker (LoraManager)` 及其 `loras` 数组与 `<lora:name:strength>` 语法）**、**多节点链式原生 `LoraLoader` / `LoraLoaderModelOnly`（含 `|pysssss`、`FluxLoraLoader`、`WanVideoLoraSelect` 等变体）**、**`CR LoRA Stack` / `easy loraStack` / `LoRA Stacker` 多槽堆叠器**，并支持递归扫描 **ComfyUI Nodes 2.0 子图（Subgraph）** 以及混搭多加载器（移除早退逻辑，不再漏读同画布的原生 LoRA 节点）；
