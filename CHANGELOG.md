@@ -5,6 +5,11 @@
 
 # 📋 更新日志（Changelog）
 
+## v1.3.1（2026-12-30）— 全面打通 ComfyUI 全主流 LoRA 加载器（LoraManager / 链式原生 LoraLoader / CR LoRA Stack / 子图 Subgraph）
+- **🔌 彻底修复 `LoRA 加载器 (LoraManager)`、多节点链式原生 `LoraLoader` / `LoraLoaderModelOnly` 及各类社区堆叠器无法识别的问题（`rd_canvas.js` / `rd_characters.py` / `refdirector_sidebar.js`）**：
+  - **全生态读取 + 写入 + 15 步撤销同步打通**：新增原生兼容 **`ComfyUI-Lora-Manager`（`Lora Loader (LoraManager)` / `Lora Stacker (LoraManager)` 及其 `loras` 数组与 `<lora:name:strength>` 语法）**、**多节点链式原生 `LoraLoader` / `LoraLoaderModelOnly`（含 `|pysssss`、`FluxLoraLoader`、`WanVideoLoraSelect` 等变体）**、**`CR LoRA Stack` / `easy loraStack` / `LoRA Stacker` 多槽堆叠器**，并支持递归扫描 **ComfyUI Nodes 2.0 子图（Subgraph）** 以及混搭多加载器（移除早退逻辑，不再漏读同画布的原生 LoRA 节点）；
+  - **后端无缝解析 `LoraManager` 无后缀路径与 `.metadata.json`**：`_resolve_lora_abs_path` 与 `inspect_local_loras_metadata` 自动补全 `.safetensors` 后缀并按文件词干反查真实磁盘路径，同时读取 `LoraManager` 原生 `.metadata.json` 的模型名、触发词、展示图与角色标签，保证第 2 步自动看图锁外貌/身高 100% 生效。
+
 ## v1.3.0（2026-12-29）— 画布提示词自动识别与配套确认 · 新增「🌀 同类型视觉发散」（保构成美学 · 换构图与角色专属符号，非 1:1 复刻）
 - **📝 第 3 步新增「当前画布正面提示词核对卡」（`refdirector_sidebar.js`）**：
   - 自动读取 ComfyUI 当前画布里的正面提示词并执行 **0-Token 触发词配套预检**（核对是否命中第 1 步画风 LoRA / 第 2 步角色触发词），由玩家明确点击 **`✅ 是配套的（可同类型发散）`** 或 **`❌ 不是 / 旧词（彻底忽略）`**，彻底杜绝上一轮旧提示词串味污染；支持展开查看全文、重读画布或手动粘贴参考提示词。

@@ -1,5 +1,5 @@
 /**
- * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.3.0)
+ * ComfyUI-RefDirector — Guided 4-Step Visual Director Divergence Workbench (v1.3.1)
  *
  * Online-First 4-Step Guided Flow (Primary Stage):
  *   Step 1: Read active canvas LoRA loader & confirm Style Base LoRAs (+ 0-token conflict check)
@@ -75,7 +75,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.3.0";
+  const FRONTEND_VERSION = "1.3.1";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -149,7 +149,7 @@ function renderRefDirectorPanel(container) {
   root.innerHTML = `
     <!-- Compact Top Header -->
     <div class="rd-header">
-      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.3.0</span></div>
+      <div class="rd-title">🎬 视觉导演工作台 <span data-role="version-tag" style="font-size:11px; font-weight:500; color:#64748b;">v1.3.1</span></div>
       <div class="rd-btn-row" style="gap:4px;">
         <span class="rd-pill rd-pill-slot" data-role="provider-pill" data-act="open-settings-pill" style="cursor:pointer;">检测 API...</span>
         <button class="rd-btn rd-btn-sm" data-act="settings" data-role="settings-toggle-btn">⚙️ 设置 ▾</button>
@@ -787,15 +787,18 @@ function renderRefDirectorPanel(container) {
       } catch {}
     }
 
-    const prevMap = new Map(state.canvasLoras.map((x) => [x.rel_path, x]));
+    const prevMap = new Map(state.canvasLoras.map((x) => [x.canvas_raw_name || x.rel_path, x]));
     state.canvasLoras = raw.map((cl) => {
       const key = cl.rel_path || cl.filename;
       const meta = inspected[key] || {};
-      const prev = prevMap.get(key);
-      const role = prev?.role || meta.suggested_role || "style";
+      const resolvedRel = meta.resolved_rel_path || key;
+      const prev = prevMap.get(key) || prevMap.get(resolvedRel);
+      const role = prev?.role || meta.suggested_role || (cl.slot === "character" ? "character" : "style");
       return {
-        rel_path: key,
-        filename: cl.filename || meta.filename || key,
+        rel_path: resolvedRel,
+        canvas_raw_name: key,
+        loader_title: cl.loader_title || "",
+        filename: meta.filename || cl.filename || key,
         display_name: meta.display_name || cl.display_name || cl.filename || key,
         strength_model: Number(cl.strength_model ?? 0.5),
         strength_clip: Number(cl.strength_clip ?? cl.strength_model ?? 0.5),
@@ -843,8 +846,8 @@ function renderRefDirectorPanel(container) {
     if (!list) return;
     if (!state.canvasLoras.length) {
       list.innerHTML = `<div style="background:#0b1120; border:1px dashed #2d3d5c; border-radius:6px; padding:8px; font-size:11px; color:#94a3b8; line-height:1.45;">
-        未在当前画布的权重 LoRA 加载器里检测到已开启的 LoRA。<br/>
-        💡 你可以先用 <b>🎨 画风识别</b> 配好画风写入画布后点上方「🔄 重新读取」，或直接点下方继续做纯文字发散。
+        未在当前画布检测到已启用（未禁用/未旁路）的 LoRA 加载器。<br/>
+        💡 已全面支持 <b>LoraManager / Power Lora Loader / 原生 LoraLoader / Krea2 图鉴权重器 / CR LoRA Stack</b>；挂好 LoRA 后点上方「🔄 重新读取」，或直接继续纯文字发散。
       </div>`;
       return;
     }

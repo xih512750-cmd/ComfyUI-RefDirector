@@ -1499,13 +1499,40 @@ def _get_all_local_lora_files() -> List[str]:
     return out
 
 
+def _strip_lora_ext(name: str) -> str:
+    return re.sub(r"\.(?:safetensors|pt|ckpt)$", "", str(name or "").strip(), flags=re.IGNORECASE)
+
+
 def _resolve_lora_abs_path(rel_path: str) -> Optional[_Path]:
+    """Resolve a LoRA path from canvas loaders (supports exact path, extension-less LoraManager names with dots like v1.0, and bare stems)."""
     root = rd_config._find_comfy_root()
     if root is None or not rel_path:
         return None
-    cand = root / "models" / "loras" / rel_path
+    lroot = root / "models" / "loras"
+    raw = str(rel_path).strip().replace("\\", "/")
+    cand = lroot / raw
     if cand.is_file():
         return cand
+    # LoraManager often stores paths without .safetensors extension even when filename contains dots (e.g. "..._v1.0")
+    if not re.search(r"\.(?:safetensors|pt|ckpt)$", raw, re.IGNORECASE):
+        for ext in (".safetensors", ".pt", ".ckpt"):
+            c2 = lroot / (raw + ext)
+            if c2.is_file():
+                return c2
+    # Fallback: match against full local LoRA list by normalized path-without-ext, basename, or exact stem (preserving dots!)
+    raw_low = raw.lower()
+    raw_noext = _strip_lora_ext(raw_low)
+    base_low = _os.path.basename(raw_low)
+    stem_low = _strip_lora_ext(base_low)
+    for f_rel in _get_all_local_lora_files():
+        f_pos = f_rel.replace("\\", "/").lower()
+        f_noext = _strip_lora_ext(f_pos)
+        f_base = _os.path.basename(f_pos)
+        f_stem = _strip_lora_ext(f_base)
+        if f_pos == raw_low or f_noext == raw_noext or f_base == base_low or f_stem == stem_low:
+            hit = lroot / f_rel
+            if hit.is_file():
+                return hit
     return None
 
 
@@ -1562,6 +1589,9 @@ def _extract_clean_triggers_from_sidecar(data: Dict[str, Any], max_items: int = 
     _ingest(data.get("trained_words"))
     _ingest(data.get("activation text"))
     _ingest(data.get("activation_text"))
+    civ_direct = data.get("civitai") if isinstance(data.get("civitai"), dict) else None
+    if isinstance(civ_direct, dict):
+        _ingest(civ_direct.get("trainedWords"))
     civ_block = (data.get("raw") or {}).get("civitai") if isinstance(data.get("raw"), dict) else None
     if isinstance(civ_block, dict):
         _ingest(civ_block.get("trainedWords"))
@@ -1569,19 +1599,27 @@ def _extract_clean_triggers_from_sidecar(data: Dict[str, Any], max_items: int = 
 
 
 def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
-    """Read local display name, clean trainedWords triggers & notes from sidecar .info / .civitai.info / .rgthree-info.json."""
+    """Read local display name, clean trainedWords triggers, tags & notes from sidecar .info / .civitai.info / .rgthree-info.json / .metadata.json (LoraManager)."""
     stem = _Path(str(rel_path or "").replace("\\", "/")).stem
     out: Dict[str, Any] = {
         "rel_path": rel_path,
-        "filename": _os.path.basename(rel_path),
+        "filename": _os.path.basename(str(rel_path or "").replace("\\", "/")),
         "display_name": stem,
         "triggers": [],
+        "tags": [],
         "note": "",
     }
     abs_p = _resolve_lora_abs_path(rel_path)
     if abs_p is None:
         return out
-    for suf in (".info", ".civitai.info", ".safetensors.rgthree-info.json"):
+    out["filename"] = abs_p.name
+    root = rd_config._find_comfy_root()
+    if root is not None:
+        try:
+            out["rel_path"] = str(abs_p.relative_to(root / "models" / "loras"))
+        except Exception:
+            pass
+    for suf in (".metadata.json", ".info", ".civitai.info", ".safetensors.rgthree-info.json"):
         sp = abs_p.with_suffix(suf) if not suf.startswith(".safetensors") else _Path(str(abs_p) + suf[len(".safetensors"):])
         if not sp.is_file():
             continue
@@ -1589,9 +1627,12 @@ def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
             data = _json.loads(sp.read_text(encoding="utf-8", errors="ignore"))
             if not isinstance(data, dict):
                 continue
+            civ_direct = data.get("civitai") if isinstance(data.get("civitai"), dict) else {}
             name_cand = str(
                 data.get("anomalous_custom_name")
+                or data.get("model_name")
                 or (data.get("model") or {}).get("name")
+                or (civ_direct.get("model") or {}).get("name")
                 or (((data.get("raw") or {}).get("civitai") or {}).get("model") or {}).get("name")
                 or data.get("name")
                 or ""
@@ -1601,7 +1642,17 @@ def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
             for ws in _extract_clean_triggers_from_sidecar(data, max_items=4):
                 if ws not in out["triggers"] and len(out["triggers"]) < 4:
                     out["triggers"].append(ws)
-            note = str(data.get("anomalous_custom_notes") or "").strip()
+            for tag_src in (
+                data.get("tags"),
+                (data.get("model") or {}).get("tags") if isinstance(data.get("model"), dict) else None,
+                (civ_direct.get("model") or {}).get("tags") if isinstance(civ_direct.get("model"), dict) else None,
+            ):
+                if isinstance(tag_src, list):
+                    for tg in tag_src:
+                        ts = str(tg or "").strip().lower()
+                        if ts and ts not in out["tags"] and len(out["tags"]) < 12:
+                            out["tags"].append(ts)
+            note = str(data.get("anomalous_custom_notes") or data.get("notes") or "").strip()
             if note and not out["note"]:
                 out["note"] = note[:240]
         except Exception:
@@ -1609,7 +1660,7 @@ def _read_lora_sidecar_meta(rel_path: str) -> Dict[str, Any]:
     return out
 
 
-_LOCAL_CHAR_DIR_RE = re.compile(r"(?:^|[/\\])(?:01_角色|角色|人物|characters?|char|refdirector_characters)(?:[/\\]|$)", re.IGNORECASE)
+_LOCAL_CHAR_DIR_RE = re.compile(r"(?:^|[/\\])(?:01_角色|角色|人物|characters?|char|cos[^/\\]*|refdirector_characters)(?:[/\\]|$)", re.IGNORECASE)
 _LOCAL_EXPR_RE = re.compile(r"(?:better[-_ ]?expression|comical[-_ ]?expression|facial[-_ ]?expr|emotion[-_ ]?slider|表情)", re.IGNORECASE)
 _LOCAL_TOOL_DIR_RE = re.compile(r"(?:^|[/\\])(?:08_功能与工具|工具|tools?|sliders?|utility)(?:[/\\]|$)", re.IGNORECASE)
 
@@ -1718,18 +1769,29 @@ def list_local_character_loras(query: str = "", include_all: bool = False) -> Di
 
 
 def inspect_local_loras_metadata(rel_paths: Sequence[str]) -> Dict[str, Any]:
-    """Return enriched display names, triggers & auto-classified roles for canvas-mounted LoRAs."""
+    """Return enriched display names, triggers, resolved .safetensors paths & auto-classified roles for canvas-mounted LoRAs."""
     all_files = _get_all_local_lora_files()
+    by_posix_noext = {_strip_lora_ext(f.replace("\\", "/").lower()): f for f in all_files}
     by_base = {_os.path.basename(f).lower(): f for f in all_files}
+    by_stem = {_strip_lora_ext(_os.path.basename(f).lower()): f for f in all_files}
     results: Dict[str, Dict[str, Any]] = {}
     for raw in rel_paths or []:
         s = str(raw or "").strip()
         if not s:
             continue
-        resolved = s if _resolve_lora_abs_path(s) else by_base.get(_os.path.basename(s.replace("\\", "/")).lower(), s)
+        s_pos = s.replace("\\", "/").lower()
+        s_noext = _strip_lora_ext(s_pos)
+        s_base = _os.path.basename(s_pos)
+        s_stem = _strip_lora_ext(s_base)
+        if _resolve_lora_abs_path(s):
+            resolved = s
+        else:
+            resolved = by_posix_noext.get(s_noext) or by_base.get(s_base) or by_stem.get(s_stem) or s
         meta = _read_lora_sidecar_meta(resolved)
-        norm = resolved.replace("\\", "/")
-        if _LOCAL_CHAR_DIR_RE.search(norm):
+        eff_rel = meta.get("rel_path") or resolved
+        norm = eff_rel.replace("\\", "/")
+        meta_tags = set(meta.get("tags") or [])
+        if _LOCAL_CHAR_DIR_RE.search(norm) or ("character" in meta_tags and "style" not in meta_tags):
             role = "character"
         elif _LOCAL_EXPR_RE.search(norm) or _LOCAL_EXPR_RE.search(meta["display_name"]):
             role = "expression"
@@ -1737,6 +1799,7 @@ def inspect_local_loras_metadata(rel_paths: Sequence[str]) -> Dict[str, Any]:
             role = "tool"
         else:
             role = "style"
+        meta["resolved_rel_path"] = eff_rel
         meta["suggested_role"] = role
         results[s] = meta
     return {"ok": True, "items": results}
@@ -1929,11 +1992,11 @@ def save_cached_char_profile(
 
 
 def _collect_sidecar_preview_urls(abs_lora_path: _Path) -> Tuple[List[str], str]:
-    """Read preview image URLs & sha256 from sidecar .rgthree-info.json / .civitai.info / .info."""
+    """Read preview image URLs & sha256 from sidecar .metadata.json (LoraManager) / .rgthree-info.json / .civitai.info / .info."""
     urls: List[str] = []
     seen = set()
     sha256_hex = ""
-    for suf in (".safetensors.rgthree-info.json", ".civitai.info", ".info"):
+    for suf in (".metadata.json", ".safetensors.rgthree-info.json", ".civitai.info", ".info"):
         sp = abs_lora_path.with_suffix(suf) if not suf.startswith(".safetensors") else _Path(str(abs_lora_path) + suf[len(".safetensors"):])
         if not sp.is_file():
             continue
@@ -1951,6 +2014,9 @@ def _collect_sidecar_preview_urls(abs_lora_path: _Path) -> Tuple[List[str], str]
             img_lists = []
             if isinstance(data.get("images"), list):
                 img_lists.append(data["images"])
+            civ_direct = data.get("civitai") if isinstance(data.get("civitai"), dict) else None
+            if isinstance(civ_direct, dict) and isinstance(civ_direct.get("images"), list):
+                img_lists.append(civ_direct["images"])
             raw_civ = (data.get("raw") or {}).get("civitai") if isinstance(data.get("raw"), dict) else None
             if isinstance(raw_civ, dict) and isinstance(raw_civ.get("images"), list):
                 img_lists.append(raw_civ["images"])
