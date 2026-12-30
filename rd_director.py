@@ -23,6 +23,7 @@ Core Capabilities:
 from __future__ import annotations
 
 import json
+import random
 import re
 import time
 from typing import Any, Dict, List, Optional, Sequence, Tuple
@@ -455,6 +456,16 @@ DIRECTOR_DIRECTION_GUIDES: Dict[str, Dict[str, str]] = {
             "(4) MEDIUM-ADAPTIVE ACCENTS — strictly obey the reference prompt's artistic medium (for minimalist white-canvas/graphic-collage/poster art, use matching floating graphic accents & cast shadows — NEVER force unrelated cafe/tabletop everyday bokeh props!)."
         ),
     },
+    "delusion": {
+        "label": "妄想风格",
+        "en_rule": (
+            "DELUSION HYPERBOLIC BREAKTHROUGH MODE (妄想风格 · 极限目标破局 × 删繁就简 × 死守角色底线): "
+            "Apply the 'aim radically higher & delete 100 lines of fluff without losing impact' philosophy:\n"
+            "  [STAGE 1 — KILL THE SAFE ORDINARY DRAFT]: Reject timid, average standing-still compositions and follow ONLY the EXACT Delusion Cut specified below (do NOT blend other delusion cuts!).\n"
+            "  [STAGE 2 — RUTHLESS PRUNING]: Delete bland filler, transitional padding, and safe generic clutter — every kept clause must carry unmistakable visual impact.\n"
+            "  [STAGE 3 — UNBREAKABLE GUARDRAILS]: Keep the character trigger at position 0, 100% preserve exact hair/bangs/eyes/hair ornaments/true age & height proportions, and use only concrete paintable visuals (ZERO extra limbs, ZERO vague buzzwords)."
+        ),
+    },
     "daily_candid": {
         "label": "日常生活抓拍",
         "en_rule": "CANDID SLICE-OF-LIFE SNAPSHOT: Stage a relaxed, authentic everyday moment (sunlit cafe corner, quiet bookstore aisle, cozy bedroom window, convenience store evening, park bench) with natural unposed body language, genuine lore easter eggs, and 2-3 softly blurred foreground everyday props.",
@@ -474,6 +485,247 @@ DIRECTOR_DIRECTION_GUIDES: Dict[str, Dict[str, str]] = {
 }
 
 
+DELUSION_FLAVOR_GUIDES: Dict[str, Dict[str, str]] = {
+    "extreme_framing": {
+        "label": "极限构图破局",
+        "en_rule": (
+            "EXCLUSIVE DELUSION CUT #1 = GROUNDED EXTREME PHOTOGRAPHY & PERSPECTIVE (极限构图破局 · 100% 正常物理比例世界):\n"
+            "- MUST DO: Keep the world 100% realistic/normal-scale (real street, stairwell, train car, rooftop railing, glass corridor, windy bridge). "
+            "Achieve jaw-dropping visual drama PURELY through extreme cinema-camera geometry: radical ultra-wide fisheye or vertiginous top-down/worm's-eye angle, "
+            "dramatic foreshortened hand/shoe thrust near the lens, razor-sharp architectural diagonal lines, Venetian-blind or hard noon/backlit shadows slicing across the face, and explosive motion in hair/fabric.\n"
+            "- STRICTLY FORBIDDEN IN THIS CUT: ZERO giant megastructures, ZERO floating/levitating objects, ZERO surreal giant instruments/clocks/whales, ZERO absurd comedy gags!"
+        ),
+        "props_mandate": (
+            "- FOREGROUND & SPATIAL FRAMING (NORMAL REAL-WORLD SCALE ONLY): Use 1-2 realistic, normal-sized architectural or atmospheric framing elements "
+            "(blurred metal handrail cutting diagonally, rain streaks on glass, wind-whipped coat hem/ribbons, stark sunlight slats) — STRICTLY NO surreal giants or floating magic objects!"
+        ),
+    },
+    "megastructure_spectacle": {
+        "label": "巨物奇观狂想",
+        "en_rule": (
+            "EXCLUSIVE DELUSION CUT #2 = COLOSSAL SURREAL MEGASTRUCTURE & BROKEN SCALE (巨物奇观狂想 · 专属百倍巨物超现实流派):\n"
+            "- MUST DO: Shatter real-world physics and scale — dwarf the character against a breathtaking, awe-inspiring 100x-scale surreal architectural or cosmic monument "
+            "(e.g., inverted folding skyline, colossal flooded mirror cathedral, shattered suspended crystalline monoliths, giant sunlit cloud-stairs, towering celestial rings or glass aqueducts).\n"
+            "- STRICTLY FORBIDDEN: Do NOT fall back on cramped indoor rooms or repetitive harbor-gramophone/piano clichés; invent a fresh monumental structure with vivid scale contrast."
+        ),
+        "props_mandate": (
+            "- MONUMENTAL SCALE ANCHORS: Include 1-2 dramatic scale-contrast accents (floating stone/glass shards, cascading water curtains, colossal distant megastructure silhouette) "
+            "that emphasize the breathtaking size ratio between the character and the surreal world."
+        ),
+    },
+    "absurd_contrast": {
+        "label": "荒诞反差剧场",
+        "en_rule": (
+            "EXCLUSIVE DELUSION CUT #3 = INTIMATE DEADPAN ABSURD COMEDY THEATER (荒诞反差剧场 · 近距离接地气搞笑反差):\n"
+            "- MUST DO: Stage an INTIMATE, relatable everyday space (cramped convenience store aisle, messy kitchen, crowded subway seat, sunlit park bench, cozy living room, street corner) "
+            "where something HILARIOUSLY OUTRAGEOUS and comically impossible is happening right next to or behind her "
+            "(e.g., a dead-serious line of tuxedo cats holding a board meeting behind her, a ridiculously towering 12-layer dessert/parcel stack defying gravity in her arms, "
+            "everyone else's umbrellas blowing inside-out in a gale while she calmly sips a drink unbothered, a room comically buried to the waist in plushies/rubber ducks), "
+            "paired with her utterly deadpan, smug, side-eying, or comically exasperated micro-expression!\n"
+            "- STRICTLY FORBIDDEN IN THIS CUT: ZERO epic cosmic/harbor megastructures, ZERO solemn poetic grandeur — keep it close-up, witty, grounded, and instantly funny!"
+        ),
+        "props_mandate": (
+            "- COMEDIC VISUAL PUNCHLINE PROPS (CLOSE-UP GROUNDED SCALE): 2-3 crisp, humorous everyday-turned-absurd props directly telling the visual joke at arm's reach — NO giant landscapes!"
+        ),
+    },
+    "minimal_high_impact": {
+        "label": "极简高压暴击",
+        "en_rule": (
+            "EXCLUSIVE DELUSION CUT #4 = ULTRA-CONCISE STARK MINIMALISM ('DELETE 100 LINES, KEEP 100% POWER' / 极简高压暴击 · 少词留白美学):\n"
+            "- HARD LENGTH & MINIMALISM RULE: Keep the ENTIRE combined prompt across all 3 blocks ruthlessly short and razor-sharp (~65 to 110 English words TOTAL — cut >50% of usual filler!).\n"
+            "- MUST DO: Place the character against a HUGE, clean, uncluttered minimalist backdrop (stark sunlit white/ivory wall, seamless deep crimson/cobalt void, crisp architectural plane, or pure mist) "
+            "with ONE razor-sharp directional light & hard cast shadow, ONE electric graphic silhouette/pose + piercing micro-expression, and AT MOST ONE high-contrast symbolic object.\n"
+            "- STRICTLY FORBIDDEN IN THIS CUT: ZERO busy cities, ZERO giant megastructures, ZERO crowded multi-prop backgrounds, ZERO verbose paragraph-length descriptions!"
+        ),
+        "props_mandate": (
+            "- EXTREME MINIMALISM RULE: Use AT MOST ONE single high-contrast accent (or ZERO props — pure hard shadow & negative space!). STRICTLY NO cluttered foreground or background scenery!"
+        ),
+    },
+}
+
+DIRECTOR_CREATIVITY_LEVELS: Dict[str, Dict[str, str]] = {
+    "grounded": {
+        "label": "稳健日常",
+        "en_rule": (
+            "CREATIVITY DIAL = GROUNDED EVERYDAY: Keep staging natural, believable, and understated — "
+            "authentic everyday posture, gentle natural lighting, realistic clothing textures, zero theatrical exaggeration."
+        ),
+    },
+    "cinematic": {
+        "label": "电影反差",
+        "en_rule": (
+            "CREATIVITY DIAL = CINEMATIC CONTRAST (ANTI-CLICHE): Stage an evocative 'split-second in-progress' film still "
+            "with strong narrative contrast, dynamic camera perspective, and distinct spatial depth. "
+            "ANTI-CLICHE GUARD: Unless explicitly requested by the user, STRICTLY AVOID tired AI defaults like "
+            "'sitting passively by a generic cafe window holding a cup of coffee/tea with autumn leaves and softly smiling' — "
+            "invent a fresher, more memorable character-specific micro-story!"
+        ),
+    },
+    "wild": {
+        "label": "天马行空",
+        "en_rule": (
+            "CREATIVITY DIAL = BOLD EDITORIAL / HIGH-CONCEPT IMAGINATION: Push framing, perspective tension, motion dynamics, "
+            "surreal/poetic spatial storytelling, and striking light-shadow drama to magazine-cover or key-visual peak, "
+            "while STILL strictly locking the character's exact hair/eyes/age/height invariants!"
+        ),
+    },
+}
+
+SERIES_BEAT_DIRECTIVES: Tuple[Tuple[str, str], ...] = (
+    ("定场远中景", "SERIES BEAT #1 (ESTABLISHING WIDE-MEDIUM): Show generous environment storytelling and full silhouette rhythm in this exact visual world & outfit."),
+    ("中景动作瞬间", "SERIES BEAT #2 (DYNAMIC MEDIUM ACTION): Step closer to waist-up / thigh-up with a brand-new mid-action gesture, opposite body angle, and kinetic fabric/hair motion while keeping the EXACT same outfit, palette, and visual grammar."),
+    ("近景神态特写", "SERIES BEAT #3 (INTIMATE CLOSE-UP MICRO-EXPRESSION): Push into a dramatic chest-up / face-and-hands close-up capturing a vivid subtle micro-expression and tactile foreground accents while keeping the EXACT same outfit collar/hair/lighting world."),
+    ("余韵回眸切片", "SERIES BEAT #4 (ATMOSPHERIC AFTERMATH / OVER-SHOULDER TURN): Stage a poetic over-the-shoulder glance or wind-swept turning beat with rich negative space and lingering visual motifs in the EXACT same outfit & visual world."),
+)
+
+REROLL_PART_GUIDES: Dict[str, Dict[str, str]] = {
+    "outfit": {
+        "label": "只换穿搭",
+        "rule": (
+            "TARGETED SURGICAL RE-ROLL = OUTFIT ONLY: Keep the character's locked appearance, pose, micro-expression, camera angle, "
+            "background setting, lighting, and visual accents INTACT. Completely replace ONLY her clothing/footwear/wearable accessories "
+            "with a fresh, distinct, age-appropriate outfit that harmonizes with the scene's palette and lighting."
+        ),
+    },
+    "expression_pose": {
+        "label": "只换表情动作",
+        "rule": (
+            "TARGETED SURGICAL RE-ROLL = MICRO-EXPRESSION & POSE ONLY: Keep the character's locked appearance, exact outfit, "
+            "background setting, lighting polarity, and visual style INTACT. Completely reinvent ONLY her body posture, head tilt, "
+            "hand action, and all 5 micro-expression details (eyebrows, eye gaze/sparkle, cheek blush/tension, lip micro-motion, in-progress hand gesture)."
+        ),
+    },
+    "scene_lighting": {
+        "label": "只换场景光影",
+        "rule": (
+            "TARGETED SURGICAL RE-ROLL = SCENE, PROPS & LIGHTING ONLY: Keep the character's locked appearance, exact outfit, "
+            "and core personality vibe INTACT. Completely reinvent ONLY the environment/location, time of day, lighting setup, "
+            "color temperature, and 2-3 medium-appropriate foreground props/visual accents."
+        ),
+    },
+    "camera_angle": {
+        "label": "只换镜头视角",
+        "rule": (
+            "TARGETED SURGICAL RE-ROLL = CAMERA ANGLE & COMPOSITION FLOW ONLY: Keep the character's locked appearance, exact outfit, "
+            "and world/location INTACT. Dramatically shift ONLY the camera angle, focal length, framing distance, and composition flow "
+            "(e.g. from eye-level medium to dramatic low-angle wide, playful high-angle tilt, Dutch diagonal tension, or intimate through-foreground-framing shot)."
+        ),
+    },
+}
+
+
+def _finalize_prompt_blocks(
+    blocks_raw: Dict[str, Any],
+    *,
+    fallback_text: str = "",
+    is_zero_neg: bool = True,
+    char_trigs_list: Sequence[str] = (),
+    style_trigs_list: Sequence[str] = (),
+    is_bright_or_daytime: bool = False,
+    scrubbed_dark_triggers: Sequence[str] = (),
+    purify_enabled: bool = True,
+    all_protected_trigs: str = "",
+    fmt: str = "natural_en",
+) -> Tuple[str, Dict[str, str], int]:
+    b_global = _strip_director_dirty_syntax(str(blocks_raw.get("global_guard") or ""), is_zero_neg=is_zero_neg)
+    b_subj = _strip_director_dirty_syntax(str(blocks_raw.get("subject_expression") or ""), is_zero_neg=is_zero_neg)
+    b_env = _strip_director_dirty_syntax(str(blocks_raw.get("environment_props") or ""), is_zero_neg=is_zero_neg)
+
+    pieces = [p for p in (b_global, b_subj, b_env) if p]
+    if pieces:
+        final_prompt = ", ".join(pieces)
+    else:
+        final_prompt = _strip_director_dirty_syntax(fallback_text, is_zero_neg=is_zero_neg)
+
+    if not final_prompt:
+        return "", {"global_guard": "", "subject_expression": "", "environment_props": ""}, 0
+
+    if char_trigs_list:
+        missing_c = [t for t in char_trigs_list if t.lower() not in final_prompt.lower()]
+        if missing_c:
+            prefix = ", ".join(missing_c)
+            final_prompt = f"{prefix}, {final_prompt}"
+            b_global = f"{prefix}, {b_global}".strip(" ,") if b_global else prefix
+    if style_trigs_list:
+        missing_s = [t for t in style_trigs_list if t.lower() not in final_prompt.lower()]
+        if missing_s:
+            suffix = ", ".join(missing_s)
+            final_prompt = f"{final_prompt}, {suffix}"
+            b_env = f"{b_env}, {suffix}".strip(" ,") if b_env else suffix
+
+    if is_bright_or_daytime and scrubbed_dark_triggers:
+        for dt in scrubbed_dark_triggers:
+            pat = re.compile(rf"(?:^|,\s*){re.escape(dt)}(?=\s*,|$)", flags=re.IGNORECASE)
+            final_prompt = pat.sub("", final_prompt)
+            b_global = pat.sub("", b_global)
+            b_subj = pat.sub("", b_subj)
+            b_env = pat.sub("", b_env)
+        final_prompt = re.sub(r"\s*,\s*(?:,\s*)+", ", ", final_prompt).strip(" ,")
+        b_global = re.sub(r"\s*,\s*(?:,\s*)+", ", ", b_global).strip(" ,")
+        b_subj = re.sub(r"\s*,\s*(?:,\s*)+", ", ", b_subj).strip(" ,")
+        b_env = re.sub(r"\s*,\s*(?:,\s*)+", ", ", b_env).strip(" ,")
+
+    stripped_hits = 0
+    if purify_enabled:
+        final_prompt, stripped_hits = purify_prompt_for_loras(final_prompt, triggers=all_protected_trigs, style_mode=fmt)
+        if b_global:
+            b_global, _ = purify_prompt_for_loras(b_global, triggers=all_protected_trigs, style_mode=fmt)
+        if b_subj:
+            b_subj, _ = purify_prompt_for_loras(b_subj, triggers=all_protected_trigs, style_mode=fmt)
+        if b_env:
+            b_env, _ = purify_prompt_for_loras(b_env, triggers=all_protected_trigs, style_mode=fmt)
+
+    return final_prompt, {"global_guard": b_global, "subject_expression": b_subj, "environment_props": b_env}, stripped_hits
+
+
+# Diverse spatial / lighting / camera pivot axes rotated on every "🎲 换脑洞" reroll so two clicks NEVER repeat!
+REROLL_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
+    ("sunlit_sky_altitude", "PIVOT WORLD = HIGH-ALTITUDE SUNLIT SKY & CLOUDS: blinding golden-white sky, rushing cloud banks or wind-swept open heights, radiant airy backlighting, soaring bird's-eye or dramatic upward sky framing."),
+    ("mirror_water_reflection", "PIVOT WORLD = SHALLOW MIRROR WATER & REFRACTION: flooded shallow water plane / glassy tide / shimmering rain-mirror plaza with crisp upside-down reflections, sunlit or pastel-dusk liquid ripples, low water-skimming lens."),
+    ("neon_transit_velocity", "PIVOT WORLD = HIGH-SPEED TRANSIT / NEON TUNNEL MOTION: rushing train platform, glass escalator, or glowing nocturnal arcade/metro corridor with streaking bokeh trails, dynamic Dutch-tilt perspective."),
+    ("botanical_wind_burst", "PIVOT WORLD = OVERGROWN BOTANICAL / BLOSSOM VORTEX: sunlit greenhouse, wildflower cliffside, or whirlwind of crisp drifting leaves/petals streaming across a crisp high-angle wide composition."),
+    ("white_minimal_shadow", "PIVOT WORLD = STARK HIGH-KEY MINIMALIST SPACE: blindingly clean sunlit ivory plaster / white gallery / crisp architectural geometry with razor-sharp diagonal cast shadows and one vivid accent color."),
+    ("snow_lantern_hush", "PIVOT WORLD = CRISPY WINTER SNOW & WARM LANTERN CONTRAST: falling snowflakes catching warm glowing lantern or shopfront light against cool cobalt twilight, dramatic shallow depth of field."),
+    ("golden_hour_roof_horizon", "PIVOT WORLD = GOLDEN HOUR HORIZON & LONG SHADOWS: blazing sunset amber flare cutting across elevated boardwalk, steel bridge, or coastal overlook with sweeping wind-blown silhouette."),
+    ("submerged_prism_glass", "PIVOT WORLD = AQUARIUM / PRISM GLASS & CAUSTICS: luminous cyan-turquoise light caustics dancing through giant glass walls, floating bubbles or prism rainbow refractions, dreamy weightless framing."),
+    ("spotlight_stage_curtain", "PIVOT WORLD = THEATRICAL SPOTLIGHT & VELVET SHADOWS: single dramatic overhead beam cutting through floating dust motes, sweeping fabric curtains or floating papers, high-fashion editorial angle."),
+    ("dawn_mist_forest_shafts", "PIVOT WORLD = EARLY MORNING MIST & GOD-RAYS: crisp emerald-gold morning shafts piercing cool misty pines, stone steps, or quiet shrine/park pathway with dewy sparkling highlights."),
+    ("festive_fireworks_night", "PIVOT WORLD = SUMMER NIGHT SPARKS & WATERFRONT BOKEH: vibrant warm fireworks or floating sparkler embers reflecting over dark water/balcony railings, energetic over-shoulder candid turn."),
+    ("surreal_clockwork_library", "PIVOT WORLD = TOWERING ARCHIVE / FLOATING GEOMETRY: dizzying vertical perspective inside monumental bookshelves, soaring arches, or drifting geometric rings/pages with dramatic chiaroscuro rays."),
+)
+
+
+_MINIMAL_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
+    ("min_ivory_slash", "MINIMALIST PIVOT: Blinding sunlit ivory plaster wall with a single diagonal razor-sharp window shadow cutting behind her."),
+    ("min_crimson_void", "MINIMALIST PIVOT: Seamless deep crimson-to-black studio backdrop with one fierce cold-white overhead rim light."),
+    ("min_cobalt_glass", "MINIMALIST PIVOT: Crisp pale ice-blue minimalist space with stark geometric cast shadows and one vibrant accent ribbon."),
+    ("min_monochrome_ink", "MINIMALIST PIVOT: Stark pure off-white canvas negative space with crisp drop shadow and one explosive splash of contrast color."),
+)
+
+_ABSURD_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
+    ("abs_subway_commute", "ABSURD COMEDY SETTING: Brightly lit modern subway car interior where something hilariously bizarre is unfolding right beside her seat."),
+    ("abs_convenience_store", "ABSURD COMEDY SETTING: Glowing midnight convenience store aisle with an outrageous, gravity-defying comedic mishap around the checkout/shelves."),
+    ("abs_kitchen_chaos", "ABSURD COMEDY SETTING: Sunlit cramped home kitchen where a hilariously over-the-top culinary or pet catastrophe happens while she stays deadpan."),
+    ("abs_windy_crosswalk", "ABSURD COMEDY SETTING: Sunny city crosswalk / park bench in an absurdly strong gust or surreal neighborhood commotion while she remains totally unbothered."),
+)
+
+
+def _pick_reroll_pivot_axis(used_axes: Sequence[str] = (), *, dir_key: str = "", del_key: str = "") -> Tuple[str, str]:
+    used_set = {str(x).strip() for x in (used_axes or []) if str(x).strip()}
+    if dir_key == "delusion" and del_key == "minimal_high_impact":
+        pool = list(_MINIMAL_PIVOT_AXES)
+    elif dir_key == "delusion" and del_key == "absurd_contrast":
+        pool = list(_ABSURD_PIVOT_AXES)
+    elif dir_key == "delusion" and del_key == "extreme_framing":
+        pool = [ax for ax in REROLL_PIVOT_AXES if ax[0] not in ("surreal_clockwork_library", "submerged_prism_glass")]
+    else:
+        pool = list(REROLL_PIVOT_AXES)
+    avail = [ax for ax in pool if ax[0] not in used_set]
+    if not avail:
+        avail = pool
+    return random.choice(avail)
+
+
 def generate_director_prompt(
     *,
     reference_image: Optional[Image.Image] = None,
@@ -484,10 +736,19 @@ def generate_director_prompt(
     direction: str = "daily_candid",
     custom_direction: str = "",
     theme_tag: str = "",
+    delusion_flavor: str = "extreme_framing",
     canvas_prompt_ref: str = "",
     use_canvas_prompt_ref: bool = False,
     use_character_lore: bool = True,
     enhance_micro_expression: bool = False,
+    creativity_level: str = "cinematic",
+    variant_count: int = 1,
+    series_prev_prompt: str = "",
+    series_beat_index: int = 0,
+    is_reroll: bool = False,
+    reroll_nonce: str = "",
+    previous_prompt_snippet: str = "",
+    used_reroll_axes: Sequence[str] = (),
     avoid_scenarios: Sequence[str] = (),
     mood_override: str = "auto",
     character_info: Optional[Dict[str, Any]] = None,
@@ -514,10 +775,28 @@ def generate_director_prompt(
     fmt_rule = _FORMAT_GUIDES[fmt]
     is_zero_neg = base_id in ("krea2", "flux", "moss", "zimage")
 
-    dir_key = str(direction or "daily_candid").strip().lower()
-    if dir_key not in DIRECTOR_DIRECTION_GUIDES:
-        dir_key = "daily_candid"
+    dir_raw = str(direction or "").strip().lower()
+    if dir_raw and dir_raw not in DIRECTOR_DIRECTION_GUIDES:
+        return {
+            "ok": False,
+            "final_prompt": "",
+            "error": f"当前 ComfyUI 后台尚未加载发散方向「{dir_raw}」（前端已刷新但后端未重启），请彻底重启 ComfyUI 后再试！",
+        }
+    dir_key = dir_raw or "daily_candid"
     dir_spec = DIRECTOR_DIRECTION_GUIDES[dir_key]
+    del_key = str(delusion_flavor or "extreme_framing").strip().lower()
+    if del_key not in DELUSION_FLAVOR_GUIDES:
+        del_key = "extreme_framing"
+    del_spec = DELUSION_FLAVOR_GUIDES[del_key]
+    crea_key = str(creativity_level or "cinematic").strip().lower()
+    if crea_key not in DIRECTOR_CREATIVITY_LEVELS:
+        crea_key = "cinematic"
+    crea_spec = DIRECTOR_CREATIVITY_LEVELS[crea_key]
+    eff_variants = 3 if int(variant_count or 1) >= 3 else 1
+    series_prev_clean = str(series_prev_prompt or "").strip()
+    is_series_next = bool(series_prev_clean)
+    if is_series_next:
+        eff_variants = 1
     eff_break_outfit = bool(break_outfit) if break_outfit is not None else (
         False if dir_key == "polish_only" else (str(gen_mode or "").strip().lower() != "replicate")
     )
@@ -831,14 +1110,51 @@ def generate_director_prompt(
         direction_block += f"\n- USER'S EXACT CUSTOM DIRECTION (HIGHEST CREATIVE PRIORITY): {custom_dir_clean}"
     elif dir_key == "theme_shoot" and theme_clean:
         direction_block += f"\n- SELECTED THEME SUB-GENRE: {theme_clean}"
+    elif dir_key == "delusion":
+        direction_block += f"\n- {del_spec['en_rule']}"
+        if use_character_lore:
+            direction_block += (
+                "\n- CHARACTER-NATIVE DELUSION (防 OOC 角色内核狂想): Build this hyperbolic vision directly from what THIS character "
+                "would wildly daydream or exaggerate within her true personality & age/stature — bold and unforgettable, never OOC!"
+            )
 
-    avoid_clean = [str(x).strip()[:100] for x in (avoid_scenarios or []) if str(x).strip()][-8:]
-    avoid_block = (
-        "\n- MUST INVENT A COMPLETELY FRESH SCENARIO/OUTFIT DIFFERENT FROM THESE PREVIOUS IDEAS:\n  * "
-        + "\n  * ".join(avoid_clean)
-        if avoid_clean
-        else ""
-    )
+    avoid_clean = [str(x).strip()[:140] for x in (avoid_scenarios or []) if str(x).strip()][-10:]
+    prev_snip_clean = str(previous_prompt_snippet or "").strip()[:480]
+    eff_is_reroll = bool(is_reroll and not is_series_next)
+    reroll_axis_id = ""
+    reroll_top_block = ""
+    reroll_tail_reminder = ""
+    nonce_val = str(reroll_nonce or "").strip() or f"{random.randint(100000, 999999)}"
+    if eff_is_reroll:
+        reroll_axis_id, reroll_axis_rule = _pick_reroll_pivot_axis(used_reroll_axes, dir_key=dir_key, del_key=del_key)
+        banned_lines: List[str] = [f"  * {x}" for x in avoid_clean]
+        if prev_snip_clean:
+            banned_lines.append(f"  * PREVIOUS PROMPT EXCERPT (FORBIDDEN TO REPEAT): {prev_snip_clean}")
+        banned_txt = "\n".join(banned_lines) if banned_lines else "  * (Any predictable default scene you just generated)"
+        reroll_top_block = (
+            f"\n🚨 MANDATORY FRESH REROLL DIRECTIVE [Session Entropy #{nonce_val}] — ZERO SCENE REPETITION ALLOWED! 🚨\n"
+            "The user explicitly clicked '🎲 换脑洞 (Reroll)' because they want a COMPLETELY DIFFERENT scene, NOT a minor tweak of the last one!\n"
+            "STRICTLY BANNED PREVIOUS SCENES / LOCATIONS / CENTERPIECE PROPS (DO NOT REUSE ANY OF THESE!):\n"
+            f"{banned_txt}\n"
+            "YOU MUST CHANGE ALL 4 AXES AT ONCE (while strictly obeying the chosen Creative Direction & Cut below, and keeping the character's locked appearance & true age/height intact):\n"
+            "  1) BRAND-NEW LOCATION / SETTING (completely different environment from the banned list!)\n"
+            "  2) BRAND-NEW VISUAL CENTERPIECE / PROPS (NEVER reuse the same main object, instrument, creature, or gimmick!)\n"
+            "  3) BRAND-NEW TIME-OF-DAY & COLOR TEMPERATURE POLARITY\n"
+            "  4) BRAND-NEW CAMERA ANGLE & BODY ACTION\n"
+            f"- FRESH VISUAL PIVOT SEED FOR THIS REROLL (strictly obey your chosen Cut's boundaries!): {reroll_axis_rule}\n"
+        )
+        reroll_tail_reminder = (
+            f"\nFINAL REROLL CHECK [#{nonce_val}]: Verify your new location, main visual centerpiece, lighting palette, and camera angle "
+            "share ZERO overlap with the banned previous scenes above!"
+        )
+    elif avoid_clean and not is_series_next:
+        banned_txt = "\n".join(f"  * {x}" for x in avoid_clean)
+        reroll_top_block = (
+            f"\n[Fresh Creative Seed #{nonce_val}] DO NOT REPEAT THESE RECENT SCENES, OBJECTS, OR MOTIFS FROM EARLIER RUNS:\n"
+            f"{banned_txt}\n"
+            "Invent a completely fresh scenario strictly faithful to the chosen Direction/Cut below!\n"
+        )
+    avoid_block = ""
 
     expr_boost_rule = (
         "\n- MICRO-EXPRESSION BOOST ENABLED (微表情加强已开启): Push facial expressiveness even further — add vivid asymmetric charm (playful wink / subtle puffed cheek / sly tilted grin / surprised sparkling widened eyes / lively 3/4 head tilt with candid eye contact) while staying natural and attractive, never distorted."
@@ -927,6 +1243,10 @@ def generate_director_prompt(
             "and STRICTLY DO NOT insert unrelated tabletop/cafe bokeh objects! "
             "Only if the reference prompt is a grounded environmental scene should you use 2-3 softly blurred environmental foreground props matching that world."
         )
+    elif dir_key == "delusion":
+        props_mandate = del_spec.get("props_mandate") or (
+            "- VISUAL ACCENTS: Strictly obey the chosen Delusion Cut above."
+        )
     else:
         props_mandate = (
             "- FOREGROUND PROPS: 2-3 concrete age-appropriate everyday/storytelling props softly blurred in the foreground (ZERO foreign weapons unless asked!)."
@@ -945,8 +1265,92 @@ def generate_director_prompt(
         else ""
     )
 
+    series_block = ""
+    series_beat_label = ""
+    if is_series_next:
+        b_idx = max(1, int(series_beat_index or 1)) % len(SERIES_BEAT_DIRECTIVES)
+        series_beat_label, beat_rule = SERIES_BEAT_DIRECTIVES[b_idx]
+        series_block = (
+            f"\nSERIES CONTINUITY SHOOT MODE (🎞️ 续拍同系列下一张 · {series_beat_label}):\n"
+            f"PREVIOUS FRAME PROMPT:\n\"\"\"\n{series_prev_clean[:1800]}\n\"\"\"\n"
+            f"- {beat_rule}\n"
+            "- STRICT CONTINUITY LOCK: Keep the EXACT SAME outfit/accessories, color palette, lighting polarity, and visual medium/design grammar from the previous frame, "
+            "while staging a distinctly NEW camera distance/angle, fresh body movement, and progressed moment in time!"
+        )
+
+    if eff_variants == 3:
+        output_schema_block = """MULTI-STORYBOARD PARALLEL DIVERGENCE (🎬 一次输出 3 组强差异分镜):
+Generate 3 DISTINCT creative storyboard variants in ONE response — NEVER repeat the same pose, camera framing, or location across A/B/C:
+- Variant A (`slot_id`: "A", `slot_tag`: "叙事近景"): Intimate chest-up / face-and-hands narrative close-up highlighting vivid 5-part micro-expression and tactile storytelling accents.
+- Variant B (`slot_id`: "B", `slot_tag`: "动态构图"): Bold dynamic framing (diagonal slash, sweeping turn, low/high perspective tension, or mid-motion action) with rich spatial flow.
+- Variant C (`slot_id`: "C", `slot_tag`: "氛围切片"): Poetic atmospheric slice / unexpected narrative contrast with memorable negative space and evocative lighting mood.
+
+Return STRICT JSON ONLY (no markdown outside JSON):
+{
+  "extracted_char_profile": {
+    "franchise": "所属作品中文名（如 绝区零，不确定留空）",
+    "age_body_lock": "Concrete English age, stature & body proportion phrase",
+    "visual_invariants": "Concrete English hair color/streaks, exact hairstyle geometry, bangs, eye color, hairpins/horns/ears/tail",
+    "lore_personality": "简短中文性格与设定要点（<=60字）",
+    "ooc_taboos": "简短中文违和雷区（<=45字）",
+    "summary_zh": "一句话中文外貌+身高+性格档案速览（<=60字）"
+  },
+  "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
+  "variants": [
+    {
+      "slot_id": "A",
+      "slot_tag": "叙事近景",
+      "story_summary_zh": "用一句接地气的大白话描述分镜 A 的构图、氛围与瞬间（<=55字）",
+      "delusion_breakthrough_zh": "若为妄想风格，一句话说明枪毙了什么平庸想法、把目标夸张拉高了什么、删掉了哪些冗余铺垫（<=65字），否则留空",
+      "director_notes_zh": "导演构思笔记：一句话说明光位、镜头与微表情为何契合角色（<=65字）",
+      "transcreated_motifs_zh": ["若做了同类型转译列 1-3 条对照，否则空数组"],
+      "micro_expression_zh": "微表情与手部小动作速览（<=45字）",
+      "foreground_props_zh": ["前景/视觉元素1", "元素2", "元素3"],
+      "blocks": {
+        "global_guard": "Character trigger + 1girl, solo + exact age/height + concrete physical invariants + camera framing",
+        "subject_expression": "Age-appropriate outfit + pose + vivid 5-part micro-expression & hand gesture",
+        "environment_props": "Medium-adaptive accents/props + background + lighting/atmosphere + tail style triggers"
+      },
+      "negative_prompt_patch": []
+    }
+  ]
+}"""
+    else:
+        output_schema_block = """Return STRICT JSON ONLY (no markdown outside JSON):
+{
+  "story_summary_zh": "用一句接地气的大白话描述这次画面构图、风格意象与瞬间（<=60字）",
+  "delusion_breakthrough_zh": "若为妄想风格，一句话说明枪毙了什么平庸想法、把目标夸张拉高了什么、删掉了哪些冗余铺垫（<=70字），否则留空",
+  "director_notes_zh": "导演构思笔记：简短说明为什么选这个镜头视角、光位、道具与微表情来契合角色（<=75字）",
+  "transcreated_motifs_zh": ["若做了同类型视觉转译，列出 1-3 条『原元素 -> 新角色专属元素』对照，否则空数组"],
+  "micro_expression_zh": "微表情与手部小动作速览（眉/眼/颊/唇/手，<=48字）",
+  "foreground_props_zh": ["视觉点缀/前景元素1", "视觉点缀/前景元素2", "视觉点缀/前景元素3"],
+  "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
+  "extracted_char_profile": {
+    "franchise": "所属作品中文名（如 绝区零，不确定留空）",
+    "age_body_lock": "Concrete English age, stature & body proportion phrase (e.g. 'petite young teen girl around 140cm, small youthful slender frame')",
+    "visual_invariants": "Concrete English hair color/streaks, exact hairstyle geometry, bangs, eye color, hairpins/horns/ears/tail seen on the character",
+    "lore_personality": "简短中文性格与设定要点（<=60字）",
+    "ooc_taboos": "简短中文违和雷区（如幼态角色禁穿成人吊带裙/看报纸，<=45字）",
+    "summary_zh": "一句话中文外貌+身高+性格档案速览（<=60字）"
+  },
+  "blocks": {
+    "global_guard": "Character trigger + 1girl, solo + exact age/height/body proportions + concrete hair/bangs/eyes/accessories invariants + camera framing",
+    "subject_expression": "Age-appropriate outfit + pose + vivid 5-part micro-expression & hand gesture",
+    "environment_props": "Softly blurred foreground storytelling props + background setting + clean lighting/atmosphere + style triggers at the tail"
+  },
+  "negative_prompt_patch": []
+}"""
+
+    if dir_key == "delusion":
+        if del_key == "minimal_high_impact":
+            crea_line = ""  # Do not let creativity verbosity contradict ultra-concise minimalism!
+        else:
+            crea_line = f"\n- {crea_spec['en_rule']}"
+    else:
+        crea_line = f"\n- {crea_spec['en_rule']}"
+
     vlm_prompt = f"""You are an elite Visual Director & Prompt Architect for {base_disp}.
-{img_manifest}{corridor_ctx}{canvas_ref_block}
+{reroll_top_block}{img_manifest}{corridor_ctx}{canvas_ref_block}{series_block}
 
 Target Character, Physical Locks & Wardrobe Policy:
 {char_block}
@@ -967,7 +1371,7 @@ HARD ANTI-HALLUCINATION & ANTI-CLICHE RULES (ZERO TOLERANCE):
 - NEVER invent jewelry, embroidery, or doodles by literally translating an English filename/trigger word (for example, do NOT invent dragon pendants or sun embroidery just because a filename contains "dracaene" or "sunbringer"!).
 - When breaking the original outfit, NEVER alter hair color, hairstyle structure (low twin tails MUST stay low twin tails!), bangs, eye color, hair ornaments/horns/ears, or age/height proportions.{dark_scrub_note}
 
-{direction_block}{avoid_block}
+{direction_block}{crea_line}{avoid_block}
 
 Mood & Lighting Directive ({mood_spec['label']}):
 - {mood_rule_effective}
@@ -982,92 +1386,144 @@ MICRO-EXPRESSION 5-PART MANDATE:
 
 Output Format Rule for the 3 prompt blocks:
 - {fmt_rule}{lora_purify_rule}{ar_rule}
-- NEVER put bracket headers like `[Global & Guard]:` inside the block strings — pure prompt text only!{draft_block}{extra_block}
+- NEVER put bracket headers like `[Global & Guard]:` inside the block strings — pure prompt text only!{draft_block}{extra_block}{reroll_tail_reminder}
 
-Return STRICT JSON ONLY (no markdown outside JSON):
-{{
-  "story_summary_zh": "用一句接地气的大白话描述这次画面构图、风格意象与瞬间（<=60字）",
-  "transcreated_motifs_zh": ["若做了同类型视觉转译，列出 1-3 条『原元素 -> 新角色专属元素』对照，否则空数组"],
-  "micro_expression_zh": "微表情与手部小动作速览（眉/眼/颊/唇/手，<=48字）",
-  "foreground_props_zh": ["视觉点缀/前景元素1", "视觉点缀/前景元素2", "视觉点缀/前景元素3"],
-  "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
-  "extracted_char_profile": {{
-    "franchise": "所属作品中文名（如 绝区零，不确定留空）",
-    "age_body_lock": "Concrete English age, stature & body proportion phrase (e.g. 'petite young teen girl around 140cm, small youthful slender frame')",
-    "visual_invariants": "Concrete English hair color/streaks, exact hairstyle geometry, bangs, eye color, hairpins/horns/ears/tail seen on the character",
-    "lore_personality": "简短中文性格与设定要点（<=60字）",
-    "ooc_taboos": "简短中文违和雷区（如幼态角色禁穿成人吊带裙/看报纸，<=45字）",
-    "summary_zh": "一句话中文外貌+身高+性格档案速览（<=60字）"
-  }},
-  "blocks": {{
-    "global_guard": "Character trigger + 1girl, solo + exact age/height/body proportions + concrete hair/bangs/eyes/accessories invariants + camera framing",
-    "subject_expression": "Age-appropriate outfit + pose + vivid 5-part micro-expression & hand gesture",
-    "environment_props": "Softly blurred foreground storytelling props + background setting + clean lighting/atmosphere + style triggers at the tail"
-  }},
-  "negative_prompt_patch": []
-}}"""
+{output_schema_block}"""
 
     cfg = rd_config.load_raw_config()
-    tm = "disabled" if str(cfg.get("thinking_mode", "high")).lower() == "disabled" else "low"
+    tm_cfg = str(cfg.get("thinking_mode", "high")).strip().lower()
+    tm = tm_cfg if tm_cfg in ("high", "low", "disabled") else "high"
+    if dir_key == "delusion" and tm == "low":
+        tm = "high"
+    purified_applied = bool(lora_first_purify and has_active_style_lora and fmt != "nai_artist")
     try:
         raw = rd_vlm.call_vlm_with_images(
             vlm_prompt,
             images,
             provider_override=provider_override,
-            max_tokens=4096,
-            timeout=95,
+            max_tokens=6144 if eff_variants == 3 else 4096,
+            timeout=120 if (eff_variants == 3 or tm == "high") else 95,
             thinking_mode=tm,
+            temperature=0.88 if eff_is_reroll else (0.72 if dir_key == "delusion" else 0.55),
         )
         parsed = rd_vlm.extract_json_from_text(raw)
-        blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
-        if not blocks_raw and isinstance(parsed, dict):
-            blocks_raw = {
-                "global_guard": parsed.get("global_guard") or "",
-                "subject_expression": parsed.get("subject_expression") or "",
-                "environment_props": parsed.get("environment_props") or "",
-            }
-        if not any(str(blocks_raw.get(k) or "").strip() for k in ("global_guard", "subject_expression", "environment_props")) and raw:
-            for k in ("global_guard", "subject_expression", "environment_props"):
-                m_k = re.search(rf'"{k}"\s*:\s*"((?:\\.|[^"\\])*)"', raw, flags=re.S)
-                if m_k:
-                    try:
-                        blocks_raw[k] = json.loads(f'"{m_k.group(1)}"')
-                    except Exception:
-                        blocks_raw[k] = m_k.group(1)
+        if not parsed and tm == "high":
+            # Safety net: if deep thinking truncated JSON mid-stream, cleanly retry once with thinking=low!
+            raw = rd_vlm.call_vlm_with_images(
+                vlm_prompt,
+                images,
+                provider_override=provider_override,
+                max_tokens=6144 if eff_variants == 3 else 4096,
+                timeout=95,
+                thinking_mode="low",
+                temperature=0.88 if eff_is_reroll else (0.72 if dir_key == "delusion" else 0.55),
+            )
+            parsed = rd_vlm.extract_json_from_text(raw)
 
-        b_global = _strip_director_dirty_syntax(str(blocks_raw.get("global_guard") or ""), is_zero_neg=is_zero_neg)
-        b_subj = _strip_director_dirty_syntax(str(blocks_raw.get("subject_expression") or ""), is_zero_neg=is_zero_neg)
-        b_env = _strip_director_dirty_syntax(str(blocks_raw.get("environment_props") or ""), is_zero_neg=is_zero_neg)
+        # Parse either 3-variant storyboard list OR single response into normalized variant list
+        raw_variants = parsed.get("variants") if isinstance(parsed.get("variants"), list) else []
+        default_tags = [("A", "叙事近景"), ("B", "动态构图"), ("C", "氛围切片")]
+        normalized_variants: List[Dict[str, Any]] = []
 
-        pieces = [p for p in (b_global, b_subj, b_env) if p]
-        if pieces:
-            final_prompt = ", ".join(pieces)
-        else:
+        if raw_variants:
+            for v_idx, rv in enumerate(raw_variants[:3]):
+                if not isinstance(rv, dict):
+                    continue
+                vb = rv.get("blocks") if isinstance(rv.get("blocks"), dict) else {
+                    "global_guard": rv.get("global_guard") or "",
+                    "subject_expression": rv.get("subject_expression") or "",
+                    "environment_props": rv.get("environment_props") or "",
+                }
+                vp, v_blocks, v_hits = _finalize_prompt_blocks(
+                    vb,
+                    fallback_text=str(rv.get("final_prompt") or rv.get("prompt") or ""),
+                    is_zero_neg=is_zero_neg,
+                    char_trigs_list=char_trigs_list,
+                    style_trigs_list=style_trigs_list,
+                    is_bright_or_daytime=is_bright_or_daytime,
+                    scrubbed_dark_triggers=scrubbed_dark_triggers,
+                    purify_enabled=purified_applied,
+                    all_protected_trigs=all_protected_trigs,
+                    fmt=fmt,
+                )
+                if not vp:
+                    continue
+                d_id, d_tag = default_tags[min(v_idx, 2)]
+                v_neg = []
+                if not is_zero_neg and isinstance(rv.get("negative_prompt_patch"), list):
+                    v_neg = [str(x).strip() for x in rv["negative_prompt_patch"] if str(x).strip()][:10]
+                normalized_variants.append({
+                    "slot_id": str(rv.get("slot_id") or d_id).strip()[:4],
+                    "slot_tag": str(rv.get("slot_tag") or d_tag).strip()[:16],
+                    "final_prompt": vp,
+                    "blocks": v_blocks,
+                    "story_summary_zh": str(rv.get("story_summary_zh") or "").strip(),
+                    "delusion_breakthrough_zh": str(rv.get("delusion_breakthrough_zh") or "").strip(),
+                    "director_notes_zh": str(rv.get("director_notes_zh") or "").strip(),
+                    "transcreated_motifs_zh": [str(m).strip() for m in (rv.get("transcreated_motifs_zh") or []) if str(m).strip()][:4],
+                    "micro_expression_zh": str(rv.get("micro_expression_zh") or "").strip(),
+                    "foreground_props_zh": [str(p).strip() for p in (rv.get("foreground_props_zh") or []) if str(p).strip()][:4],
+                    "negative_prompt_patch": v_neg,
+                    "negative_prompt_patch_str": ", ".join(v_neg),
+                    "stripped_medium_hits": v_hits,
+                })
+
+        if not normalized_variants:
+            blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
+            if not blocks_raw and isinstance(parsed, dict):
+                blocks_raw = {
+                    "global_guard": parsed.get("global_guard") or "",
+                    "subject_expression": parsed.get("subject_expression") or "",
+                    "environment_props": parsed.get("environment_props") or "",
+                }
+            if not any(str(blocks_raw.get(k) or "").strip() for k in ("global_guard", "subject_expression", "environment_props")) and raw:
+                for k in ("global_guard", "subject_expression", "environment_props"):
+                    m_k = re.search(rf'"{k}"\s*:\s*"((?:\\.|[^"\\])*)"', raw, flags=re.S)
+                    if m_k:
+                        try:
+                            blocks_raw[k] = json.loads(f'"{m_k.group(1)}"')
+                        except Exception:
+                            blocks_raw[k] = m_k.group(1)
+
             fallback_flat = str(parsed.get("final_prompt") or parsed.get("prompt") or "").strip()
-            final_prompt = _strip_director_dirty_syntax(fallback_flat or raw, is_zero_neg=is_zero_neg)
-        if not final_prompt:
-            raise ValueError("视觉导演未能生成有效提示词，请重试。")
+            fp, f_blocks, f_hits = _finalize_prompt_blocks(
+                blocks_raw,
+                fallback_text=fallback_flat or raw,
+                is_zero_neg=is_zero_neg,
+                char_trigs_list=char_trigs_list,
+                style_trigs_list=style_trigs_list,
+                is_bright_or_daytime=is_bright_or_daytime,
+                scrubbed_dark_triggers=scrubbed_dark_triggers,
+                purify_enabled=purified_applied,
+                all_protected_trigs=all_protected_trigs,
+                fmt=fmt,
+            )
+            if not fp:
+                raise ValueError("视觉导演未能生成有效提示词，请重试。")
+            raw_neg = parsed.get("negative_prompt_patch")
+            neg_list = [str(x).strip() for x in raw_neg if str(x).strip()][:10] if (not is_zero_neg and isinstance(raw_neg, list)) else []
+            normalized_variants.append({
+                "slot_id": "A",
+                "slot_tag": series_beat_label or dir_spec["label"],
+                "final_prompt": fp,
+                "blocks": f_blocks,
+                "story_summary_zh": str(parsed.get("story_summary_zh") or parsed.get("lore_calibration") or "").strip(),
+                "delusion_breakthrough_zh": str(parsed.get("delusion_breakthrough_zh") or "").strip(),
+                "director_notes_zh": str(parsed.get("director_notes_zh") or "").strip(),
+                "transcreated_motifs_zh": [str(m).strip() for m in (parsed.get("transcreated_motifs_zh") or []) if str(m).strip()][:4],
+                "micro_expression_zh": str(parsed.get("micro_expression_zh") or "").strip(),
+                "foreground_props_zh": [str(p).strip() for p in (parsed.get("foreground_props_zh") or []) if str(p).strip()][:4],
+                "negative_prompt_patch": neg_list,
+                "negative_prompt_patch_str": ", ".join(neg_list),
+                "stripped_medium_hits": f_hits,
+            })
 
-        # Patch 2: Enforce CHARACTER trigger FIRST (position 0) and mood-safe STYLE triggers LAST (tail)!
-        if char_trigs_list:
-            missing_c = [t for t in char_trigs_list if t.lower() not in final_prompt.lower()]
-            if missing_c:
-                final_prompt = f"{', '.join(missing_c)}, {final_prompt}"
-        if style_trigs_list:
-            missing_s = [t for t in style_trigs_list if t.lower() not in final_prompt.lower()]
-            if missing_s:
-                final_prompt = f"{final_prompt}, {', '.join(missing_s)}"
-
-        # Scrub any leaked dark style triggers in bright/daytime scenes
-        if is_bright_or_daytime and scrubbed_dark_triggers:
-            for dt in scrubbed_dark_triggers:
-                final_prompt = re.sub(rf"(?:^|,\s*){re.escape(dt)}(?=\s*,|$)", "", final_prompt, flags=re.IGNORECASE)
-            final_prompt = re.sub(r"\s*,\s*(?:,\s*)+", ", ", final_prompt).strip(" ,")
-
-        stripped_hits = 0
-        purified_applied = bool(lora_first_purify and has_active_style_lora and fmt != "nai_artist")
-        if purified_applied:
-            final_prompt, stripped_hits = purify_prompt_for_loras(final_prompt, triggers=all_protected_trigs, style_mode=fmt)
+        primary = normalized_variants[0]
+        final_prompt = primary["final_prompt"]
+        b_global = primary["blocks"]["global_guard"]
+        b_subj = primary["blocks"]["subject_expression"]
+        b_env = primary["blocks"]["environment_props"]
+        stripped_hits = primary["stripped_medium_hits"]
 
         # Auto-cache vision-extracted character profile so future runs are instant & user-editable!
         saved_profile = cached_prof
@@ -1082,15 +1538,7 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             if save_res.get("ok"):
                 saved_profile = save_res.get("profile")
 
-        raw_neg = parsed.get("negative_prompt_patch")
-        neg_list: List[str] = []
-        if not is_zero_neg and isinstance(raw_neg, list):
-            neg_list = [str(x).strip() for x in raw_neg if str(x).strip()][:10]
-
-        fg_props = parsed.get("foreground_props_zh") if isinstance(parsed.get("foreground_props_zh"), list) else []
-        trans_motifs = parsed.get("transcreated_motifs_zh") if isinstance(parsed.get("transcreated_motifs_zh"), list) else []
         slider_tips = parsed.get("lora_slider_tips") if isinstance(parsed.get("lora_slider_tips"), list) else []
-        story_zh = str(parsed.get("story_summary_zh") or parsed.get("lore_calibration") or "").strip()
 
         return {
             "ok": True,
@@ -1098,8 +1546,17 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "break_outfit": eff_break_outfit,
             "use_character_lore": bool(use_character_lore),
             "used_canvas_prompt_ref": bool(confirmed_canvas_prompt),
+            "used_mood_ref_image": eff_ref_img is not None and not bool(card_title),
+            "creativity_level": crea_key,
+            "creativity_label": crea_spec["label"],
+            "is_series_next": is_series_next,
+            "series_beat_label": series_beat_label,
+            "reroll_axis_used": reroll_axis_id,
+            "thinking_mode_used": tm,
             "direction": dir_key,
-            "direction_label": dir_spec["label"],
+            "direction_label": f"{dir_spec['label']} · {del_spec['label']}" if dir_key == "delusion" else dir_spec["label"],
+            "delusion_flavor": del_key if dir_key == "delusion" else "",
+            "delusion_flavor_label": del_spec["label"] if dir_key == "delusion" else "",
             "mood_override": mood_norm,
             "mood_label": mood_spec["label"],
             "style_mode": fmt,
@@ -1110,15 +1567,18 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "character_profile": saved_profile,
             "final_prompt": final_prompt,
             "blocks": {"global_guard": b_global, "subject_expression": b_subj, "environment_props": b_env},
-            "story_summary_zh": story_zh,
-            "lore_calibration": story_zh,
-            "transcreated_motifs_zh": [str(m).strip() for m in trans_motifs if str(m).strip()][:4],
-            "micro_expression_zh": str(parsed.get("micro_expression_zh") or "").strip(),
-            "foreground_props_zh": [str(p).strip() for p in fg_props if str(p).strip()][:4],
+            "variants": normalized_variants,
+            "story_summary_zh": primary["story_summary_zh"],
+            "delusion_breakthrough_zh": primary.get("delusion_breakthrough_zh", ""),
+            "director_notes_zh": primary["director_notes_zh"],
+            "lore_calibration": primary["story_summary_zh"],
+            "transcreated_motifs_zh": primary["transcreated_motifs_zh"],
+            "micro_expression_zh": primary["micro_expression_zh"],
+            "foreground_props_zh": primary["foreground_props_zh"],
             "lora_slider_tips": [str(t).strip() for t in slider_tips if str(t).strip()][:4],
             "conflict_audit": conflict_audit,
-            "negative_prompt_patch": neg_list,
-            "negative_prompt_patch_str": ", ".join(neg_list),
+            "negative_prompt_patch": primary["negative_prompt_patch"],
+            "negative_prompt_patch_str": primary["negative_prompt_patch_str"],
             "purified_medium": purified_applied,
             "stripped_medium_hits": stripped_hits,
             "elapsed_sec": round(time.perf_counter() - t0, 2),
@@ -1131,3 +1591,248 @@ Return STRICT JSON ONLY (no markdown outside JSON):
             "error": rd_vlm.sanitize_error_msg(str(e)),
             "elapsed_sec": round(time.perf_counter() - t0, 2),
         }
+
+
+def reroll_director_block(
+    *,
+    target_part: str,
+    current_prompt: str,
+    current_blocks: Optional[Dict[str, str]] = None,
+    character_info: Optional[Dict[str, Any]] = None,
+    active_loras: Sequence[Dict[str, Any]] = (),
+    use_character_lore: bool = True,
+    creativity_level: str = "cinematic",
+    style_mode: str = "natural_en",
+    base_model: str = "krea2",
+    custom_base_model: str = "",
+    avoid_scenarios: Sequence[str] = (),
+    provider_override: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Module-level targeted re-roll: lock 80% of the prompt and reinvent ONLY outfit / expression_pose / scene_lighting / camera_angle."""
+    t0 = time.perf_counter()
+    part_key = str(target_part or "outfit").strip().lower()
+    if part_key not in REROLL_PART_GUIDES:
+        part_key = "outfit"
+    part_spec = REROLL_PART_GUIDES[part_key]
+    cur_p = str(current_prompt or "").strip()
+    if not cur_p:
+        return {"ok": False, "error": "当前提示词为空，请先生成一段提示词再进行局部重骰。"}
+
+    base_spec = rd_config.resolve_base_model_spec(base_model, custom_base_model)
+    base_id = str(base_spec.get("id") or "krea2")
+    base_disp = str(base_spec.get("display_name") or "Krea 2")
+    fmt = style_mode if style_mode in _FORMAT_GUIDES else str(base_spec.get("default_prompt_mode") or "natural_en")
+    is_zero_neg = base_id in ("krea2", "flux", "moss", "zimage")
+    crea_spec = DIRECTOR_CREATIVITY_LEVELS.get(str(creativity_level or "cinematic").lower(), DIRECTOR_CREATIVITY_LEVELS["cinematic"])
+
+    blk = current_blocks if isinstance(current_blocks, dict) else {}
+    blk_json = json.dumps(
+        {
+            "global_guard": str(blk.get("global_guard") or "").strip(),
+            "subject_expression": str(blk.get("subject_expression") or "").strip(),
+            "environment_props": str(blk.get("environment_props") or "").strip(),
+        },
+        ensure_ascii=False,
+        indent=2,
+    )
+    cinfo = character_info if isinstance(character_info, dict) else {}
+    char_note = " | ".join(
+        x for x in (
+            str(cinfo.get("name_zh") or cinfo.get("name_en") or "").strip(),
+            str(cinfo.get("age_body_lock") or "").strip(),
+            str(cinfo.get("visual_invariants") or cinfo.get("identity_anchor") or "").strip(),
+        ) if x
+    )
+    avoid_txt = "; ".join(str(x).strip()[:90] for x in list(avoid_scenarios or [])[-5:] if str(x).strip())
+
+    has_style_lora = any(
+        isinstance(x, dict) and x.get("checked") is not False and _classify_lora_role(x) in ("style", "dark_contrast")
+        for x in (active_loras or [])
+    )
+    all_trigs: List[str] = []
+    for raw in (active_loras or []):
+        if not isinstance(raw, dict):
+            continue
+        ts = raw.get("triggers") if isinstance(raw.get("triggers"), list) else []
+        for t in ts[:3]:
+            st = str(t or "").strip()
+            if st and len(st) <= 44:
+                all_trigs.append(st)
+
+    vlm_prompt = f"""You are a precision Visual Director for {base_disp} [Variation Seed #{random.randint(100000, 999999)}].
+{part_spec['rule']}
+- {crea_spec['en_rule']}
+- MUST produce a visibly fresh, unmistakably different variation of the target module — NEVER copy the current wording!
+- NEVER alter the character's trigger words, hair color/style, bang eye-coverage, eye color, hair ornaments/horns/ears, or age/height proportions!
+{f"- Character Locks: {char_note}" if char_note else ""}
+{f"- Anti-OOC Lore Alignment is ON: keep new choices age-appropriate and in-character." if use_character_lore else ""}
+{f"- Avoid repeating: {avoid_txt}" if avoid_txt else ""}
+- Format rule: {_FORMAT_GUIDES[fmt]}
+- NEVER include bracket labels like `[Global & Guard]:` or parenthesized `(ZERO/NO)` clauses for zero-negative models.
+
+CURRENT FULL PROMPT:
+\"\"\"\n{cur_p[:2400]}\n\"\"\"
+
+CURRENT 3 BLOCKS:
+{blk_json}
+
+Return STRICT JSON ONLY:
+{{
+  "story_summary_zh": "一句话说明局部重骰后的新画面变化（<=55字）",
+  "director_notes_zh": "一句话解释本次「{part_spec['label']}」的调整思路（<=65字）",
+  "micro_expression_zh": "当前神态与小动作速览（<=45字）",
+  "foreground_props_zh": ["元素1", "元素2", "元素3"],
+  "blocks": {{
+    "global_guard": "...",
+    "subject_expression": "...",
+    "environment_props": "..."
+  }}
+}}"""
+
+    try:
+        raw = rd_vlm.call_vlm_with_images(
+            vlm_prompt,
+            [],
+            provider_override=provider_override,
+            max_tokens=3072,
+            timeout=70,
+            thinking_mode="low",
+            temperature=0.84,
+        )
+        parsed = rd_vlm.extract_json_from_text(raw)
+        blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
+        purify_on = bool(has_style_lora and fmt != "nai_artist")
+        fp, f_blocks, hits = _finalize_prompt_blocks(
+            blocks_raw,
+            fallback_text=str(parsed.get("final_prompt") or raw),
+            is_zero_neg=is_zero_neg,
+            purify_enabled=purify_on,
+            all_protected_trigs=", ".join(all_trigs),
+            fmt=fmt,
+        )
+        if not fp:
+            raise ValueError("局部重骰未返回有效提示词，请重试。")
+        return {
+            "ok": True,
+            "target_part": part_key,
+            "target_label": part_spec["label"],
+            "final_prompt": fp,
+            "blocks": f_blocks,
+            "story_summary_zh": str(parsed.get("story_summary_zh") or "").strip(),
+            "director_notes_zh": str(parsed.get("director_notes_zh") or "").strip(),
+            "micro_expression_zh": str(parsed.get("micro_expression_zh") or "").strip(),
+            "foreground_props_zh": [str(p).strip() for p in (parsed.get("foreground_props_zh") or []) if str(p).strip()][:4],
+            "stripped_medium_hits": hits,
+            "elapsed_sec": round(time.perf_counter() - t0, 2),
+        }
+    except Exception as e:
+        return {"ok": False, "error": rd_vlm.sanitize_error_msg(str(e)), "elapsed_sec": round(time.perf_counter() - t0, 2)}
+
+
+def refine_director_prompt(
+    *,
+    current_prompt: str,
+    instruction: str,
+    current_blocks: Optional[Dict[str, str]] = None,
+    output_image: Optional[Image.Image] = None,
+    character_info: Optional[Dict[str, Any]] = None,
+    active_loras: Sequence[Dict[str, Any]] = (),
+    style_mode: str = "natural_en",
+    base_model: str = "krea2",
+    custom_base_model: str = "",
+    provider_override: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Post-gen 1-sentence surgical prompt refiner (optionally inspects the freshly generated ComfyUI output image!)."""
+    t0 = time.perf_counter()
+    cur_p = str(current_prompt or "").strip()
+    inst = str(instruction or "").strip()
+    if not cur_p:
+        return {"ok": False, "error": "当前提示词为空，无法精修。"}
+    if not inst:
+        return {"ok": False, "error": "请输入一句想微调的内容（如：头发风吹感更大、眼神看镜头、背景改暗一点）。"}
+
+    base_spec = rd_config.resolve_base_model_spec(base_model, custom_base_model)
+    base_id = str(base_spec.get("id") or "krea2")
+    base_disp = str(base_spec.get("display_name") or "Krea 2")
+    fmt = style_mode if style_mode in _FORMAT_GUIDES else str(base_spec.get("default_prompt_mode") or "natural_en")
+    is_zero_neg = base_id in ("krea2", "flux", "moss", "zimage")
+
+    blk = current_blocks if isinstance(current_blocks, dict) else {}
+    has_style_lora = any(
+        isinstance(x, dict) and x.get("checked") is not False and _classify_lora_role(x) in ("style", "dark_contrast")
+        for x in (active_loras or [])
+    )
+    all_trigs: List[str] = []
+    for raw in (active_loras or []):
+        if isinstance(raw, dict):
+            for t in (raw.get("triggers") or [])[:3]:
+                st = str(t or "").strip()
+                if st and len(st) <= 44:
+                    all_trigs.append(st)
+
+    img_note = (
+        "An image of the LATEST GENERATED RESULT is attached. Inspect what went slightly off or weak in that output image, "
+        "and surgically adjust the prompt to fulfill the user's tweak while keeping everything that already worked!"
+        if output_image is not None
+        else "No output image attached — apply the user's surgical edit cleanly to the existing prompt."
+    )
+    vlm_prompt = f"""You are a precision Post-Generation Prompt Surgeon for {base_disp}.
+{img_note}
+
+USER'S TWEAK REQUEST (APPLY ACCURATELY):
+{inst[:500]}
+
+RULES:
+- Preserve ALL character triggers at position 0, locked hair/eyes/age/height invariants, and style triggers at the tail.
+- Make ONLY the targeted adjustments needed for the user's request — do NOT randomly rewrite unrelated parts.
+- Format rule: {_FORMAT_GUIDES[fmt]}
+- NEVER write bracket headers or `(ZERO/NO)` negative tags for zero-negative models.
+
+CURRENT PROMPT:
+\"\"\"\n{cur_p[:2400]}\n\"\"\"
+
+CURRENT BLOCKS (if available):
+{json.dumps({"global_guard": blk.get("global_guard", ""), "subject_expression": blk.get("subject_expression", ""), "environment_props": blk.get("environment_props", "")}, ensure_ascii=False)}
+
+Return STRICT JSON ONLY:
+{{
+  "diff_summary_zh": "一句话说明刚才改了哪些具体细节（<=65字）",
+  "blocks": {{
+    "global_guard": "...",
+    "subject_expression": "...",
+    "environment_props": "..."
+  }}
+}}"""
+
+    try:
+        raw = rd_vlm.call_vlm_with_images(
+            vlm_prompt,
+            [output_image] if output_image is not None else [],
+            provider_override=provider_override,
+            max_tokens=3072,
+            timeout=75,
+            thinking_mode="low",
+        )
+        parsed = rd_vlm.extract_json_from_text(raw)
+        blocks_raw = parsed.get("blocks") if isinstance(parsed.get("blocks"), dict) else {}
+        fp, f_blocks, hits = _finalize_prompt_blocks(
+            blocks_raw,
+            fallback_text=str(parsed.get("final_prompt") or raw),
+            is_zero_neg=is_zero_neg,
+            purify_enabled=bool(has_style_lora and fmt != "nai_artist"),
+            all_protected_trigs=", ".join(all_trigs),
+            fmt=fmt,
+        )
+        if not fp:
+            raise ValueError("精修未返回有效提示词，请重试。")
+        return {
+            "ok": True,
+            "used_output_image": output_image is not None,
+            "final_prompt": fp,
+            "blocks": f_blocks,
+            "diff_summary_zh": str(parsed.get("diff_summary_zh") or "已按你的要求完成局部精修。").strip(),
+            "stripped_medium_hits": hits,
+            "elapsed_sec": round(time.perf_counter() - t0, 2),
+        }
+    except Exception as e:
+        return {"ok": False, "error": rd_vlm.sanitize_error_msg(str(e)), "elapsed_sec": round(time.perf_counter() - t0, 2)}

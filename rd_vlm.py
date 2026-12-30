@@ -185,6 +185,7 @@ def call_vlm_with_images(
     max_tokens: int = 1600,
     timeout: int = 90,
     thinking_mode: Optional[str] = None,
+    temperature: Optional[float] = None,
     image_max_side: int = 1024,
     image_quality: int = 86,
 ) -> str:
@@ -286,23 +287,25 @@ def call_vlm_with_images(
     is_gemini = ("gemini" in low_model) or ("generativelanguage.googleapis.com" in low_base)
 
     # Allocate generous max_tokens when thinking is enabled so reasoning tokens never starve final JSON content!
+    eff_temp = float(temperature) if temperature is not None else 0.55
+    eff_temp = max(0.0, min(1.3, eff_temp))
     if is_deepseek:
         if eff_tm == "disabled":
             payload["thinking"] = {"type": "disabled"}
-            payload["temperature"] = 0.45
+            payload["temperature"] = eff_temp
         else:
             payload["thinking"] = {"type": "enabled"}
             payload["reasoning_effort"] = eff_tm
-            payload["max_tokens"] = max(int(max_tokens), 8192 if eff_tm == "high" else 4096)
+            payload["max_tokens"] = max(int(max_tokens), 12288 if eff_tm == "high" else 4096)
     elif is_gemini:
-        payload["temperature"] = 0.45
+        payload["temperature"] = eff_temp
         if eff_tm == "disabled":
             payload["reasoning_effort"] = "none"
         else:
             payload["reasoning_effort"] = eff_tm
-            payload["max_tokens"] = max(int(max_tokens), 8192 if eff_tm == "high" else 4096)
+            payload["max_tokens"] = max(int(max_tokens), 12288 if eff_tm == "high" else 4096)
     else:
-        payload["temperature"] = 0.45
+        payload["temperature"] = eff_temp
 
     headers = {"Content-Type": "application/json", "User-Agent": _HTTP_UA}
     if api_key:
@@ -339,7 +342,7 @@ def call_vlm_with_images(
             "model": model,
             "messages": [{"role": "user", "content": user_content}],
             "max_tokens": max(int(max_tokens), 3072),
-            "temperature": 0.45,
+            "temperature": eff_temp,
         }
         if is_deepseek:
             p_fast["thinking"] = {"type": "disabled"}

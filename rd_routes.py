@@ -65,6 +65,13 @@ async def handle_status(request: web.Request) -> web.Response:
                 "features": [
                     "guided_4step_workbench",
                     "one_click_self_update",
+                    "multi_storyboard_3x",
+                    "delusion_hyperbolic_mode",
+                    "block_targeted_reroll",
+                    "mood_ref_image_diverge",
+                    "series_continuity_shoot",
+                    "post_gen_quick_refine",
+                    "char_profile_book",
                     "canvas_prompt_verify_same_vibe",
                     "local_char_lora_picker",
                     "auto_char_visual_grounding",
@@ -431,6 +438,29 @@ async def handle_save_char_profile(request: web.Request) -> web.Response:
     return web.json_response(res, status=200 if res.get("ok") else 400)
 
 
+async def handle_list_char_profiles(request: web.Request) -> web.Response:
+    res = await asyncio.to_thread(rd_characters.list_cached_char_profiles)
+    return web.json_response(res)
+
+
+async def handle_delete_char_profile(request: web.Request) -> web.Response:
+    blocked = _check_loopback(request)
+    if blocked is not None:
+        return blocked
+    key = str(request.match_info.get("profile_key") or "").strip()
+    res = await asyncio.to_thread(rd_characters.delete_cached_char_profile, key)
+    return web.json_response(res, status=200 if res.get("ok") else 404)
+
+
+async def handle_lora_thumb(request: web.Request) -> web.Response:
+    rel_path = str(request.query.get("rel_path") or "").strip()
+    profile_key = str(request.query.get("profile_key") or "").strip()
+    target = await asyncio.to_thread(rd_characters.find_local_lora_thumb_path, rel_path, profile_key)
+    if target is None or not target.is_file():
+        return web.Response(status=404, text="lora thumb not found")
+    return web.FileResponse(path=target, headers={"Cache-Control": "public, max-age=3600"})
+
+
 async def handle_lora_conflict_audit(request: web.Request) -> web.Response:
     try:
         body = await request.json()
@@ -487,10 +517,19 @@ async def handle_director_prompt(request: web.Request) -> web.Response:
                 direction=str(body.get("direction") or "daily_candid").strip(),
                 custom_direction=str(body.get("custom_direction") or "").strip(),
                 theme_tag=str(body.get("theme_tag") or "").strip(),
+                delusion_flavor=str(body.get("delusion_flavor") or "extreme_framing").strip(),
                 canvas_prompt_ref=str(body.get("canvas_prompt_ref") or "").strip(),
                 use_canvas_prompt_ref=bool(body.get("use_canvas_prompt_ref", False)),
                 use_character_lore=bool(body.get("use_character_lore", True)),
                 enhance_micro_expression=bool(body.get("enhance_micro_expression", False)),
+                creativity_level=str(body.get("creativity_level") or "cinematic").strip(),
+                variant_count=int(body.get("variant_count") or 1),
+                series_prev_prompt=str(body.get("series_prev_prompt") or "").strip(),
+                series_beat_index=int(body.get("series_beat_index") or 0),
+                is_reroll=bool(body.get("is_reroll", False)),
+                reroll_nonce=str(body.get("reroll_nonce") or "").strip(),
+                previous_prompt_snippet=str(body.get("previous_prompt_snippet") or "").strip(),
+                used_reroll_axes=body.get("used_reroll_axes") if isinstance(body.get("used_reroll_axes"), list) else (),
                 avoid_scenarios=body.get("avoid_scenarios") if isinstance(body.get("avoid_scenarios"), list) else (),
                 mood_override=str(body.get("mood_override") or "auto").strip(),
                 character_info=body.get("character_info") if isinstance(body.get("character_info"), dict) else {},
@@ -516,6 +555,84 @@ async def handle_director_prompt(request: web.Request) -> web.Response:
 
     try:
         res = await asyncio.to_thread(_run_dir)
+        return web.json_response(res)
+    except Exception as e:
+        return _json_err(str(e), status=500)
+
+
+async def handle_director_reroll_part(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except Exception:
+        return _json_err("无效的 JSON 请求体")
+
+    def _run_part() -> Dict[str, Any]:
+        tracker = rd_vlm.TokenUsageTracker()
+        tok = rd_vlm.set_current_token_tracker(tracker)
+        try:
+            r = rd_director.reroll_director_block(
+                target_part=str(body.get("target_part") or "outfit").strip(),
+                current_prompt=str(body.get("current_prompt") or "").strip(),
+                current_blocks=body.get("current_blocks") if isinstance(body.get("current_blocks"), dict) else None,
+                character_info=body.get("character_info") if isinstance(body.get("character_info"), dict) else {},
+                active_loras=body.get("active_loras") if isinstance(body.get("active_loras"), list) else [],
+                use_character_lore=bool(body.get("use_character_lore", True)),
+                creativity_level=str(body.get("creativity_level") or "cinematic").strip(),
+                style_mode=str(body.get("style_mode") or "natural_en").strip(),
+                base_model=str(body.get("base_model") or "krea2").strip(),
+                custom_base_model=str(body.get("custom_base_model") or "").strip(),
+                avoid_scenarios=body.get("avoid_scenarios") if isinstance(body.get("avoid_scenarios"), list) else (),
+                provider_override=str(body.get("provider_override") or "").strip() or None,
+            )
+            r["token_usage"] = tracker.snapshot()
+            return r
+        finally:
+            rd_vlm.reset_current_token_tracker(tok)
+
+    try:
+        res = await asyncio.to_thread(_run_part)
+        return web.json_response(res)
+    except Exception as e:
+        return _json_err(str(e), status=500)
+
+
+async def handle_director_refine(request: web.Request) -> web.Response:
+    try:
+        body = await request.json()
+    except Exception:
+        return _json_err("无效的 JSON 请求体")
+
+    out_im: Optional[Image.Image] = None
+    out_b64 = str(body.get("output_image_b64") or "").strip()
+    if out_b64:
+        try:
+            out_im = _decode_b64_pil(out_b64)
+        except Exception:
+            out_im = None
+
+    def _run_ref() -> Dict[str, Any]:
+        tracker = rd_vlm.TokenUsageTracker()
+        tok = rd_vlm.set_current_token_tracker(tracker)
+        try:
+            r = rd_director.refine_director_prompt(
+                current_prompt=str(body.get("current_prompt") or "").strip(),
+                instruction=str(body.get("instruction") or "").strip(),
+                current_blocks=body.get("current_blocks") if isinstance(body.get("current_blocks"), dict) else None,
+                output_image=out_im,
+                character_info=body.get("character_info") if isinstance(body.get("character_info"), dict) else {},
+                active_loras=body.get("active_loras") if isinstance(body.get("active_loras"), list) else [],
+                style_mode=str(body.get("style_mode") or "natural_en").strip(),
+                base_model=str(body.get("base_model") or "krea2").strip(),
+                custom_base_model=str(body.get("custom_base_model") or "").strip(),
+                provider_override=str(body.get("provider_override") or "").strip() or None,
+            )
+            r["token_usage"] = tracker.snapshot()
+            return r
+        finally:
+            rd_vlm.reset_current_token_tracker(tok)
+
+    try:
+        res = await asyncio.to_thread(_run_ref)
         return web.json_response(res)
     except Exception as e:
         return _json_err(str(e), status=500)
@@ -571,12 +688,17 @@ def register_routes() -> bool:
         routes.get("/refdirector/expression_lora_status")(handle_expression_lora_status)
         routes.get("/refdirector/char_profile")(handle_get_char_profile)
         routes.post("/refdirector/char_profile")(handle_save_char_profile)
+        routes.get("/refdirector/char_profiles")(handle_list_char_profiles)
+        routes.delete("/refdirector/char_profiles/{profile_key}")(handle_delete_char_profile)
+        routes.get("/refdirector/lora_thumb")(handle_lora_thumb)
         routes.post("/refdirector/character_lookup")(handle_character_lookup)
         routes.post("/refdirector/external_library/import")(handle_external_library_import)
         routes.get("/refdirector/outfits")(handle_outfits_list)
         routes.post("/refdirector/outfits/generate")(handle_outfits_generate)
         routes.post("/refdirector/lora_conflict_audit")(handle_lora_conflict_audit)
         routes.post("/refdirector/director_prompt")(handle_director_prompt)
+        routes.post("/refdirector/director_reroll_part")(handle_director_reroll_part)
+        routes.post("/refdirector/director_refine")(handle_director_refine)
         routes.get("/refdirector/check_update")(handle_check_update)
         routes.post("/refdirector/apply_update")(handle_apply_update)
         _ROUTES_REGISTERED = True

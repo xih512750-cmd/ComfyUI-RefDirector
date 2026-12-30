@@ -1739,6 +1739,7 @@ def list_local_character_loras(query: str = "", include_all: bool = False) -> Di
             "folder": folder,
             "triggers": meta["triggers"],
             "is_char_folder": is_char_dir,
+            "has_thumb": find_local_lora_thumb_path(rel) is not None,
             "default_weight": 0.80,
         }
         if is_char_dir:
@@ -1757,6 +1758,7 @@ def list_local_character_loras(query: str = "", include_all: bool = False) -> Di
                 "folder": _os.path.dirname(norm) or "根目录",
                 "triggers": meta["triggers"],
                 "is_char_folder": False,
+                "has_thumb": find_local_lora_thumb_path(rel) is not None,
                 "default_weight": 0.80,
             })
     merged = (char_items + other_items)[:100]
@@ -1801,6 +1803,7 @@ def inspect_local_loras_metadata(rel_paths: Sequence[str]) -> Dict[str, Any]:
             role = "style"
         meta["resolved_rel_path"] = eff_rel
         meta["suggested_role"] = role
+        meta["has_thumb"] = find_local_lora_thumb_path(eff_rel) is not None
         results[s] = meta
     return {"ok": True, "items": results}
 
@@ -2241,3 +2244,89 @@ def get_character_grounding_info(rel_path: str = "", name: str = "") -> Dict[str
         "has_cached_thumbs": has_cached_thumbs,
         "can_auto_vision": bool(has_local or has_cached_thumbs or has_sidecar_urls or bool(rp)),
     }
+
+
+_SAFE_PROFILE_KEY_RE = re.compile(r"^[A-Za-z0-9_\-\u4e00-\u9fff]{3,80}$")
+
+
+def find_local_lora_thumb_path(rel_path: str = "", profile_key: str = "") -> Optional[_Path]:
+    """Safely locate a local sibling preview image or cached showcase thumbnail for a LoRA (zero path traversal)."""
+    rp = str(rel_path or "").strip()
+    if rp and ".." not in rp.replace("\\", "/").split("/"):
+        abs_p = _resolve_lora_abs_path(rp)
+        if abs_p is not None:
+            parent = abs_p.parent
+            stem = abs_p.stem
+            for suf in (".preview.webp", ".preview.jpg", ".preview.jpeg", ".preview.png", ".webp", ".jpg", ".jpeg", ".png"):
+                cp = parent / f"{stem}{suf}"
+                if cp.is_file():
+                    try:
+                        if cp.resolve().parent == parent.resolve():
+                            return cp
+                    except Exception:
+                        continue
+    key = str(profile_key or "").strip()
+    if key and not _SAFE_PROFILE_KEY_RE.match(key):
+        key = ""
+    if not key and rp:
+        key = make_char_profile_key(rel_path=rp)
+    if key:
+        thumbs_dir = rd_config.get_char_profiles_dir() / "thumbs"
+        if thumbs_dir.is_dir():
+            hits = sorted(thumbs_dir.glob(f"{key}_*.jpg"))
+            if hits and hits[0].is_file():
+                return hits[0]
+    return None
+
+
+def list_cached_char_profiles() -> Dict[str, Any]:
+    """List all saved character appearance/height/lore profiles in char_profiles/ for the Profile Book UI."""
+    pdir = rd_config.get_char_profiles_dir()
+    thumbs_dir = pdir / "thumbs"
+    items: List[Dict[str, Any]] = []
+    if pdir.is_dir():
+        for fp in sorted(pdir.glob("*.json"), key=lambda x: x.stat().st_mtime, reverse=True):
+            try:
+                data = _json.loads(fp.read_text(encoding="utf-8"))
+                if not isinstance(data, dict):
+                    continue
+                key = str(data.get("profile_key") or fp.stem).strip()
+                rp = str(data.get("rel_path") or "").strip()
+                has_t = False
+                if rp and find_local_lora_thumb_path(rp) is not None:
+                    has_t = True
+                elif thumbs_dir.is_dir() and bool(list(thumbs_dir.glob(f"{key}_*.jpg"))):
+                    has_t = True
+                items.append({
+                    "profile_key": key,
+                    "rel_path": rp,
+                    "name": str(data.get("name") or key).strip(),
+                    "franchise": str(data.get("franchise") or "").strip(),
+                    "age_body_lock": str(data.get("age_body_lock") or "").strip(),
+                    "visual_invariants": str(data.get("visual_invariants") or "").strip(),
+                    "lore_personality": str(data.get("lore_personality") or "").strip(),
+                    "ooc_taboos": str(data.get("ooc_taboos") or "").strip(),
+                    "summary_zh": str(data.get("summary_zh") or "").strip(),
+                    "source": str(data.get("source") or "vision_auto").strip(),
+                    "updated_at": int(data.get("updated_at") or fp.stat().st_mtime),
+                    "has_thumb": has_t,
+                })
+            except Exception:
+                continue
+    return {"ok": True, "total": len(items), "items": items}
+
+
+def delete_cached_char_profile(profile_key: str) -> Dict[str, Any]:
+    """Safely delete a cached character profile JSON (loopback-only route)."""
+    key = str(profile_key or "").strip()
+    if not key or not _SAFE_PROFILE_KEY_RE.match(key):
+        return {"ok": False, "error": "无效的角色档案键名。"}
+    pdir = rd_config.get_char_profiles_dir().resolve()
+    target = (pdir / f"{key}.json").resolve()
+    if target.parent != pdir or not target.is_file():
+        return {"ok": False, "error": "未找到对应的角色外貌档案。"}
+    try:
+        target.unlink()
+        return {"ok": True, "deleted": key}
+    except Exception as e:
+        return {"ok": False, "error": f"删除失败：{e}"}

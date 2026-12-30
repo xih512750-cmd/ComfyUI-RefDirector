@@ -1248,6 +1248,29 @@ export async function grabLatestComfyOutput() {
   };
 }
 
+export async function queueCurrentCanvasPrompt(batchCount = 1) {
+  try {
+    if (typeof app?.queuePrompt === "function") {
+      await app.queuePrompt(0, Math.max(1, Number(batchCount) || 1));
+      return { ok: true, message: "⚡ 已提交 ComfyUI 出图队列！" };
+    }
+    if (typeof app?.graphToPrompt === "function") {
+      const pObj = await app.graphToPrompt();
+      const qRes = await apiPost("/prompt", {
+        prompt: pObj.output,
+        extra_data: { extra_pnginfo: { workflow: pObj.workflow } },
+      });
+      if (qRes?.prompt_id) {
+        return { ok: true, promptId: qRes.prompt_id, message: "⚡ 已提交 ComfyUI 出图队列！" };
+      }
+      return { ok: false, message: `提交队列失败：${JSON.stringify(qRes?.node_errors || qRes?.error || "未知错误").slice(0, 120)}` };
+    }
+    return { ok: false, message: "当前 ComfyUI 前端不支持自动提交队列，请手动点「运行」。" };
+  } catch (e) {
+    return { ok: false, message: `提交队列异常：${e?.message || e}` };
+  }
+}
+
 /**
  * Submit current ComfyUI graph to queue and poll `/history/{prompt_id}` until the output image finishes.
  * Powers both Auto-Refine Loop and Standardized Benchmark Cover Runner.
