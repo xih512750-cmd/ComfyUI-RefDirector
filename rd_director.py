@@ -489,15 +489,16 @@ DELUSION_FLAVOR_GUIDES: Dict[str, Dict[str, str]] = {
     "extreme_framing": {
         "label": "极限构图破局",
         "en_rule": (
-            "EXCLUSIVE DELUSION CUT #1 = GROUNDED EXTREME PHOTOGRAPHY & PERSPECTIVE (极限构图破局 · 100% 正常物理比例世界):\n"
-            "- MUST DO: Keep the world 100% realistic/normal-scale (real street, stairwell, train car, rooftop railing, glass corridor, windy bridge). "
-            "Achieve jaw-dropping visual drama PURELY through extreme cinema-camera geometry: radical ultra-wide fisheye or vertiginous top-down/worm's-eye angle, "
-            "dramatic foreshortened hand/shoe thrust near the lens, razor-sharp architectural diagonal lines, Venetian-blind or hard noon/backlit shadows slicing across the face, and explosive motion in hair/fabric.\n"
-            "- STRICTLY FORBIDDEN IN THIS CUT: ZERO giant megastructures, ZERO floating/levitating objects, ZERO surreal giant instruments/clocks/whales, ZERO absurd comedy gags!"
+            "EXCLUSIVE DELUSION CUT #1 = EXTREME CAMERA GEOMETRY & PERSPECTIVE ACROSS ANY WORLD (极限构图破局 · 正常物理比例 × 全题材极限镜头张力):\n"
+            "- MUST DO: Keep the physical world at normal realistic scale across WHATEVER world, season, weather, and lighting polarity is assigned below "
+            "(whether sunny beach, snowy slope, sunlit bedroom floor, flower garden, coastal tram, ancient pavilion, bright rooftop, neon street, or theatrical stage — ALL genres are welcome!). "
+            "Achieve jaw-dropping poster punch PURELY through bold cinema-camera geometry: radical ultra-wide fisheye, dramatic worm's-eye low angle or vertical top-down overhead, "
+            "foreshortened hand/foot/prop thrust toward the lens, striking foreground peek-through or mirror reflection, leading architectural/natural lines, and dynamic hair/fabric motion!\n"
+            "- STRICTLY FORBIDDEN IN THIS CUT: ZERO giant surreal megastructures, ZERO floating magic objects, ZERO absurd comedy gags — AND NEVER lazily fall back into a single cliché like a dingy cracked concrete stairwell with an AC unit!"
         ),
         "props_mandate": (
-            "- FOREGROUND & SPATIAL FRAMING (NORMAL REAL-WORLD SCALE ONLY): Use 1-2 realistic, normal-sized architectural or atmospheric framing elements "
-            "(blurred metal handrail cutting diagonally, rain streaks on glass, wind-whipped coat hem/ribbons, stark sunlight slats) — STRICTLY NO surreal giants or floating magic objects!"
+            "- FOREGROUND & SPATIAL FRAMING (MATCH THE ASSIGNED WORLD & LIGHTING): Use 1-2 crisp, real-world-scale foreground framing elements native to the assigned scene "
+            "(e.g., sea spray, snowflakes, sunlit flower stems, fluttering sheer curtains, warm sunlight beams, window frame, raindrops on glass, neon reflections, or fluttering coat/ribbons) — ZERO surreal giants!"
         ),
     },
     "megastructure_spectacle": {
@@ -554,11 +555,9 @@ DIRECTOR_CREATIVITY_LEVELS: Dict[str, Dict[str, str]] = {
     "cinematic": {
         "label": "电影反差",
         "en_rule": (
-            "CREATIVITY DIAL = CINEMATIC CONTRAST (ANTI-CLICHE): Stage an evocative 'split-second in-progress' film still "
-            "with strong narrative contrast, dynamic camera perspective, and distinct spatial depth. "
-            "ANTI-CLICHE GUARD: Unless explicitly requested by the user, STRICTLY AVOID tired AI defaults like "
-            "'sitting passively by a generic cafe window holding a cup of coffee/tea with autumn leaves and softly smiling' — "
-            "invent a fresher, more memorable character-specific micro-story!"
+            "CREATIVITY DIAL = VIVID CINEMATIC STORYTELLING (鲜活电影感 · 拒绝死板站桩): Stage a radiant, alive 'split-second in-progress' "
+            "film still with rich spatial depth, expressive natural movement, sparkling atmospheric light (sunbeams, sea-spray, snow glint, floating petals, "
+            "or glowing window dust motes), and genuine emotional warmth or charm — NEVER stiff lifeless standing poses, and NEVER gloomy dingy gloom unless asked!"
         ),
     },
     "wild": {
@@ -678,52 +677,168 @@ def _finalize_prompt_blocks(
     return final_prompt, {"global_guard": b_global, "subject_expression": b_subj, "environment_props": b_env}, stripped_hits
 
 
-# Diverse spatial / lighting / camera pivot axes rotated on every "🎲 换脑洞" reroll so two clicks NEVER repeat!
-REROLL_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
-    ("sunlit_sky_altitude", "PIVOT WORLD = HIGH-ALTITUDE SUNLIT SKY & CLOUDS: blinding golden-white sky, rushing cloud banks or wind-swept open heights, radiant airy backlighting, soaring bird's-eye or dramatic upward sky framing."),
-    ("mirror_water_reflection", "PIVOT WORLD = SHALLOW MIRROR WATER & REFRACTION: flooded shallow water plane / glassy tide / shimmering rain-mirror plaza with crisp upside-down reflections, sunlit or pastel-dusk liquid ripples, low water-skimming lens."),
-    ("neon_transit_velocity", "PIVOT WORLD = HIGH-SPEED TRANSIT / NEON TUNNEL MOTION: rushing train platform, glass escalator, or glowing nocturnal arcade/metro corridor with streaking bokeh trails, dynamic Dutch-tilt perspective."),
-    ("botanical_wind_burst", "PIVOT WORLD = OVERGROWN BOTANICAL / BLOSSOM VORTEX: sunlit greenhouse, wildflower cliffside, or whirlwind of crisp drifting leaves/petals streaming across a crisp high-angle wide composition."),
-    ("white_minimal_shadow", "PIVOT WORLD = STARK HIGH-KEY MINIMALIST SPACE: blindingly clean sunlit ivory plaster / white gallery / crisp architectural geometry with razor-sharp diagonal cast shadows and one vivid accent color."),
-    ("snow_lantern_hush", "PIVOT WORLD = CRISPY WINTER SNOW & WARM LANTERN CONTRAST: falling snowflakes catching warm glowing lantern or shopfront light against cool cobalt twilight, dramatic shallow depth of field."),
-    ("golden_hour_roof_horizon", "PIVOT WORLD = GOLDEN HOUR HORIZON & LONG SHADOWS: blazing sunset amber flare cutting across elevated boardwalk, steel bridge, or coastal overlook with sweeping wind-blown silhouette."),
-    ("submerged_prism_glass", "PIVOT WORLD = AQUARIUM / PRISM GLASS & CAUSTICS: luminous cyan-turquoise light caustics dancing through giant glass walls, floating bubbles or prism rainbow refractions, dreamy weightless framing."),
-    ("spotlight_stage_curtain", "PIVOT WORLD = THEATRICAL SPOTLIGHT & VELVET SHADOWS: single dramatic overhead beam cutting through floating dust motes, sweeping fabric curtains or floating papers, high-fashion editorial angle."),
-    ("dawn_mist_forest_shafts", "PIVOT WORLD = EARLY MORNING MIST & GOD-RAYS: crisp emerald-gold morning shafts piercing cool misty pines, stone steps, or quiet shrine/park pathway with dewy sparkling highlights."),
-    ("festive_fireworks_night", "PIVOT WORLD = SUMMER NIGHT SPARKS & WATERFRONT BOKEH: vibrant warm fireworks or floating sparkler embers reflecting over dark water/balcony railings, energetic over-shoulder candid turn."),
-    ("surreal_clockwork_library", "PIVOT WORLD = TOWERING ARCHIVE / FLOATING GEOMETRY: dizzying vertical perspective inside monumental bookshelves, soaring arches, or drifting geometric rings/pages with dramatic chiaroscuro rays."),
+# ============================================================================
+# 4-Dimensional Orthogonal Full-Spectrum Creative Divergence Matrix (v1.5.1)
+# Additive (ZERO genre deletion!): 10 Realms × 8 Lighting Polarities × 10 Compositions × 8 Tones = 6,400+ springboards!
+# Each entry is an OPEN springboard (not a rigid cage) encouraging limitless original invention.
+# ============================================================================
+
+# Axis 1: 10 Broad Creative Worlds (covers bright nature, cozy lifestyle, urban/rain/alley, fantasy, eastern, sci-fi, studio, transit, surreal!)
+SPECTRUM_WORLDS: Tuple[Tuple[str, str], ...] = (
+    ("ocean_water", "WORLD REALM = OCEAN, COAST & WATER: freely invent a vivid aquatic/coastal setting (e.g. sparkling summer beach surf, sunlit turquoise pool caustics, breezy coastal lighthouse cliff, glass aquarium corridor, rain-mirror harbor pier, or seaside boardwalk)."),
+    ("nature_climate", "WORLD REALM = WILD NATURE, SEASONS & LANDFORMS: freely invent a breathtaking natural/seasonal landscape (e.g. sunlit powdery winter snowfield, breezy blossom/dandelion meadow, golden autumn ginkgo trail, misty emerald pine forest, desert starlight dunes, alpine snow peak above clouds, or wildflower hillside)."),
+    ("cozy_interior", "WORLD REALM = INTIMATE INDOOR & EVERYDAY LIFE: freely invent a rich lived-in interior or cozy window moment (e.g. sunlit pastel bedroom rug with open blue-sky window, warm golden-hour venetian-blind cafe/table, airy glass flower conservatory, sunlit art loft, cozy snowy window nook, vintage bookshop, bakery corner, or midnight convenience store)."),
+    ("urban_architecture", "WORLD REALM = CITY STREETS & ARCHITECTURAL GEOMETRY: freely invent a striking urban/architectural scene (e.g. clean open sky observation terrace, bustling crosswalk, vintage European cobblestone lane, sunset overpass, subway platform, rainbow-after-rain shopping street, or moody rain-slick neon alley/stairway — vary widely!)."),
+    ("fantasy_wonder", "WORLD REALM = WHIMSICAL FANTASY & DREAMSCAPE: freely invent a magical or storybook setting (e.g. sunlit floating botanical garden, celestial observatory dome, glowing jellyfish night sky, ancient treehouse terrace, crystal cavern, drifting hot-air balloon sea, or soaring magical library)."),
+    ("eastern_festival", "WORLD REALM = EASTERN AESTHETICS & FESTIVE CULTURE: freely invent an atmospheric East-Asian or festive setting (e.g. cliffside misty pavilion & bamboo grove, vermilion temple wall in crisp falling snow, Jiangnan rain-water canal, summer festival lantern waterfront & fireworks, sakura railway crossing, or glowing night market)."),
+    ("scifi_cyber", "WORLD REALM = FUTURISTIC SCI-FI, CYBER & INDUSTRIAL: freely invent a sleek futuristic or tech-aesthetic world (e.g. holographic neon metropolis, clean silver-white orbital station window overlooking Earth, sunlit retro-futuristic monorail, overgrown mecha ruins, or glowing cyber arcade)."),
+    ("stage_editorial", "WORLD REALM = FASHION STUDIO, STAGE & ART SPACE: freely invent a curated editorial or artistic space (e.g. grand theater spotlight & velvet drapes, sunlit modern art gallery with sharp shadows, vibrant pastel amusement park & ferris wheel, colorful skate/graffiti plaza, or minimalist color-block studio)."),
+    ("transit_journey", "WORLD REALM = MOTION, VEHICLES & JOURNEY MOMENTS: freely invent a captivating travel/motion moment (e.g. airy coastal train car cruising beside the glittering sea, vintage bicycle coasting down a sunny flower road, alpine cable car over clouds, snow-country steam train, or twilight ferry deck)."),
+    ("surreal_graphic", "WORLD REALM = POETIC SURREAL & GRAPHIC SPACE: freely invent a bold visual-metaphor space (e.g. endless shallow sky-mirror horizon, floating doorways in sunlit clouds, drifting giant origami/paper ribbons, refractive prism hall, or poetic inverted reflections)."),
+)
+
+# Axis 2: 8 Full-Spectrum Lighting & Color Polarities ("bright" vs "dramatic" — ALL preserved, balanced dynamically!)
+SPECTRUM_LIGHTING: Tuple[Tuple[str, str, str], ...] = (
+    ("radiant_daylight", "bright", "LIGHTING & COLOR = RADIANT CLEAR DAYLIGHT: crisp brilliant sunshine, vivid sky-blue & white bounce light, translucent luminous hair rim highlights, clean vibrant colors and joyful breathable airiness."),
+    ("golden_sunbeams", "bright", "LIGHTING & COLOR = WARM GOLDEN-HOUR SUNBEAMS: rich amber-honey sunlight streaming diagonally through windows/leaves with glowing floating dust motes, warm peach-gold rim light and velvety cozy depth."),
+    ("pastel_prism", "bright", "LIGHTING & COLOR = AIRY PASTEL & PRISM REFRACTION: luminous translucent pastel palette (sky cyan, soft lemon, rose pink, mint) with rainbow lens glint, shimmering caustics or dewy light bloom."),
+    ("morning_godrays", "bright", "LIGHTING & COLOR = CRISP MORNING MIST & GOD-RAYS: fresh cool-gold sunrise shafts piercing light mist/foliage/snow with sparkling highlights and clean sky-tinted shadows."),
+    ("highkey_crisp", "bright", "LIGHTING & COLOR = HIGH-KEY CLEAN BRIGHTNESS: bright luminous open-air or clean architectural bounce light with crisp graphic cast shadows and punchy jewel-like accent colors."),
+    ("pastel_twilight", "dramatic", "LIGHTING & COLOR = ROSE-GOLD & LAVENDER TWILIGHT DUSK: breathtaking sunset-to-blue-hour transition with glowing magenta-amber horizon flare against deep cool periwinkle twilight."),
+    ("cool_rainy_film", "dramatic", "LIGHTING & COLOR = POETIC COOL OVERCAST / RAINY FILM: atmospheric cyan-slate cool natural light, glistening wet reflections, crisp skin & hair illumination cutting through refined moody depth (clean filmic clarity, never muddy!)."),
+    ("neon_dramatic", "dramatic", "LIGHTING & COLOR = VIVID NEON / MOONLIT / SPOTLIGHT DRAMA: high-contrast cinematic dual-tone rim lighting (electric cyan/magenta neon, silver moonlight, or warm stage spotlight against deep sapphire night)."),
+)
+
+# Axis 3: 10 Diverse Camera & Composition Geometries (true multi-composition divergence!)
+SPECTRUM_COMPOSITIONS: Tuple[Tuple[str, str], ...] = (
+    ("fisheye_wide", "COMPOSITION = EXHILARATING ULTRA-WIDE FISHEYE: playful curved wide-angle distortion with dramatic foreground-to-background depth and soaring open space."),
+    ("low_angle_sky", "COMPOSITION = HEROIC LOW-ANGLE WORM'S-EYE: camera placed near ground/water level tilting upward, letting hair, outfit and vast sky/architecture sweep overhead."),
+    ("topdown_overhead", "COMPOSITION = PLAYFUL TOP-DOWN OVERHEAD: crisp bird's-eye angle looking down at the character sprawling, turning, or looking up with striking radial floor/ground geometry."),
+    ("foreground_peek", "COMPOSITION = INTIMATE FOREGROUND FRAME-WITHIN-FRAME: shot through softly blurred natural foreground framing (blooming branches, open window sash, sheer curtain, sparkling droplets, or glass edge)."),
+    ("mirror_reflection", "COMPOSITION = POETIC MIRROR / WATER REFLECTION: crisp symmetrical or tilted reflection across shallow clear water, a glass pane, wet pavement, or handheld mirror."),
+    ("over_shoulder_turn", "COMPOSITION = CANDID OVER-THE-SHOULDER TURN: caught mid-turn looking back toward the camera with dynamic hair sweep and deep environmental perspective ahead."),
+    ("diagonal_motion", "COMPOSITION = KINETIC DIAGONAL ACTION TRACKING: bold Dutch-tilt diagonal lines, wind-whipped movement, and foreshortened hand/stride bursting toward the lens."),
+    ("centered_poster", "COMPOSITION = ICONIC SYMMETRICAL POSTER FRAMING: commanding balanced editorial composition with sweeping visual symmetry and clean breathing space around the silhouette."),
+    ("wide_scenic_story", "COMPOSITION = CINEMATIC WIDE ENVIRONMENTAL VISTA: generous wide shot harmonizing the character's expressive pose with an expansive, breathtaking world around her."),
+    ("hands_eyes_closeup", "COMPOSITION = TACTILE CLOSE-UP HANDS & EYES: intimate chest-up / face-and-hands framing where micro-expression, sparkling eyes, and an expressive hand action fill the frame with warmth."),
+)
+
+# Axis 4: 8 Visual & Narrative Tones (true multi-style / multi-mood divergence!)
+SPECTRUM_TONES: Tuple[Tuple[str, str], ...] = (
+    ("healing_warm", "NARRATIVE TONE = WARM HEALING & TENDER: comforting, sunlit, emotionally resonant slice of beauty."),
+    ("energetic_playful", "NARRATIVE TONE = LIVELY PLAYFUL & RADIANT: infectious joyful energy, mischievous charm, or buoyant motion."),
+    ("fashion_editorial", "NARRATIVE TONE = HIGH-FASHION EDITORIAL COVER: crisp stylish poise, bold graphic color discipline, and magazine-cover polish."),
+    ("poetic_film", "NARRATIVE TONE = POETIC ARTHOUSE FILM STILL: quiet cinematic storytelling, nostalgic breathability, and lingering emotional subtext."),
+    ("storybook_wonder", "NARRATIVE TONE = WHIMSICAL STORYBOOK WONDER: enchanting dreamlike curiosity, sparkling light particles, and magical discovery."),
+    ("kinetic_impact", "NARRATIVE TONE = BOLD KINETIC VISUAL IMPACT: exhilarating speed, wind-blown dynamism, and unforgettable visual punch."),
+    ("relaxed_candid", "NARRATIVE TONE = RELAXED UNPOSED SNAPSHOT: effortlessly natural, intimate, off-guard everyday authenticity."),
+    ("charismatic_drama", "NARRATIVE TONE = CHARISMATIC THEATRICAL DRAMA: magnetic presence, striking light-shadow interplay, and bold emotional tension."),
+)
+
+REROLL_PIVOT_AXES: Tuple[Tuple[str, str], ...] = SPECTRUM_WORLDS
+
+_MINIMAL_PIVOT_AXES: Tuple[Tuple[str, str, str], ...] = (
+    ("min_ivory_slash", "bright", "MINIMALIST STAGE: Clean sunlit ivory/chalk architectural wall with one sharp diagonal sunbeam and crisp cast shadow."),
+    ("min_sky_blue_void", "bright", "MINIMALIST STAGE: Vast cloudless radiant azure-to-white sky backdrop with dazzling backlit hair rim light."),
+    ("min_peach_studio", "bright", "MINIMALIST STAGE: Luminous warm peach-gold editorial backdrop with clean translucent highlights and one vivid accent color."),
+    ("min_crimson_noir", "dramatic", "MINIMALIST STAGE: Seamless deep midnight/crimson studio void with one razor-sharp cold-white overhead spotlight."),
+)
+
+_ABSURD_PIVOT_AXES: Tuple[Tuple[str, str, str], ...] = (
+    ("abs_sunny_beach_chaos", "bright", "ABSURD COMEDY STAGE: Bright sunny summer beach where something hilariously impossible unfolds beside her umbrella/towel while she stays deadpan."),
+    ("abs_bright_kitchen", "bright", "ABSURD COMEDY STAGE: Sun-drenched cozy home kitchen where a hilariously over-the-top dessert or pet catastrophe unfolds while she stays smug or unfazed."),
+    ("abs_transit_parade", "bright", "ABSURD COMEDY STAGE: Brightly lit train car or crosswalk where an outrageous parade of animals or gravity-defying luggage surrounds her."),
+    ("abs_midnight_konbini", "dramatic", "ABSURD COMEDY STAGE: Glowing midnight convenience store aisle with a hilariously bizarre everyday mishap happening right behind her."),
 )
 
 
-_MINIMAL_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
-    ("min_ivory_slash", "MINIMALIST PIVOT: Blinding sunlit ivory plaster wall with a single diagonal razor-sharp window shadow cutting behind her."),
-    ("min_crimson_void", "MINIMALIST PIVOT: Seamless deep crimson-to-black studio backdrop with one fierce cold-white overhead rim light."),
-    ("min_cobalt_glass", "MINIMALIST PIVOT: Crisp pale ice-blue minimalist space with stark geometric cast shadows and one vibrant accent ribbon."),
-    ("min_monochrome_ink", "MINIMALIST PIVOT: Stark pure off-white canvas negative space with crisp drop shadow and one explosive splash of contrast color."),
-)
-
-_ABSURD_PIVOT_AXES: Tuple[Tuple[str, str], ...] = (
-    ("abs_subway_commute", "ABSURD COMEDY SETTING: Brightly lit modern subway car interior where something hilariously bizarre is unfolding right beside her seat."),
-    ("abs_convenience_store", "ABSURD COMEDY SETTING: Glowing midnight convenience store aisle with an outrageous, gravity-defying comedic mishap around the checkout/shelves."),
-    ("abs_kitchen_chaos", "ABSURD COMEDY SETTING: Sunlit cramped home kitchen where a hilariously over-the-top culinary or pet catastrophe happens while she stays deadpan."),
-    ("abs_windy_crosswalk", "ABSURD COMEDY SETTING: Sunny city crosswalk / park bench in an absurdly strong gust or surreal neighborhood commotion while she remains totally unbothered."),
-)
-
-
-def _pick_reroll_pivot_axis(used_axes: Sequence[str] = (), *, dir_key: str = "", del_key: str = "") -> Tuple[str, str]:
+def _sample_4d_creative_combos(
+    count: int = 1,
+    used_axes: Sequence[str] = (),
+    *,
+    dir_key: str = "",
+    del_key: str = "",
+    mood_norm: str = "auto",
+    wants_dark: bool = False,
+) -> List[Dict[str, str]]:
+    """Sample `count` orthogonal (World × Lighting × Composition × Tone) creative springboards with zero genre deletion & balanced bright/dramatic diversity."""
     used_set = {str(x).strip() for x in (used_axes or []) if str(x).strip()}
-    if dir_key == "delusion" and del_key == "minimal_high_impact":
-        pool = list(_MINIMAL_PIVOT_AXES)
-    elif dir_key == "delusion" and del_key == "absurd_contrast":
-        pool = list(_ABSURD_PIVOT_AXES)
-    elif dir_key == "delusion" and del_key == "extreme_framing":
-        pool = [ax for ax in REROLL_PIVOT_AXES if ax[0] not in ("surreal_clockwork_library", "submerged_prism_glass")]
+    comps = list(SPECTRUM_COMPOSITIONS)
+    tones = list(SPECTRUM_TONES)
+    random.shuffle(comps)
+    random.shuffle(tones)
+
+    # Special tightly scoped delusion cuts (minimalist / absurd comedy) still vary both bright & dramatic lighting + camera + tone!
+    if dir_key == "delusion" and del_key in ("minimal_high_impact", "absurd_contrast"):
+        src = list(_MINIMAL_PIVOT_AXES if del_key == "minimal_high_impact" else _ABSURD_PIVOT_AXES)
+        if mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy"):
+            src = [x for x in src if x[1] == "bright"] or src
+        elif wants_dark or mood_norm == "cinematic_cool":
+            src = [x for x in src if x[1] == "dramatic"] or src
+        avail = [x for x in src if x[0] not in used_set] or src
+        random.shuffle(avail)
+        out: List[Dict[str, str]] = []
+        for i in range(count):
+            w_id, pol, w_rule = avail[i % len(avail)]
+            c_id, c_rule = comps[i % len(comps)]
+            t_id, t_rule = tones[i % len(tones)]
+            out.append({
+                "axis_id": w_id,
+                "polarity": pol,
+                "directive": f"{w_rule} | {c_rule} | {t_rule}",
+            })
+        return out
+
+    # Full 10-World spectrum! Filter out surreal/fantasy worlds ONLY for grounded extreme_framing cut
+    worlds_all = list(SPECTRUM_WORLDS)
+    if dir_key == "delusion" and del_key == "extreme_framing":
+        worlds_all = [w for w in worlds_all if w[0] not in ("fantasy_wonder", "surreal_graphic")]
+    avail_worlds = [w for w in worlds_all if w[0] not in used_set]
+    if len(avail_worlds) < count:
+        avail_worlds = worlds_all
+    random.shuffle(avail_worlds)
+    picked_worlds = avail_worlds[:count]
+
+    bright_lights = [l for l in SPECTRUM_LIGHTING if l[1] == "bright"]
+    dramatic_lights = [l for l in SPECTRUM_LIGHTING if l[1] == "dramatic"]
+    random.shuffle(bright_lights)
+    random.shuffle(dramatic_lights)
+
+    picked_lights: List[Tuple[str, str, str]] = []
+    if wants_dark or mood_norm == "cinematic_cool":
+        pool_l = dramatic_lights + bright_lights
+        picked_lights = [pool_l[i % len(pool_l)] for i in range(count)]
+    elif mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy"):
+        pool_l = bright_lights + [l for l in dramatic_lights if l[0] == "pastel_twilight"]
+        picked_lights = [pool_l[i % len(pool_l)] for i in range(count)]
+    elif count >= 3:
+        # Auto mood 3x Storyboard: guarantee 2 luminous/bright/warm + 1 dusk/cool/dramatic (shuffled!) -> full spectrum, never 3 pitch-black clones!
+        mix = [bright_lights[0], bright_lights[1 % len(bright_lights)], dramatic_lights[0]]
+        random.shuffle(mix)
+        picked_lights = mix[:count]
     else:
-        pool = list(REROLL_PIVOT_AXES)
-    avail = [ax for ax in pool if ax[0] not in used_set]
-    if not avail:
-        avail = pool
-    return random.choice(avail)
+        # Auto mood 1x: natural 70% bright/luminous + 30% dusk/cool/dramatic (full spectrum preserved!)
+        pool_l = bright_lights if random.random() < 0.72 else dramatic_lights
+        picked_lights = [pool_l[0]]
+
+    combos: List[Dict[str, str]] = []
+    for i in range(count):
+        w_id, w_rule = picked_worlds[i % len(picked_worlds)]
+        l_id, l_pol, l_rule = picked_lights[i % len(picked_lights)]
+        c_id, c_rule = comps[i % len(comps)]
+        t_id, t_rule = tones[i % len(tones)]
+        combos.append({
+            "axis_id": w_id,
+            "lighting_id": l_id,
+            "polarity": l_pol,
+            "directive": f"{w_rule}\n    {l_rule}\n    {c_rule}\n    {t_rule}",
+        })
+    return combos
+
+
+def _pick_reroll_pivot_axis(used_axes: Sequence[str] = (), *, dir_key: str = "", del_key: str = "", mood_norm: str = "auto", wants_dark: bool = False) -> Tuple[str, str]:
+    c = _sample_4d_creative_combos(1, used_axes, dir_key=dir_key, del_key=del_key, mood_norm=mood_norm, wants_dark=wants_dark)[0]
+    return c["axis_id"], c["directive"]
 
 
 def generate_director_prompt(
@@ -953,17 +1068,40 @@ def generate_director_prompt(
     }
 
     combined_scene_hint = f"{custom_dir_clean} {extra_instruction} {lore_hint}"
+    user_wants_dark = bool(mood_norm == "cinematic_cool" or _DARK_SCENE_HINT_RE.search(f"{custom_dir_clean} {extra_instruction}"))
+
+    # Sample 4D orthogonal creative springboard(s) upfront so lighting polarity can also govern dark-LoRA trigger scrubbing accurately!
+    eff_is_reroll = bool(is_reroll and not is_series_next)
+    auto_stage_allowed = (
+        not is_series_next
+        and dir_key not in ("custom", "same_vibe_diverge", "polish_only")
+        and eff_ref_img is None
+    )
+    sampled_combos: List[Dict[str, str]] = []
+    if eff_is_reroll or auto_stage_allowed:
+        sampled_combos = _sample_4d_creative_combos(
+            3 if eff_variants == 3 else 1,
+            used_reroll_axes,
+            dir_key=dir_key,
+            del_key=del_key,
+            mood_norm=mood_norm,
+            wants_dark=user_wants_dark,
+        )
+
     if dir_key == "same_vibe_diverge" and mood_norm == "auto":
         # Follow confirmed canvas prompt polarity: scrub dark triggers ONLY if reference prompt is bright/white-canvas and not dark/nocturnal!
         is_bright_or_daytime = bool(_WHITE_OR_HIGHKEY_CANVAS_RE.search(confirmed_canvas_prompt)) and not bool(_DARK_SCENE_HINT_RE.search(confirmed_canvas_prompt))
+    elif mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy"):
+        is_bright_or_daytime = True
+    elif user_wants_dark:
+        is_bright_or_daytime = False
+    elif sampled_combos:
+        # Dynamic polarity-aware scrubbing: scrub dark triggers whenever majority/current sampled frame is bright; KEEP them when dramatic/nocturnal is sampled!
+        bright_cnt = sum(1 for c in sampled_combos if c.get("polarity") == "bright")
+        is_bright_or_daytime = bright_cnt > 0
     else:
-        is_bright_or_daytime = (
-            mood_norm in ("bright_energetic", "gentle_healing", "lazy_cozy")
-            or (
-                mood_norm == "auto"
-                and not _DARK_SCENE_HINT_RE.search(combined_scene_hint)
-                and (dir_key in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(combined_scene_hint)))
-            )
+        is_bright_or_daytime = mood_norm == "auto" and not _DARK_SCENE_HINT_RE.search(combined_scene_hint) and (
+            dir_key in ("daily_candid", "date_warm") or bool(_BRIGHT_LORE_HINT_RE.search(combined_scene_hint))
         )
 
     char_trigs_list: List[str] = []
@@ -1120,13 +1258,13 @@ def generate_director_prompt(
 
     avoid_clean = [str(x).strip()[:140] for x in (avoid_scenarios or []) if str(x).strip()][-10:]
     prev_snip_clean = str(previous_prompt_snippet or "").strip()[:480]
-    eff_is_reroll = bool(is_reroll and not is_series_next)
-    reroll_axis_id = ""
+    reroll_axis_id = sampled_combos[0]["axis_id"] if sampled_combos else ""
     reroll_top_block = ""
     reroll_tail_reminder = ""
     nonce_val = str(reroll_nonce or "").strip() or f"{random.randint(100000, 999999)}"
+
     if eff_is_reroll:
-        reroll_axis_id, reroll_axis_rule = _pick_reroll_pivot_axis(used_reroll_axes, dir_key=dir_key, del_key=del_key)
+        reroll_axis_rule = sampled_combos[0]["directive"] if sampled_combos else "Invent a completely different world, lighting, camera angle and mood."
         banned_lines: List[str] = [f"  * {x}" for x in avoid_clean]
         if prev_snip_clean:
             banned_lines.append(f"  * PREVIOUS PROMPT EXCERPT (FORBIDDEN TO REPEAT): {prev_snip_clean}")
@@ -1137,23 +1275,29 @@ def generate_director_prompt(
             "STRICTLY BANNED PREVIOUS SCENES / LOCATIONS / CENTERPIECE PROPS (DO NOT REUSE ANY OF THESE!):\n"
             f"{banned_txt}\n"
             "YOU MUST CHANGE ALL 4 AXES AT ONCE (while strictly obeying the chosen Creative Direction & Cut below, and keeping the character's locked appearance & true age/height intact):\n"
-            "  1) BRAND-NEW LOCATION / SETTING (completely different environment from the banned list!)\n"
-            "  2) BRAND-NEW VISUAL CENTERPIECE / PROPS (NEVER reuse the same main object, instrument, creature, or gimmick!)\n"
-            "  3) BRAND-NEW TIME-OF-DAY & COLOR TEMPERATURE POLARITY\n"
-            "  4) BRAND-NEW CAMERA ANGLE & BODY ACTION\n"
-            f"- FRESH VISUAL PIVOT SEED FOR THIS REROLL (strictly obey your chosen Cut's boundaries!): {reroll_axis_rule}\n"
+            "  1) BRAND-NEW LOCATION / WORLD REALM\n"
+            "  2) BRAND-NEW VISUAL CENTERPIECE / PROPS\n"
+            "  3) BRAND-NEW LIGHTING & COLOR POLARITY\n"
+            "  4) BRAND-NEW CAMERA COMPOSITION & BODY ACTION\n"
+            f"- 4D CREATIVE SPRINGBOARD FOR THIS REROLL (use as an open launching pad — invent freely within this realm & obey your chosen Cut!):\n    {reroll_axis_rule}\n"
         )
         reroll_tail_reminder = (
             f"\nFINAL REROLL CHECK [#{nonce_val}]: Verify your new location, main visual centerpiece, lighting palette, and camera angle "
             "share ZERO overlap with the banned previous scenes above!"
         )
-    elif avoid_clean and not is_series_next:
-        banned_txt = "\n".join(f"  * {x}" for x in avoid_clean)
-        reroll_top_block = (
-            f"\n[Fresh Creative Seed #{nonce_val}] DO NOT REPEAT THESE RECENT SCENES, OBJECTS, OR MOTIFS FROM EARLIER RUNS:\n"
-            f"{banned_txt}\n"
-            "Invent a completely fresh scenario strictly faithful to the chosen Direction/Cut below!\n"
-        )
+    else:
+        if sampled_combos and eff_variants == 1:
+            reroll_top_block += (
+                f"\n[4D FULL-SPECTRUM CREATIVE SPRINGBOARD #{nonce_val}] Use these 4 orthogonal coordinates as an open launching pad to invent an original, unforgettable concrete scene (NEVER narrow down to one repetitive gloomy alley cliché!):\n"
+                f"    {sampled_combos[0]['directive']}\n"
+            )
+        if avoid_clean and not is_series_next:
+            banned_txt = "\n".join(f"  * {x}" for x in avoid_clean)
+            reroll_top_block += (
+                f"\n[Fresh Creative Seed #{nonce_val}] DO NOT REPEAT THESE RECENT SCENES, OBJECTS, OR MOTIFS FROM EARLIER RUNS:\n"
+                f"{banned_txt}\n"
+                "Invent a completely fresh scenario strictly faithful to the chosen Direction/Cut below!\n"
+            )
     avoid_block = ""
 
     expr_boost_rule = (
@@ -1265,6 +1409,13 @@ def generate_director_prompt(
         else ""
     )
 
+    anti_gloom_rule = (
+        "\n- FULL-SPECTRUM VISUAL CRAFT DISCIPLINE (ALL GENRES WELCOME · ZERO MUDDY MONOTONY):\n"
+        "  * Respect each scene's assigned lighting polarity with peak color craft: bright/warm/pastel scenes MUST stay clean, airy, luminous, and transparent with colored ambient bounce in shadows; "
+        "twilight/cool-rain/neon/dramatic scenes MUST stay jewel-toned, razor-crisp, and atmospherically alive with clean rim-light separation (NEVER lifeless muddy grey grime!).\n"
+        "  * NEVER collapse different runs into one repetitive cramped concrete stairwell/AC-unit cliché — explore the full richness of the assigned realm, composition, and tone!"
+    )
+
     series_block = ""
     series_beat_label = ""
     if is_series_next:
@@ -1279,42 +1430,45 @@ def generate_director_prompt(
         )
 
     if eff_variants == 3:
-        output_schema_block = """MULTI-STORYBOARD PARALLEL DIVERGENCE (🎬 一次输出 3 组强差异分镜):
-Generate 3 DISTINCT creative storyboard variants in ONE response — NEVER repeat the same pose, camera framing, or location across A/B/C:
-- Variant A (`slot_id`: "A", `slot_tag`: "叙事近景"): Intimate chest-up / face-and-hands narrative close-up highlighting vivid 5-part micro-expression and tactile storytelling accents.
-- Variant B (`slot_id`: "B", `slot_tag`: "动态构图"): Bold dynamic framing (diagonal slash, sweeping turn, low/high perspective tension, or mid-motion action) with rich spatial flow.
-- Variant C (`slot_id`: "C", `slot_tag`: "氛围切片"): Poetic atmospheric slice / unexpected narrative contrast with memorable negative space and evocative lighting mood.
+        st_a = f"\n  4D SPRINGBOARD A:\n    {sampled_combos[0]['directive']}" if len(sampled_combos) >= 1 else ""
+        st_b = f"\n  4D SPRINGBOARD B:\n    {sampled_combos[1]['directive']}" if len(sampled_combos) >= 2 else ""
+        st_c = f"\n  4D SPRINGBOARD C:\n    {sampled_combos[2]['directive']}" if len(sampled_combos) >= 3 else ""
+        output_schema_block = f"""MULTI-STORYBOARD PARALLEL DIVERGENCE (🎬 一次输出 3 组真正跨世界 × 跨光影 × 跨构图 × 跨风格的强差异分镜！):
+Generate 3 RADICALLY DISTINCT storyboard variants in ONE response — NEVER put A, B, and C in the same place, weather, camera angle, or lighting mood!
+- Variant A (`slot_id`: "A", `slot_tag`: "叙事近景"): Intimate narrative framing with vivid 5-part micro-expression and tactile accents.{st_a}
+- Variant B (`slot_id`: "B", `slot_tag`: "动态构图"): Bold kinetic composition with strong perspective sweep and spatial rhythm.{st_b}
+- Variant C (`slot_id`: "C", `slot_tag`: "氛围切片"): Distinct atmospheric/stylistic contrast slice with memorable color harmony and mood.{st_c}
 
 Return STRICT JSON ONLY (no markdown outside JSON):
-{
-  "extracted_char_profile": {
+{{
+  "extracted_char_profile": {{
     "franchise": "所属作品中文名（如 绝区零，不确定留空）",
     "age_body_lock": "Concrete English age, stature & body proportion phrase",
     "visual_invariants": "Concrete English hair color/streaks, exact hairstyle geometry, bangs, eye color, hairpins/horns/ears/tail",
     "lore_personality": "简短中文性格与设定要点（<=60字）",
     "ooc_taboos": "简短中文违和雷区（<=45字）",
     "summary_zh": "一句话中文外貌+身高+性格档案速览（<=60字）"
-  },
+  }},
   "lora_slider_tips": ["如有值得微调的权重给 1 条大白话建议，否则空数组"],
   "variants": [
-    {
+    {{
       "slot_id": "A",
       "slot_tag": "叙事近景",
-      "story_summary_zh": "用一句接地气的大白话描述分镜 A 的构图、氛围与瞬间（<=55字）",
+      "story_summary_zh": "用一句接地气的大白话描述分镜 A 的世界、光影、构图与瞬间（<=55字）",
       "delusion_breakthrough_zh": "若为妄想风格，一句话说明枪毙了什么平庸想法、把目标夸张拉高了什么、删掉了哪些冗余铺垫（<=65字），否则留空",
       "director_notes_zh": "导演构思笔记：一句话说明光位、镜头与微表情为何契合角色（<=65字）",
       "transcreated_motifs_zh": ["若做了同类型转译列 1-3 条对照，否则空数组"],
       "micro_expression_zh": "微表情与手部小动作速览（<=45字）",
       "foreground_props_zh": ["前景/视觉元素1", "元素2", "元素3"],
-      "blocks": {
+      "blocks": {{
         "global_guard": "Character trigger + 1girl, solo + exact age/height + concrete physical invariants + camera framing",
         "subject_expression": "Age-appropriate outfit + pose + vivid 5-part micro-expression & hand gesture",
         "environment_props": "Medium-adaptive accents/props + background + lighting/atmosphere + tail style triggers"
-      },
+      }},
       "negative_prompt_patch": []
-    }
+    }}
   ]
-}"""
+}}"""
     else:
         output_schema_block = """Return STRICT JSON ONLY (no markdown outside JSON):
 {
@@ -1374,7 +1528,7 @@ HARD ANTI-HALLUCINATION & ANTI-CLICHE RULES (ZERO TOLERANCE):
 {direction_block}{crea_line}{avoid_block}
 
 Mood & Lighting Directive ({mood_spec['label']}):
-- {mood_rule_effective}
+- {mood_rule_effective}{anti_gloom_rule}
 
 MICRO-EXPRESSION 5-PART MANDATE:
 - NEVER write lazy bare words like "happy", "sad", "cute", or "smiling".
@@ -1552,6 +1706,7 @@ Output Format Rule for the 3 prompt blocks:
             "is_series_next": is_series_next,
             "series_beat_label": series_beat_label,
             "reroll_axis_used": reroll_axis_id,
+            "sampled_worlds_used": [c["axis_id"] for c in sampled_combos if c.get("axis_id")],
             "thinking_mode_used": tm,
             "direction": dir_key,
             "direction_label": f"{dir_spec['label']} · {del_spec['label']}" if dir_key == "delusion" else dir_spec["label"],

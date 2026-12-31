@@ -1,7 +1,7 @@
 [project]
 name = "comfyui-refdirector"
 description = "High-floor ComfyUI Visual Director & 72-Style Corridor Workbench (0-VRAM): 72 weapon-clean curated visual style gallery cards (0-API offline start + user PNG collection + .refstyle.zip pack sharing + gacha/batch queue), 136 dual-tier built-in characters + external JSON/CSV bridge, 12-theme unlimited outfit gacha + 45 presets, Visual Director 4-step architect (break-anchor anti-OOC divergence, 5-part micro-expression, adaptive foreground props, positive-only anti-drift), and 0-token 5-rule LoRA conflict auditor."
-version = "1.5.0"
+version = "1.5.1"
 license = { text = "PolyForm-Strict-1.0.0" }
 authors = [{ name = "抖音 · 歳歳念知音" }]
 dependencies = ["requests>=2.31.0"]

@@ -111,7 +111,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.5.0";
+  const FRONTEND_VERSION = "1.5.1";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -1820,7 +1820,7 @@ function renderRefDirectorPanel(container) {
         is_reroll: Boolean(isReroll),
         reroll_nonce: rerollNonce,
         previous_prompt_snippet: isReroll ? prevEnvSnip : "",
-        used_reroll_axes: isReroll ? state.usedRerollAxes.slice(-10) : [],
+        used_reroll_axes: state.usedRerollAxes.slice(-14),
         direction: state.direction,
         custom_direction: customDir,
         theme_tag: state.direction === "theme_shoot" ? state.themeTag : "",
@@ -1864,10 +1864,13 @@ function renderRefDirectorPanel(container) {
               negative_prompt_patch: res.negative_prompt_patch || [],
             }];
         state.variants = vars;
-        if (res.reroll_axis_used) {
-          state.usedRerollAxes.push(String(res.reroll_axis_used));
-          if (state.usedRerollAxes.length > 10) state.usedRerollAxes = state.usedRerollAxes.slice(-10);
+        const usedW = Array.isArray(res.sampled_worlds_used) && res.sampled_worlds_used.length
+          ? res.sampled_worlds_used
+          : res.reroll_axis_used ? [res.reroll_axis_used] : [];
+        for (const wid of usedW) {
+          if (wid) state.usedRerollAxes.push(String(wid));
         }
+        if (state.usedRerollAxes.length > 14) state.usedRerollAxes = state.usedRerollAxes.slice(-14);
         for (const v of vars) {
           const envBit = String(v.blocks?.environment_props || "").trim().slice(0, 95);
           const sumBit = String(v.story_summary_zh || "").trim();
