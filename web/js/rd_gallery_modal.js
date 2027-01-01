@@ -4,7 +4,7 @@
  *
  * Pure ES module imported by refstyle_sidebar.js (does NOT call app.registerExtension).
  * - 2-Tab Spacious Fullscreen Workbench:
- *     Tab 1: "🏛️ 风格走廊" (72 curated Krea 2 masterpieces + user-collected local PNGs)
+ *     Tab 1: "🏛️ 风格走廊" (94 curated Krea 2 masterpieces + user-collected local PNGs)
  *     Tab 2: "🎭 内置角色库 (136)" (dedicated spacious card browser: high/medium fidelity + 9 franchises + search + outfit toggle)
  * - 3-Block 1:1 Prompt Architecture (crystal-clear for beginners):
  *     Block ①: Style LoRA Triggers (auto-placed first)
@@ -358,6 +358,7 @@ function injectModalStyles() {
     .rdg-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+      grid-auto-flow: dense;
       gap: 12px;
     }
     .rdg-card {
@@ -456,6 +457,278 @@ function injectModalStyles() {
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    /* Merged LoRA-Recipe Stacked Cards & Collapsible Reference Drawer */
+    .rdg-card.rdg-stacked {
+      box-shadow: 0 3px 0 -1px #1d2638, 0 5px 0 -2px rgba(99, 102, 241, 0.36);
+    }
+    .rdg-card.rdg-stacked.rdg-expanded {
+      border-color: #818cf8;
+      box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.32), 0 10px 24px rgba(0, 0, 0, 0.45);
+    }
+    .rdg-stack-pill {
+      position: absolute;
+      right: 7px;
+      bottom: 7px;
+      z-index: 4;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #e0e7ff;
+      background: rgba(30, 27, 75, 0.86);
+      border: 1px solid rgba(129, 140, 248, 0.65);
+      backdrop-filter: blur(6px);
+      cursor: pointer;
+      transition: background 0.14s, transform 0.12s, border-color 0.14s;
+      font-variant-numeric: tabular-nums;
+    }
+    .rdg-stack-pill:hover {
+      background: rgba(67, 56, 202, 0.94);
+      border-color: #a5b4fc;
+      transform: translateY(-1px);
+    }
+    .rdg-stack-pill.open {
+      background: rgba(79, 70, 229, 0.94);
+      border-color: #c7d2fe;
+      color: #ffffff;
+    }
+    .rdg-stack-thumbs {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      margin-top: 4px;
+      padding-top: 5px;
+      border-top: 1px dashed rgba(99, 102, 241, 0.25);
+    }
+    .rdg-stack-thumb {
+      width: 30px;
+      height: 22px;
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1.5px solid #2a354d;
+      padding: 0;
+      background: #0b0e14;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: border-color 0.12s, transform 0.12s;
+    }
+    .rdg-stack-thumb:hover {
+      border-color: #818cf8;
+      transform: translateY(-1px);
+    }
+    .rdg-stack-thumb.active {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.45);
+    }
+    .rdg-stack-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rdg-stack-more {
+      font-size: 10px;
+      font-weight: 700;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.16);
+      border: 1px solid rgba(129, 140, 248, 0.35);
+      border-radius: 4px;
+      padding: 2px 5px;
+      cursor: pointer;
+      line-height: 1.2;
+      margin-left: auto;
+    }
+    .rdg-stack-more:hover {
+      background: rgba(99, 102, 241, 0.3);
+      color: #e0e7ff;
+    }
+    .rdg-stack-drawer {
+      grid-column: 1 / -1;
+      background: linear-gradient(180deg, rgba(22, 28, 46, 0.96), rgba(15, 19, 31, 0.98));
+      border: 1.5px solid rgba(129, 140, 248, 0.48);
+      border-radius: 12px;
+      padding: 12px 14px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(165, 180, 252, 0.14);
+    }
+    .rdg-drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding-bottom: 8px;
+      border-bottom: 1px solid rgba(129, 140, 248, 0.22);
+    }
+    .rdg-drawer-title {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #e0e7ff;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .rdg-drawer-loras {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+    }
+    .rdg-drawer-chip {
+      font-size: 10.5px;
+      color: #c7d2fe;
+      background: rgba(99, 102, 241, 0.15);
+      border: 1px solid rgba(129, 140, 248, 0.3);
+      border-radius: 999px;
+      padding: 1px 7px;
+      max-width: 170px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+    .rdg-stack-subgrid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(156px, 1fr));
+      gap: 9px;
+    }
+    .rdg-subcard {
+      position: relative;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #141a26;
+      border: 1.5px solid #263248;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.14s, border-color 0.14s, box-shadow 0.14s;
+    }
+    .rdg-subcard:hover {
+      transform: translateY(-1px);
+      border-color: #6366f1;
+    }
+    .rdg-subcard.selected {
+      border-color: #38bdf8;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3);
+    }
+    .rdg-subcard-img {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background: #090c12;
+      overflow: hidden;
+    }
+    .rdg-subcard-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .rdg-subcard-meta {
+      padding: 6px 8px 7px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .rdg-subcard-title {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #f1f5f9;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rdg-subcard-sub {
+      font-size: 10.2px;
+      color: #94a3b8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    /* Inspector Collapsible Sibling Reference Strip */
+    .rdg-siblings-box {
+      background: #0e1422;
+      border: 1px solid rgba(129, 140, 248, 0.38);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .rdg-siblings-box summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #c7d2fe;
+      user-select: none;
+    }
+    .rdg-siblings-box summary::-webkit-details-marker { display: none; }
+    .rdg-siblings-box summary::after {
+      content: "▾";
+      font-size: 11px;
+      color: #818cf8;
+      transition: transform 0.16s;
+    }
+    .rdg-siblings-box:not([open]) summary::after {
+      transform: rotate(-90deg);
+    }
+    .rdg-siblings-strip {
+      display: flex;
+      gap: 7px;
+      overflow-x: auto;
+      padding: 8px 2px 4px;
+      scrollbar-width: thin;
+      scrollbar-color: #334155 transparent;
+    }
+    .rdg-sib-item {
+      flex: 0 0 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      background: #141b2a;
+      border: 1.5px solid #263248;
+      border-radius: 7px;
+      padding: 3px;
+      cursor: pointer;
+      transition: border-color 0.14s, transform 0.12s;
+      text-align: left;
+    }
+    .rdg-sib-item:hover {
+      border-color: #818cf8;
+      transform: translateY(-1px);
+    }
+    .rdg-sib-item.selected {
+      border-color: #38bdf8;
+      background: rgba(56, 189, 248, 0.14);
+      box-shadow: 0 0 0 1px rgba(56, 189, 248, 0.42);
+    }
+    .rdg-sib-item img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border-radius: 4px;
+      display: block;
+      background: #080b11;
+    }
+    .rdg-sib-title {
+      font-size: 10px;
+      color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      padding: 0 1px;
+    }
+    .rdg-sib-item.selected .rdg-sib-title {
+      color: #7dd3fc;
+      font-weight: 700;
     }
     /* Dedicated Character Picker Grid (Tab 2) */
     .rdg-char-toolbar {
@@ -808,6 +1081,9 @@ export async function openDirectorGalleryModal(ctx) {
     generatedOutfit: null,
     recentOutfits: [],
     onlyCompleteLoras: false,
+    // Merge cards sharing identical LoRA recipe into collapsible reference stacks
+    groupByLora: true,
+    expandedGroupKeys: new Set(),
     // Batch queue multi-style runner mode
     batchMode: false,
     batchIds: [],
@@ -831,7 +1107,7 @@ export async function openDirectorGalleryModal(ctx) {
       <div class="rdg-topbar">
         <div class="rdg-brand">
           <div class="rdg-main-tabs">
-            <button class="rdg-main-tab active" data-gtab="gallery">🏛️ 风格走廊 <span class="tab-pill" data-g="tab-gal-cnt">72</span></button>
+            <button class="rdg-main-tab active" data-gtab="gallery">🏛️ 风格走廊 <span class="tab-pill" data-g="tab-gal-cnt">94</span></button>
             <button class="rdg-main-tab" data-gtab="characters">🎭 内置角色库 <span class="tab-pill" data-g="tab-char-cnt">136</span></button>
           </div>
           <div class="rdg-formula-strip" data-g="formula-strip" title="当前组合：选定风格 × 选定角色">正在加载...</div>
@@ -1163,6 +1439,61 @@ export async function openDirectorGalleryModal(ctx) {
     });
   }
 
+  function normalizeThumbUrl(url) {
+    return buildApiUrl(
+      String(url || "").replace(/^\/refstyle\/gallery\/thumb\//, "/refdirector/gallery/thumb/")
+    );
+  }
+
+  function getLoraRecipeKey(card) {
+    if (!card) return "solo:none";
+    const loras = Array.isArray(card.loras) ? card.loras : [];
+    const names = Array.from(
+      new Set(
+        loras
+          .map((l) =>
+            String(l.filename || l.local_rel_path || l.display_name || "")
+              .split(/[\\/]/)
+              .pop()
+              .replace(/\.safetensors$/i, "")
+              .trim()
+              .toLowerCase()
+          )
+          .filter(Boolean)
+      )
+    ).sort();
+    if (!names.length) return `solo:${card.id}`;
+    return `lora:${names.join("|")}`;
+  }
+
+  function buildLoraGroups(cards) {
+    const groups = [];
+    const map = new Map();
+    for (const c of cards || []) {
+      const key = getLoraRecipeKey(c);
+      let g = map.get(key);
+      if (!g) {
+        g = { key, cards: [] };
+        map.set(key, g);
+        groups.push(g);
+      }
+      g.cards.push(c);
+    }
+    for (const g of groups) {
+      g.isMulti = g.cards.length >= 2;
+      g.activeCard = g.cards.find((c) => c.id === gState.selectedId) || g.cards[0];
+      g.loraNames = (g.activeCard?.loras || []).map((l) => l.display_name || l.filename).filter(Boolean);
+    }
+    return groups;
+  }
+
+  function getSiblingCardsForRecipe(card) {
+    if (!card) return [];
+    const key = getLoraRecipeKey(card);
+    if (key.startsWith("solo:")) return [card];
+    return gState.cards.filter((c) => getLoraRecipeKey(c) === key);
+  }
+
   function renderCategories() {
     const bar = $g('[data-g="catbar"]');
     if (!bar) return;
@@ -1176,6 +1507,7 @@ export async function openDirectorGalleryModal(ctx) {
       ...gState.categories.map((cat) => ({ id: cat, label: `${cat} (${catCounts.get(cat) || 0})` })),
     ];
     const readyCnt = gState.cards.filter((c) => c.total_lora_count === 0 || c.installed_lora_count >= c.total_lora_count).length;
+    const totalGroupsCnt = buildLoraGroups(gState.cards).length;
     bar.innerHTML =
       pills
         .map(
@@ -1183,12 +1515,44 @@ export async function openDirectorGalleryModal(ctx) {
             `<button class="rdg-cat ${gState.activeCategory === p.id ? "active" : ""}" data-gcat="${esc(p.id)}">${esc(p.label)}</button>`
         )
         .join("") +
-      `<button class="rdg-cat ${gState.onlyCompleteLoras ? "active-green" : ""}" style="margin-left:auto;" data-ga="toggle-only-complete" title="只显示本机 LoRA 已全部齐套（可直接 100% 复刻）的风格卡">✅ 仅看已齐套 (${readyCnt})</button>`;
+      `<button class="rdg-cat ${gState.groupByLora ? "active" : ""}" style="margin-left:auto;" data-ga="toggle-group-lora" title="将 LoRA 配方相同的多张参考图合并为一张卡片，点卡片右下角即可折叠/展开查看全部参考图（抽卡与轮跑照常包含全部原图）">📚 合并同 LoRA (${totalGroupsCnt}组/${gState.cards.length}图)</button>` +
+      `<button class="rdg-cat ${gState.onlyCompleteLoras ? "active-green" : ""}" data-ga="toggle-only-complete" title="只显示本机 LoRA 已全部齐套（可直接 100% 复刻）的风格卡">✅ 仅看已齐套 (${readyCnt})</button>`;
 
     const colCat = $g('[data-g="col-cat"]');
     if (colCat && !colCat.options.length) {
       colCat.innerHTML = gState.categories.map((cat) => `<option value="${esc(cat)}">${esc(cat)}</option>`).join("");
     }
+  }
+
+  function renderFlatCardHtml(c) {
+    const ar = getCardAspect(c);
+    const arInfo = getArOrientationInfo(ar);
+    const isSel = c.id === gState.selectedId;
+    const instCls = c.total_lora_count > 0 && c.installed_lora_count === c.total_lora_count ? "ok" : "";
+    const loraBadge =
+      c.total_lora_count > 0
+        ? `<span class="rdg-mini-badge ${instCls}" title="本机已安装风格 LoRA 数">LoRA ${c.installed_lora_count}/${c.total_lora_count}</span>`
+        : `<span class="rdg-mini-badge">纯词</span>`;
+    const userBadge = c.scope === "user" ? `<span class="rdg-mini-badge user">⭐</span>` : "";
+    const batchIdx = gState.batchIds.indexOf(c.id);
+    const batchBadge =
+      gState.batchMode && batchIdx >= 0
+        ? `<span class="rdg-mini-badge" style="background:rgba(14,165,233,0.92); color:#fff; border-color:#38bdf8; font-weight:700;">✓${batchIdx + 1}</span>`
+        : "";
+    const thumbUrl = normalizeThumbUrl(c.thumb_url);
+    return `
+      <div class="rdg-card ${isSel ? "selected" : ""}" style="${gState.batchMode && batchIdx >= 0 ? "box-shadow:0 0 0 2px #38bdf8;" : ""}" data-gid="${esc(c.id)}">
+        <div class="rdg-card-imgwrap">
+          <span class="rdg-ar-chip ${arInfo.cls}" data-ga="cycle-ar" data-gid="${esc(c.id)}" title="点击循环切换 竖 → 横 → 方 画幅">${esc(arInfo.label)}</span>
+          <div class="rdg-card-top-right">${batchBadge}${userBadge}${loraBadge}</div>
+          <img src="${esc(thumbUrl)}" alt="${esc(c.title)}" loading="lazy" />
+        </div>
+        <div class="rdg-card-meta">
+          <div class="rdg-card-title">${esc(c.title)}</div>
+          <div class="rdg-card-sub">${esc(c.summary)}</div>
+        </div>
+      </div>
+    `;
   }
 
   function renderGrid() {
@@ -1201,36 +1565,125 @@ export async function openDirectorGalleryModal(ctx) {
       </div>`;
       return;
     }
-    grid.innerHTML = list
-      .map((c) => {
+    if (!gState.groupByLora) {
+      grid.innerHTML = list.map((c) => renderFlatCardHtml(c)).join("");
+      return;
+    }
+
+    const groups = buildLoraGroups(list);
+    grid.innerHTML = groups
+      .map((g) => {
+        if (!g.isMulti) {
+          return renderFlatCardHtml(g.activeCard);
+        }
+        const c = g.activeCard;
+        const isOpen = gState.expandedGroupKeys.has(g.key);
         const ar = getCardAspect(c);
         const arInfo = getArOrientationInfo(ar);
-        const isSel = c.id === gState.selectedId;
+        const isGroupSel = g.cards.some((item) => item.id === gState.selectedId);
         const instCls = c.total_lora_count > 0 && c.installed_lora_count === c.total_lora_count ? "ok" : "";
         const loraBadge =
           c.total_lora_count > 0
-            ? `<span class="rdg-mini-badge ${instCls}" title="本机已安装风格 LoRA 数">LoRA ${c.installed_lora_count}/${c.total_lora_count}</span>`
+            ? `<span class="rdg-mini-badge ${instCls}" title="该合集共用同一套风格 LoRA 配方">LoRA ${c.installed_lora_count}/${c.total_lora_count}</span>`
             : `<span class="rdg-mini-badge">纯词</span>`;
-        const userBadge = c.scope === "user" ? `<span class="rdg-mini-badge user">⭐</span>` : "";
-        const batchIdx = gState.batchIds.indexOf(c.id);
+        const groupBatchCnt = gState.batchMode
+          ? g.cards.filter((item) => gState.batchIds.includes(item.id)).length
+          : 0;
         const batchBadge =
-          gState.batchMode && batchIdx >= 0
-            ? `<span class="rdg-mini-badge" style="background:rgba(14,165,233,0.92); color:#fff; border-color:#38bdf8; font-weight:700;">✓${batchIdx + 1}</span>`
+          gState.batchMode && groupBatchCnt > 0
+            ? `<span class="rdg-mini-badge" style="background:rgba(14,165,233,0.92); color:#fff; border-color:#38bdf8; font-weight:700;">✓${groupBatchCnt}/${g.cards.length}</span>`
             : "";
-        const thumbUrl = buildApiUrl(c.thumb_url);
-        return `
-          <div class="rdg-card ${isSel ? "selected" : ""}" style="${gState.batchMode && batchIdx >= 0 ? "box-shadow:0 0 0 2px #38bdf8;" : ""}" data-gid="${esc(c.id)}">
+        const thumbUrl = normalizeThumbUrl(c.thumb_url);
+
+        const previewMax = 4;
+        const miniThumbsHtml = g.cards
+          .slice(0, previewMax)
+          .map((item) => {
+            const mUrl = normalizeThumbUrl(item.thumb_url);
+            const mActive = item.id === gState.selectedId;
+            return `<button type="button" class="rdg-stack-thumb ${mActive ? "active" : ""}" data-ga="pick-stack-card" data-gid="${esc(item.id)}" title="直接切换：${esc(item.title)}"><img src="${esc(mUrl)}" alt="${esc(item.title)}" loading="lazy" /></button>`;
+          })
+          .join("");
+        const moreCount = g.cards.length - previewMax;
+        const moreBtnHtml =
+          moreCount > 0
+            ? `<button type="button" class="rdg-stack-more" data-ga="toggle-stack" data-gkey="${esc(g.key)}" title="展开查看全部 ${g.cards.length} 张参考图">${isOpen ? "收起" : `+${moreCount}`}</button>`
+            : `<button type="button" class="rdg-stack-more" data-ga="toggle-stack" data-gkey="${esc(g.key)}" title="展开/折叠合集">${isOpen ? "收起" : "展开"}</button>`;
+
+        const mainCardHtml = `
+          <div class="rdg-card rdg-stacked ${isGroupSel ? "selected" : ""} ${isOpen ? "rdg-expanded" : ""}" style="${gState.batchMode && groupBatchCnt > 0 ? "box-shadow:0 0 0 2px #38bdf8;" : ""}" data-gid="${esc(c.id)}" data-gkey="${esc(g.key)}" data-gmulti="1">
             <div class="rdg-card-imgwrap">
               <span class="rdg-ar-chip ${arInfo.cls}" data-ga="cycle-ar" data-gid="${esc(c.id)}" title="点击循环切换 竖 → 横 → 方 画幅">${esc(arInfo.label)}</span>
-              <div class="rdg-card-top-right">${batchBadge}${userBadge}${loraBadge}</div>
+              <div class="rdg-card-top-right">${batchBadge}${loraBadge}</div>
+              <button type="button" class="rdg-stack-pill ${isOpen ? "open" : ""}" data-ga="toggle-stack" data-gkey="${esc(g.key)}" title="共用同一套 LoRA 的 ${g.cards.length} 张参考图，点击展开/折叠查看全部">📚 ${g.cards.length} 张参考图 ${isOpen ? "▾" : "▸"}</button>
               <img src="${esc(thumbUrl)}" alt="${esc(c.title)}" loading="lazy" />
             </div>
             <div class="rdg-card-meta">
               <div class="rdg-card-title">${esc(c.title)}</div>
               <div class="rdg-card-sub">${esc(c.summary)}</div>
+              <div class="rdg-stack-thumbs">${miniThumbsHtml}${moreBtnHtml}</div>
             </div>
           </div>
         `;
+
+        if (!isOpen) return mainCardHtml;
+
+        const loraChipsHtml = g.loraNames
+          .slice(0, 6)
+          .map((nm) => `<span class="rdg-drawer-chip" title="${esc(nm)}">${esc(nm)}</span>`)
+          .join("");
+        const extraLoras =
+          g.loraNames.length > 6 ? `<span class="rdg-drawer-chip">+${g.loraNames.length - 6}</span>` : "";
+
+        const subCardsHtml = g.cards
+          .map((item) => {
+            const subAr = getCardAspect(item);
+            const subArInfo = getArOrientationInfo(subAr);
+            const subSel = item.id === gState.selectedId;
+            const subUser = item.scope === "user" ? `<span class="rdg-mini-badge user">⭐</span>` : "";
+            const subBatchIdx = gState.batchIds.indexOf(item.id);
+            const subBatchBadge =
+              gState.batchMode && subBatchIdx >= 0
+                ? `<span class="rdg-mini-badge" style="background:rgba(14,165,233,0.92); color:#fff; border-color:#38bdf8; font-weight:700;">✓${subBatchIdx + 1}</span>`
+                : "";
+            const subThumb = normalizeThumbUrl(item.thumb_url);
+            return `
+              <div class="rdg-subcard ${subSel ? "selected" : ""}" style="${gState.batchMode && subBatchIdx >= 0 ? "box-shadow:0 0 0 2px #38bdf8;" : ""}" data-gid="${esc(item.id)}">
+                <div class="rdg-subcard-img">
+                  <span class="rdg-ar-chip ${subArInfo.cls}" data-ga="cycle-ar" data-gid="${esc(item.id)}" title="点击循环切换画幅">${esc(subArInfo.label)}</span>
+                  <div class="rdg-card-top-right">${subBatchBadge}${subUser}</div>
+                  <img src="${esc(subThumb)}" alt="${esc(item.title)}" loading="lazy" />
+                </div>
+                <div class="rdg-subcard-meta">
+                  <div class="rdg-subcard-title">${esc(item.title)}</div>
+                  <div class="rdg-subcard-sub">${esc(item.summary)}</div>
+                </div>
+              </div>
+            `;
+          })
+          .join("");
+
+        const batchGroupBtnHtml = gState.batchMode
+          ? `<button type="button" class="rdg-btn rdg-btn-sm" data-ga="batch-toggle-group" data-gkey="${esc(g.key)}">${groupBatchCnt === g.cards.length ? "取消全选本组" : "✓ 全选本组"}</button>`
+          : "";
+
+        const drawerHtml = `
+          <div class="rdg-stack-drawer" data-gdrawer="${esc(g.key)}">
+            <div class="rdg-drawer-head">
+              <div class="rdg-drawer-title">
+                <span>📚 同 LoRA 配方参考图合集（共 ${g.cards.length} 张 · 点击切换构图与提示词）</span>
+                <div class="rdg-drawer-loras">${loraChipsHtml}${extraLoras}</div>
+              </div>
+              <div style="display:flex; gap:6px; align-items:center;">
+                ${batchGroupBtnHtml}
+                <button type="button" class="rdg-btn rdg-btn-sm" data-ga="toggle-stack" data-gkey="${esc(g.key)}">▴ 折叠收起</button>
+              </div>
+            </div>
+            <div class="rdg-stack-subgrid">${subCardsHtml}</div>
+          </div>
+        `;
+
+        return mainCardHtml + drawerHtml;
       })
       .join("");
   }
@@ -1360,7 +1813,34 @@ export async function openDirectorGalleryModal(ctx) {
     const ar = getCardAspect(card);
     const [w, h] = dimsForAspect(ar, gState.arTier);
     const loras = ensureCardLoraState(card);
-    const thumbUrl = buildApiUrl(card.thumb_url);
+    const thumbUrl = normalizeThumbUrl(card.thumb_url);
+    const siblings = getSiblingCardsForRecipe(card);
+    const sibIdx = Math.max(0, siblings.findIndex((x) => x.id === card.id));
+    const siblingsHtml =
+      siblings.length >= 2
+        ? `
+      <details class="rdg-siblings-box" open>
+        <summary>
+          <span>📚 同 LoRA 配方参考图（共 ${siblings.length} 张 · 第 ${sibIdx + 1}/${siblings.length} 张）</span>
+          <span style="font-size:10px; color:#94a3b8; font-weight:500;">点击折叠 / 切换构图</span>
+        </summary>
+        <div class="rdg-siblings-strip">
+          ${siblings
+            .map((item) => {
+              const sUrl = normalizeThumbUrl(item.thumb_url);
+              const sSel = item.id === card.id;
+              return `
+                <button type="button" class="rdg-sib-item ${sSel ? "selected" : ""}" data-gid="${esc(item.id)}" title="${esc(item.title)} — ${esc(item.summary || "")}">
+                  <img src="${esc(sUrl)}" alt="${esc(item.title)}" loading="lazy" />
+                  <span class="rdg-sib-title">${esc(item.title)}</span>
+                </button>
+              `;
+            })
+            .join("")}
+        </div>
+      </details>
+      `
+        : "";
 
     const b1 = getBlock1Triggers(card);
     const b2 = getBlock2Character(card);
@@ -1426,6 +1906,8 @@ export async function openDirectorGalleryModal(ctx) {
           </div>
         </div>
       </div>
+
+      ${siblingsHtml}
 
       <!-- 3-Block 1:1 Character-Replacement Prompt Planner (Centerpiece for Beginners!) -->
       <div class="rdg-planner">
@@ -1735,6 +2217,60 @@ export async function openDirectorGalleryModal(ctx) {
       if (act === "toggle-only-complete") {
         gState.onlyCompleteLoras = !gState.onlyCompleteLoras;
         renderCategories();
+        renderGrid();
+        return;
+      }
+      if (act === "toggle-group-lora") {
+        gState.groupByLora = !gState.groupByLora;
+        renderCategories();
+        renderGrid();
+        return;
+      }
+      if (act === "toggle-stack") {
+        e.stopPropagation();
+        const gkey = actEl.dataset.gkey || "";
+        if (!gkey) return;
+        if (gState.expandedGroupKeys.has(gkey)) {
+          gState.expandedGroupKeys.delete(gkey);
+        } else {
+          gState.expandedGroupKeys.add(gkey);
+          // If none of this group's cards is selected yet, select its first visible card so inspector stays in sync
+          const visibleGrp = buildLoraGroups(getFilteredCards()).find((x) => x.key === gkey);
+          if (visibleGrp && !visibleGrp.cards.some((item) => item.id === gState.selectedId)) {
+            gState.selectedId = visibleGrp.cards[0].id;
+            renderInspector();
+          }
+        }
+        renderGrid();
+        return;
+      }
+      if (act === "pick-stack-card") {
+        e.stopPropagation();
+        const cid = actEl.dataset.gid;
+        if (!cid) return;
+        gState.selectedId = cid;
+        renderGrid();
+        renderInspector();
+        return;
+      }
+      if (act === "batch-toggle-group") {
+        e.stopPropagation();
+        const gkey = actEl.dataset.gkey || "";
+        const visibleGrp = buildLoraGroups(getFilteredCards()).find((x) => x.key === gkey);
+        if (!visibleGrp) return;
+        const allSelected = visibleGrp.cards.every((item) => gState.batchIds.includes(item.id));
+        if (allSelected) {
+          const removeSet = new Set(visibleGrp.cards.map((item) => item.id));
+          gState.batchIds = gState.batchIds.filter((id) => !removeSet.has(id));
+        } else {
+          for (const item of visibleGrp.cards) {
+            if (!gState.batchIds.includes(item.id)) gState.batchIds.push(item.id);
+          }
+        }
+        const bRun = $g('[data-g="batch-run-btn"]');
+        if (bRun) {
+          bRun.textContent = `🔁 批量提交已选风格到 ComfyUI 队列 (${gState.batchIds.length})`;
+        }
         renderGrid();
         return;
       }
@@ -2179,10 +2715,32 @@ export async function openDirectorGalleryModal(ctx) {
       return;
     }
 
+    // Collapsible Drawer Sub-Card or Inspector Sibling Reference Thumbnail Click
+    const subOrSib = e.target.closest(".rdg-subcard[data-gid], .rdg-sib-item[data-gid]");
+    if (subOrSib) {
+      const cid = subOrSib.dataset.gid;
+      gState.selectedId = cid;
+      if (gState.batchMode && subOrSib.classList.contains("rdg-subcard")) {
+        const pos = gState.batchIds.indexOf(cid);
+        if (pos >= 0) gState.batchIds.splice(pos, 1);
+        else gState.batchIds.push(cid);
+        const bRun = $g('[data-g="batch-run-btn"]');
+        if (bRun) {
+          bRun.textContent = `🔁 批量提交已选风格到 ComfyUI 队列 (${gState.batchIds.length})`;
+        }
+      }
+      renderGrid();
+      renderInspector();
+      return;
+    }
+
     // Gallery card click (Tab 1)
     const cardEl = e.target.closest(".rdg-card[data-gid]");
     if (cardEl) {
       const cid = cardEl.dataset.gid;
+      const isMultiCard = cardEl.dataset.gmulti === "1";
+      const gkey = cardEl.dataset.gkey || "";
+      const wasSelected = gState.selectedId === cid;
       gState.selectedId = cid;
       if (gState.batchMode) {
         const pos = gState.batchIds.indexOf(cid);
@@ -2191,6 +2749,12 @@ export async function openDirectorGalleryModal(ctx) {
         const bRun = $g('[data-g="batch-run-btn"]');
         if (bRun) {
           bRun.textContent = `🔁 批量提交已选风格到 ComfyUI 队列 (${gState.batchIds.length})`;
+        }
+      } else if (isMultiCard && wasSelected && gkey) {
+        if (gState.expandedGroupKeys.has(gkey)) {
+          gState.expandedGroupKeys.delete(gkey);
+        } else {
+          gState.expandedGroupKeys.add(gkey);
         }
       }
       renderGrid();

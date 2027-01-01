@@ -3703,6 +3703,1090 @@
       "triggers_prefix": "LuminaNoir",
       "original_character": "1girl, solo, petite white-fox-eared anime maiden with crimson-and-white flowing shrine ribbons and glowing red-gold eyes",
       "scene_pose_block": "horizontal 3:2 ultra-detailed high-polish 2D Japanese anime illustration, crisp razor-fine dark anime lineart, luminous jewel-like painterly shading, warm golden-amber backlighting, rich crimson-red and gleaming gold color depth, dreamy glowing lantern night atmosphere. A colossal gentle snow-white spirit fox frames the entire canvas border in a sweeping glowing ring of silky cloud-like fur—its serene profile head on the left edge gazing gently toward the center as vast ivory-gold fur waves curl grandly across top, right, and bottom edges. Framed inside the warm dark central opening, the character floats weightlessly mid-air in an ethereal dance-like leap facing toward the giant spirit fox, one arm raised gracefully near the face and the other extended for aerial balance, surrounded by glowing floating lanterns, flowing crimson silk ribbons, and golden embers."
+    },
+    {
+      "id": "sg_73",
+      "title": "海滨坡道 · 透明伞花路",
+      "category": "电影光影与胶片",
+      "summary": "雨后海滨斜坡实景融合 + 怀抱法棍透明伞回眸 + 绣球花电线与液金海面暖阳",
+      "tags": [
+        "海滨坡道",
+        "雨后斜阳",
+        "实景破壁",
+        "夏日电影"
+      ],
+      "thumb": "sg_73.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "v67Lighting_v1.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "modare_style-krea2-v1.0.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.4
+        },
+        {
+          "filename": "Krea2_MangaTint_FilmBloom.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.25
+        }
+      ],
+      "triggers": [
+        "modare_style"
+      ],
+      "triggers_prefix": "modare_style",
+      "original_character": "1girl, solo, anime girl with long navy-to-sky-blue gradient twin-tails, gold crescent hairpins, cream knit cardigan over sky-blue sundress",
+      "scene_pose_block": "an anime-style cinematic slice-of-life scenic illustration, horizontal 16:9 widescreen medium-wide shot, refined luminous 2D anime character blending naturally into an ultra-detailed photorealistic sunlit coastal town street, dramatic post-rain golden afternoon sun breaking through clearing clouds, crisp directional light beams, shimmering wet reflections, gentle filmic bloom and nostalgic color clarity. Pausing halfway down a charming steep seaside hillside slope right after a brief summer shower, turning back slightly over the shoulder toward the camera with a bright breezy playful smile; hugging a rustic brown kraft bakery paper bag filled with a crusty baguette and pastries in one arm while casually holding a half-closed glistening clear vinyl umbrella dotted with fresh raindrops in the other hand. Richly textured coastal lane framing both sides—weathered wooden eaves, retro corner vending machine, dripping blue-and-violet hydrangeas in terracotta pots, overhead power lines, and wet asphalt puddles mirroring the sky, opening out at the bottom of the slope to a sweeping sunlit ocean horizon shimmering like liquid gold.",
+      "original_prompt": "modare_style, 1girl, solo, anime girl with long navy-to-sky-blue gradient twin-tails, gold crescent hairpins, cream knit cardigan over sky-blue sundress, an anime-style cinematic slice-of-life scenic illustration, horizontal 16:9 widescreen medium-wide shot, refined luminous 2D anime character blending naturally into an ultra-detailed photorealistic sunlit coastal town street, dramatic post-rain golden afternoon sun breaking through clearing clouds, crisp directional light beams, shimmering wet reflections, gentle filmic bloom and nostalgic color clarity. Pausing halfway down a charming steep seaside hillside slope right after a brief summer shower, turning back slightly over the shoulder toward the camera with a bright breezy playful smile; hugging a rustic brown kraft bakery paper bag filled with a crusty baguette and pastries in one arm while casually holding a half-closed glistening clear vinyl umbrella dotted with fresh raindrops in the other hand. Richly textured coastal lane framing both sides—weathered wooden eaves, retro corner vending machine, dripping blue-and-violet hydrangeas in terracotta pots, overhead power lines, and wet asphalt puddles mirroring the sky, opening out at the bottom of the slope to a sweeping sunlit ocean horizon shimmering like liquid gold.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_74",
+      "title": "山谷木台 · 晨光晒白衣",
+      "category": "电影光影与胶片",
+      "summary": "山间民宿木阳台清晨强逆光 + 迎风翻飞透光白床单 + 远山晨雾新海诚式通透空气感",
+      "tags": [
+        "清晨逆光",
+        "山谷阳台",
+        "透光亚麻",
+        "治愈电影"
+      ],
+      "thumb": "sg_74.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "Krea_2_in_real_krea2_3320272_epoch_20.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "v67Lighting_v1.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "modare_style-krea2-v1.0.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.4
+        },
+        {
+          "filename": "Krea2_MangaTint_FilmBloom.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.25
+        }
+      ],
+      "triggers": [
+        "modare_style"
+      ],
+      "triggers_prefix": "modare_style",
+      "original_character": "1girl, solo, anime girl with long flowing deep-navy to aqua-blue twin-tails in loose white oversized linen shirt and light-beige shorts",
+      "scene_pose_block": "an anime-style cinematic slice-of-life scenic illustration, horizontal 16:9 widescreen medium-wide shot, clean expressive 2D anime character set within a tactile richly detailed natural morning environment, crisp golden-white early morning backlighting, luminous subsurface light glowing through translucent fluttering linen, airy shadow depth, soft nostalgic film bloom. Standing barefoot on a sun-warmed weathered wooden balcony of a quiet mountain guesthouse in the fresh morning breeze, reaching up lightly with both hands to clip a crisp white cotton bedsheet onto a clothesline with wooden clothespins; glancing sideways toward the viewer with a gentle cheerful relaxed smile as the billowing translucent white laundry sweeps across the left foreground, filtering warm morning sunlight into soft luminous glow. Intimate balcony details around the feet—a woven wicker laundry basket with folded towels, vintage tin watering can, blooming chamomile pots along the wooden railing, and a panoramic highland valley beyond layered with misty emerald cedar ridges, distant cottages, and drifting silver morning valley fog.",
+      "original_prompt": "modare_style, 1girl, solo, anime girl with long flowing deep-navy to aqua-blue twin-tails in loose white oversized linen shirt and light-beige shorts, an anime-style cinematic slice-of-life scenic illustration, horizontal 16:9 widescreen medium-wide shot, clean expressive 2D anime character set within a tactile richly detailed natural morning environment, crisp golden-white early morning backlighting, luminous subsurface light glowing through translucent fluttering linen, airy shadow depth, soft nostalgic film bloom. Standing barefoot on a sun-warmed weathered wooden balcony of a quiet mountain guesthouse in the fresh morning breeze, reaching up lightly with both hands to clip a crisp white cotton bedsheet onto a clothesline with wooden clothespins; glancing sideways toward the viewer with a gentle cheerful relaxed smile as the billowing translucent white laundry sweeps across the left foreground, filtering warm morning sunlight into soft luminous glow. Intimate balcony details around the feet—a woven wicker laundry basket with folded towels, vintage tin watering can, blooming chamomile pots along the wooden railing, and a panoramic highland valley beyond layered with misty emerald cedar ridges, distant cottages, and drifting silver morning valley fog.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_75",
+      "title": "灰墨鎏金 · 折扇残垣拼贴",
+      "category": "暗潮墨线与高反差",
+      "summary": "哑光浅灰纸面 + 刮刀厚涂黑金横带浮雕投影 + 铅笔微缩古典残垣概念艺术",
+      "tags": [
+        "灰墨鎏金",
+        "拼贴概念",
+        "纸面浮雕",
+        "前卫艺术"
+      ],
+      "thumb": "sg_75.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.75
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "grayink-krea2-r32-v1.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "BRILL_BY_STX_V1.safetensors",
+          "strength": 0.48
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.4
+        },
+        {
+          "filename": "Shouji_Ink_KR2.safetensors",
+          "strength": 0.38
+        }
+      ],
+      "triggers": [
+        "@Aesthetic2rough"
+      ],
+      "triggers_prefix": "@Aesthetic2rough",
+      "original_character": "1girl, solo, pale matte-shaded figure with smoky windblown silver-gray hair, tarnished gold hairpins, golden-amber eyes, matte charcoal high-collar oriental garment and black opera glove",
+      "scene_pose_block": "an avant-garde fragmented painterly anime concept illustration on muted matte light-gray paper, horizontal 16:9 widescreen medium-wide chest-up composition pulled slightly back so the figure sits delicately center-left surrounded by vast calm negative space, experimental mixed-media fine-art collage merging rough opaque thick impasto gouache paint chunks with chaotic ultra-fine pencil architectural sketches, low-contrast muted chalky matte palette of soft fog-gray paper backdrop, matte charcoal-navy black, weathered antique tarnished gold-leaf flakes, chalky gray-white, and pinpoint crimson accents (strictly matte dry painterly surface, ZERO wet liquid splashes, ZERO glossy reflective fluid). Positioned slightly left of center in a three-quarter rear-side profile facing right, head angled slightly downward-right, half-nested inside chaotic overlapping brushstrokes so the silhouette organically breaks apart into paint fragments; one slender arm rises cleanly holding a slim closed dark-and-gold folding fan angled almost horizontally near the chin. Spanning irregularly across the middle of the canvas is a craggy jagged abstract ribbon of thick opaque matte charcoal, antique gold-leaf, and chalky off-white paint chunks casting a distinct soft cool-gray drop shadow onto the paper, with tiny distant scrawled pencil clusters of crumbling tilted classical ruins and fine circular drafting arcs dissolving softly into the upper background.",
+      "original_prompt": "@Aesthetic2rough, 1girl, solo, pale matte-shaded figure with smoky windblown silver-gray hair, tarnished gold hairpins, golden-amber eyes, matte charcoal high-collar oriental garment and black opera glove, an avant-garde fragmented painterly anime concept illustration on muted matte light-gray paper, horizontal 16:9 widescreen medium-wide chest-up composition pulled slightly back so the figure sits delicately center-left surrounded by vast calm negative space, experimental mixed-media fine-art collage merging rough opaque thick impasto gouache paint chunks with chaotic ultra-fine pencil architectural sketches, low-contrast muted chalky matte palette of soft fog-gray paper backdrop, matte charcoal-navy black, weathered antique tarnished gold-leaf flakes, chalky gray-white, and pinpoint crimson accents (strictly matte dry painterly surface, ZERO wet liquid splashes, ZERO glossy reflective fluid). Positioned slightly left of center in a three-quarter rear-side profile facing right, head angled slightly downward-right, half-nested inside chaotic overlapping brushstrokes so the silhouette organically breaks apart into paint fragments; one slender arm rises cleanly holding a slim closed dark-and-gold folding fan angled almost horizontally near the chin. Spanning irregularly across the middle of the canvas is a craggy jagged abstract ribbon of thick opaque matte charcoal, antique gold-leaf, and chalky off-white paint chunks casting a distinct soft cool-gray drop shadow onto the paper, with tiny distant scrawled pencil clusters of crumbling tilted classical ruins and fine circular drafting arcs dissolving softly into the upper background.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_76",
+      "title": "墨金裂幅 · 古塔飞羽东方",
+      "category": "暗潮墨线与高反差",
+      "summary": "斜向玄墨鎏金厚涂奔涌 + 抽象羽翼残影浮雕 + 宣纸微缩中式古亭与罗盘铅绘",
+      "tags": [
+        "东方墨金",
+        "裂幅拼贴",
+        "国风概念",
+        "灰墨粗笔"
+      ],
+      "thumb": "sg_76.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.75
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "grayink-krea2-r32-v1.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "BRILL_BY_STX_V1.safetensors",
+          "strength": 0.48
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.4
+        },
+        {
+          "filename": "Shouji_Ink_KR2.safetensors",
+          "strength": 0.38
+        }
+      ],
+      "triggers": [
+        "@Aesthetic2rough"
+      ],
+      "triggers_prefix": "@Aesthetic2rough",
+      "original_character": "1girl, solo, poised silver-white-haired figure with calm aloof golden-amber eyes in matte imperial gold, charcoal-black and off-white modernized Daoist cropped jacket",
+      "scene_pose_block": "an avant-garde fragmented painterly eastern urban-fantasy concept illustration on muted matte light-gray Xuan paper, horizontal 16:9 widescreen medium-wide waist-up asymmetrical composition with the poised figure positioned off-center right, experimental mixed-media fine-art collage merging rough opaque thick impasto gouache impasto paint chunks with ultra-fine silver-gray pencil architectural sketches, low-contrast chalky matte palette of fog-gray paper, charcoal-black ink, weathered antique imperial gold-leaf flakes, bone-white gouache, muted slate-cyan undertones, and pinpoint cinnabar accents (strictly matte dry painterly surface, ZERO wet splashes). Eye-level relaxed three-quarter front-facing stance with calm serene gaze toward the viewer; one slender arm lifts effortlessly out to the side at shoulder height with relaxed open fingers as black-and-gold paint fragments drift freely near the fingertips while the lower outfit softly dissolves into pale paper. Sweeping along an ascending diagonal S-curve behind the figure is a jagged torn torrent of thick opaque matte black-and-gold impasto chunks coalescing on the upper left into an abstract fragmented bird-wing silhouette casting a soft drop shadow onto the paper, flanked by tiny distant monochrome pencil sketches of upturned Chinese mountain pavilions, tiered cliff stairs, and delicate geometric celestial compass rings.",
+      "original_prompt": "@Aesthetic2rough, 1girl, solo, poised silver-white-haired figure with calm aloof golden-amber eyes in matte imperial gold, charcoal-black and off-white modernized Daoist cropped jacket, an avant-garde fragmented painterly eastern urban-fantasy concept illustration on muted matte light-gray Xuan paper, horizontal 16:9 widescreen medium-wide waist-up asymmetrical composition with the poised figure positioned off-center right, experimental mixed-media fine-art collage merging rough opaque thick impasto gouache impasto paint chunks with ultra-fine silver-gray pencil architectural sketches, low-contrast chalky matte palette of fog-gray paper, charcoal-black ink, weathered antique imperial gold-leaf flakes, bone-white gouache, muted slate-cyan undertones, and pinpoint cinnabar accents (strictly matte dry painterly surface, ZERO wet splashes). Eye-level relaxed three-quarter front-facing stance with calm serene gaze toward the viewer; one slender arm lifts effortlessly out to the side at shoulder height with relaxed open fingers as black-and-gold paint fragments drift freely near the fingertips while the lower outfit softly dissolves into pale paper. Sweeping along an ascending diagonal S-curve behind the figure is a jagged torn torrent of thick opaque matte black-and-gold impasto chunks coalescing on the upper left into an abstract fragmented bird-wing silhouette casting a soft drop shadow onto the paper, flanked by tiny distant monochrome pencil sketches of upturned Chinese mountain pavilions, tiered cliff stairs, and delicate geometric celestial compass rings.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_77",
+      "title": "头盔鱼眼 · 暗潮星瞳色散",
+      "category": "广角鱼眼与破壁",
+      "summary": "25度斜切宇航头盔内部极近鱼眼 + 单侧冷轮廓逆光与极暗右脸 + HUD色散冲击",
+      "tags": [
+        "头盔鱼眼",
+        "极限特写",
+        "斜切色散",
+        "暗调张力"
+      ],
+      "thumb": "sg_77.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "Krea 2 Fisheye Perspective Slider.safetensors",
+          "strength": 0.75
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.1.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, sakura-pink-haired anime girl with fiery amber-crimson star-pupil eyes, futuristic black-and-gold collar and glowing heart crystal emblem",
+      "scene_pose_block": "horizontal 16:9 widescreen EXTREME tight close-up fisheye POV portrait viewed from inside a dark circular helmet visor, dramatic tilted 25-degree Dutch angle, cropped tightly at the collarbone so the face fills 80% of the frame, low-key dark moody chiaroscuro lighting, muted cold desaturated shadows, sharp RGB chromatic aberration and thin prismatic glitch lines slicing across the lens (strictly controlled exposure, ZERO overexposed blowout on the right side). Leaning intensely close toward the lens with a fierce defiant determined expression—sharply furrowed brows angled inward, piercing upward glare straight into the camera, tense slightly parted grimace showing tightly clenched determination. Strict left-only cold pale rim light grazing only the far upper-left edge of hair and casting tiny shattered dappled light patches across the bridge of the nose while plunging the entire right side into deep icy violet-charcoal shadow; framed along the bottom corners by a thick dark curved metallic inner visor rim, blurred sci-fi HUD telemetry light streaks, and fine drifting dust motes.",
+      "original_prompt": "1girl, solo, sakura-pink-haired anime girl with fiery amber-crimson star-pupil eyes, futuristic black-and-gold collar and glowing heart crystal emblem, horizontal 16:9 widescreen EXTREME tight close-up fisheye POV portrait viewed from inside a dark circular helmet visor, dramatic tilted 25-degree Dutch angle, cropped tightly at the collarbone so the face fills 80% of the frame, low-key dark moody chiaroscuro lighting, muted cold desaturated shadows, sharp RGB chromatic aberration and thin prismatic glitch lines slicing across the lens (strictly controlled exposure, ZERO overexposed blowout on the right side). Leaning intensely close toward the lens with a fierce defiant determined expression—sharply furrowed brows angled inward, piercing upward glare straight into the camera, tense slightly parted grimace showing tightly clenched determination. Strict left-only cold pale rim light grazing only the far upper-left edge of hair and casting tiny shattered dappled light patches across the bridge of the nose while plunging the entire right side into deep icy violet-charcoal shadow; framed along the bottom corners by a thick dark curved metallic inner visor rim, blurred sci-fi HUD telemetry light streaks, and fine drifting dust motes.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_78",
+      "title": "暮蓝夜窗 · 暖灯盘发慵懒",
+      "category": "电影光影与胶片",
+      "summary": "私密夜色卧室暖黄床头灯 × 冷蓝阳台暮风 + 咬发圈双手盘发抓拍 + 细腻生活氛围",
+      "tags": [
+        "冷暖卧室",
+        "咬发圈抓拍",
+        "暖灯暮蓝",
+        "胶片日常"
+      ],
+      "thumb": "sg_78.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          "strength": 0.55
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2-masterpieces-v51.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, dark-haired girl with red eyes in an oversized light-gray cotton lounge shirt and casual shorts",
+      "scene_pose_block": "horizontal 16:9 widescreen candid painterly anime illustration, warm indoor evening vanity-lamp glow contrasting delicately against cool twilight-blue bedroom shadows drifting from an open balcony window, expressive fine ink lineart, soft painterly brushwork, and gentle romantic film bloom. Sitting casually barefoot on a soft woven bedroom rug leaning back against the edge of a cozy bed in relaxed casual loungewear, caught mid-motion as both hands reach up behind the head to gather slightly damp tousled hair into a loose bun while holding a thin red hair-tie lightly between the lips; glancing sideways toward the viewer with one eyebrow slightly quirked and a warmly amused glint. In the blurred foreground edge sit a hairdryer cord and a tiny glowing desk lamp casting warm peach highlights across collarbone and stray strands; behind, sheer balcony curtains billow gently in cool blue dusk breeze past a lived-in desk, framed sketches, and soft bokeh evening city lights.",
+      "original_prompt": "1girl, solo, dark-haired girl with red eyes in an oversized light-gray cotton lounge shirt and casual shorts, horizontal 16:9 widescreen candid painterly anime illustration, warm indoor evening vanity-lamp glow contrasting delicately against cool twilight-blue bedroom shadows drifting from an open balcony window, expressive fine ink lineart, soft painterly brushwork, and gentle romantic film bloom. Sitting casually barefoot on a soft woven bedroom rug leaning back against the edge of a cozy bed in relaxed casual loungewear, caught mid-motion as both hands reach up behind the head to gather slightly damp tousled hair into a loose bun while holding a thin red hair-tie lightly between the lips; glancing sideways toward the viewer with one eyebrow slightly quirked and a warmly amused glint. In the blurred foreground edge sit a hairdryer cord and a tiny glowing desk lamp casting warm peach highlights across collarbone and stray strands; behind, sheer balcony curtains billow gently in cool blue dusk breeze past a lived-in desk, framed sketches, and soft bokeh evening city lights.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_79",
+      "title": "晨光抱偶 · 暖金赖床逆光",
+      "category": "电影光影与胶片",
+      "summary": "晨曦橘金逆光穿透纱帘 × 蓝灰室内暗部 + 抱软萌玩偶半睁赖床嘟嘴 + 双铃闹钟前景",
+      "tags": [
+        "晨曦逆光",
+        "赖床日常",
+        "冷暖对比",
+        "治愈厚涂"
+      ],
+      "thumb": "sg_79.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          "strength": 0.55
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2-masterpieces-v51.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, messy bedhead dark-haired girl with crimson eyes in oversized cream-and-red striped cotton pajamas",
+      "scene_pose_block": "horizontal 16:9 widescreen luminous painterly anime illustration, crisp expressive sketchy ink lineart with loose painterly fabric folds, breathtaking warm-vs-cool morning contrast—blazing golden-peach sunrise pouring through sheer fluttering window curtains against cool airy sky-blue indoor shadows, dreamy soft film bloom and cozy lived-in bedroom clutter. Sitting cross-legged barefoot on a rumpled bed wrapped loosely in a puffy white quilt in comfy oversized striped pajamas with wildly tousled morning bedhead, hugging a chubby soft round white plush cushion tightly against the chest and burying the chin behind it—peeking over at the viewer with heavy half-lidded drowsy eyes, slightly furrowed sleepy brows, and an adorably reluctant five-more-minutes pout. In the softly blurred lower-left foreground rests a wooden nightstand with an antique brass twin-bell alarm clock and a half-full glass of water catching golden refraction, while bright morning sunbeams stream across sunlit potted windowsill plants and fluttering curtains.",
+      "original_prompt": "1girl, solo, messy bedhead dark-haired girl with crimson eyes in oversized cream-and-red striped cotton pajamas, horizontal 16:9 widescreen luminous painterly anime illustration, crisp expressive sketchy ink lineart with loose painterly fabric folds, breathtaking warm-vs-cool morning contrast—blazing golden-peach sunrise pouring through sheer fluttering window curtains against cool airy sky-blue indoor shadows, dreamy soft film bloom and cozy lived-in bedroom clutter. Sitting cross-legged barefoot on a rumpled bed wrapped loosely in a puffy white quilt in comfy oversized striped pajamas with wildly tousled morning bedhead, hugging a chubby soft round white plush cushion tightly against the chest and burying the chin behind it—peeking over at the viewer with heavy half-lidded drowsy eyes, slightly furrowed sleepy brows, and an adorably reluctant five-more-minutes pout. In the softly blurred lower-left foreground rests a wooden nightstand with an antique brass twin-bell alarm clock and a half-full glass of water catching golden refraction, while bright morning sunbeams stream across sunlit potted windowsill plants and fluttering curtains.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_80",
+      "title": "暖阳窗畔 · 吹蒲公英光斑",
+      "category": "梦幻通透与星光",
+      "summary": "午后白色花园木窗台强逆光 + 鼓腮轻吹蒲公英绒毛漫天飞散 + 奶油浅景深童话光感",
+      "tags": [
+        "吹蒲公英",
+        "花园窗台",
+        "奶油光斑",
+        "通透逆光"
+      ],
+      "thumb": "sg_80.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          "strength": 0.55
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2-masterpieces-v51.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, silvery-grey-haired anime girl with wispy bangs and bright golden-yellow eye in a breezy cream ruffled cotton sundress",
+      "scene_pose_block": "horizontal 16:9 widescreen luminous breezy painterly anime illustration, crisp fine anime ink lineart and bright fresh sunlit cel-shading, radiant clear afternoon sunlight streaming through an open sunlit garden window, floating glowing dandelion seeds and soft golden bokeh. Intimate side-front close-up beside a sunlit white wooden windowsill: leaning elbows lightly along the sunny sill holding a fluffy white dandelion stem close with both hands, puffing rosy cheeks gently and pursing lips into a concentrated little round 'o' to blow the fluffy seeds upward into the garden breeze, bright gleaming eyes wide with earnest delighted fascination as hair strands flutter in the warm wind. Dozens of softly glowing out-of-focus white dandelion fluff seeds drift right past the camera lens in sparkling sunlight; a tiny ceramic watering can and potted daisy rest on the blurred foreground sill while lush sunlit green garden foliage and a dazzling pastel-blue sky with fluffy clouds stretch brightly outside.",
+      "original_prompt": "1girl, solo, silvery-grey-haired anime girl with wispy bangs and bright golden-yellow eye in a breezy cream ruffled cotton sundress, horizontal 16:9 widescreen luminous breezy painterly anime illustration, crisp fine anime ink lineart and bright fresh sunlit cel-shading, radiant clear afternoon sunlight streaming through an open sunlit garden window, floating glowing dandelion seeds and soft golden bokeh. Intimate side-front close-up beside a sunlit white wooden windowsill: leaning elbows lightly along the sunny sill holding a fluffy white dandelion stem close with both hands, puffing rosy cheeks gently and pursing lips into a concentrated little round 'o' to blow the fluffy seeds upward into the garden breeze, bright gleaming eyes wide with earnest delighted fascination as hair strands flutter in the warm wind. Dozens of softly glowing out-of-focus white dandelion fluff seeds drift right past the camera lens in sparkling sunlight; a tiny ceramic watering can and potted daisy rest on the blurred foreground sill while lush sunlit green garden foliage and a dazzling pastel-blue sky with fluffy clouds stretch brightly outside.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_81",
+      "title": "暖阳画毯 · 蜡笔涂鸦童趣",
+      "category": "锐利线稿与平涂",
+      "summary": "清晨暖阳木地板编织地毯趴姿 + 得意高举彩色蜡笔画 + 散落蜡笔与牛奶杯清新日常",
+      "tags": [
+        "蜡笔涂鸦",
+        "暖阳室内",
+        "清甜元气",
+        "明快插画"
+      ],
+      "thumb": "sg_81.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          "strength": 0.55
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2-masterpieces-v51.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, silvery-grey-haired anime girl with golden-yellow eyes in oversized white cotton tee and pale-blue denim overalls",
+      "scene_pose_block": "horizontal 16:9 widescreen bright heartwarming painterly anime illustration, crisp clean delicate anime ink lineart with sunny airy pastel colors, dazzling morning sunlight pouring across a cozy sunlit wooden living-room floor, soft sparkling dust motes and gentle bloom. Lying happily on the tummy barefoot on a warm sunlit woven rug with legs playfully kicked up behind, propping up eagerly with one hand while excitedly holding up a colorful handmade crayon drawing scribbled with cute smiling sun-and-cloud doodles toward the viewer with the other hand; tilting the head up with a beaming proud cheerful smile, rosy cheeks smeared with tiny smudges of yellow and sky-blue crayon pastel. Scattered across the softly blurred lower foreground are a tipped-over colorful box of bright wax crayons, crumpled doodle sheets, and a cute straw cup of milk; behind, sheer white curtains flutter beside a sunlit low window, potted plants, and plush cushions bathed in bright golden morning daylight.",
+      "original_prompt": "1girl, solo, silvery-grey-haired anime girl with golden-yellow eyes in oversized white cotton tee and pale-blue denim overalls, horizontal 16:9 widescreen bright heartwarming painterly anime illustration, crisp clean delicate anime ink lineart with sunny airy pastel colors, dazzling morning sunlight pouring across a cozy sunlit wooden living-room floor, soft sparkling dust motes and gentle bloom. Lying happily on the tummy barefoot on a warm sunlit woven rug with legs playfully kicked up behind, propping up eagerly with one hand while excitedly holding up a colorful handmade crayon drawing scribbled with cute smiling sun-and-cloud doodles toward the viewer with the other hand; tilting the head up with a beaming proud cheerful smile, rosy cheeks smeared with tiny smudges of yellow and sky-blue crayon pastel. Scattered across the softly blurred lower foreground are a tipped-over colorful box of bright wax crayons, crumpled doodle sheets, and a cute straw cup of milk; behind, sheer white curtains flutter beside a sunlit low window, potted plants, and plush cushions bathed in bright golden morning daylight.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_82",
+      "title": "澄空捧花 · 高调日光星眸",
+      "category": "梦幻通透与星光",
+      "summary": "正视角低手捧苔藓小白花近景 + 纯净澄澈高调蓝天与斜射白金光束 + 璀璨逆光微尘",
+      "tags": [
+        "双手捧花",
+        "澄澈蓝天",
+        "斜射光束",
+        "高调通透"
+      ],
+      "thumb": "sg_82.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "V67 Chiaroscuro - V1 KREA-2.safetensors",
+          "strength": 0.65
+        },
+        {
+          "filename": "krea2_auroraNostalgia(极光旧梦)-AURORAL-1.3_r16.safetensors",
+          "strength": 0.55
+        },
+        {
+          "filename": "yoneyama-mai-krea-2-base-epoch-10.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "krea2-masterpieces-v51.safetensors",
+          "strength": 0.5
+        },
+        {
+          "filename": "Dinoartforame_Krea2_byKonan.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.45
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, silvery-grey-haired anime girl with golden-yellow eye and wispy fringe",
+      "scene_pose_block": "horizontal 16:9 widescreen ultra-luminous airy anime film still, crisp delicate anime lineart with bright high-key translucent cel-shading, radiant sunlit backlighting, soft glowing bloom, and fine sparkling floating dust particles. Front-facing intimate close-up portrait leaning eagerly forward toward the camera, extending both hands symmetrically toward the lower foreground with palms gently cupped low below the chin (keeping the entire face 100% unobstructed); resting inside the cupped palms at the bottom edge is a small mound of green mossy soil holding a tiny blooming white wildflower. Eyes sparkle wide with pure radiant wonder and warm rosy cheeks in a beaming artless little smile as if sharing a precious treasure. Behind stretches a brilliant clear high-key sky-blue sky with soft fluffy white clouds as crisp diagonal shafts of dazzling white-gold sunlight stream from the upper-left corner across glowing hair strands and translucent petals, fading into warm peachy-pink horizon light along the lower edges.",
+      "original_prompt": "1girl, solo, silvery-grey-haired anime girl with golden-yellow eye and wispy fringe, horizontal 16:9 widescreen ultra-luminous airy anime film still, crisp delicate anime lineart with bright high-key translucent cel-shading, radiant sunlit backlighting, soft glowing bloom, and fine sparkling floating dust particles. Front-facing intimate close-up portrait leaning eagerly forward toward the camera, extending both hands symmetrically toward the lower foreground with palms gently cupped low below the chin (keeping the entire face 100% unobstructed); resting inside the cupped palms at the bottom edge is a small mound of green mossy soil holding a tiny blooming white wildflower. Eyes sparkle wide with pure radiant wonder and warm rosy cheeks in a beaming artless little smile as if sharing a precious treasure. Behind stretches a brilliant clear high-key sky-blue sky with soft fluffy white clouds as crisp diagonal shafts of dazzling white-gold sunlight stream from the upper-left corner across glowing hair strands and translucent petals, fading into warm peachy-pink horizon light along the lower edges.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_83",
+      "title": "绯月残垣 · 暗焰低仰史诗",
+      "category": "厚涂华丽插画",
+      "summary": "低机位仰拍暗夜破碎石垣 + 炽金绯红日食巨环背光 + 钴蓝流焰与火星厚涂（通用无陌生武器）",
+      "tags": [
+        "日食残垣",
+        "低仰史诗",
+        "冷焰火星",
+        "华丽厚涂"
+      ],
+      "thumb": "sg_83.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, silver-grey-haired sovereign woman with dark mechanical horns and fitted dark navy-black high-collar cloak",
+      "scene_pose_block": "horizontal 16:9 sharp fierce Japanese 2D anime illustration, dramatic low-angle waist-up portrait looking upward at the poised commanding figure standing atop dark shattered stone ruins under a tempestuous midnight sky, crisp delicate 2D linework, clean cel-painterly shading, razor-sharp atmospheric chiaroscuro, drifting incandescent embers and thin chromatic light threads slicing through deep shadows. Poised level head gazing ice-cold downward directly at the viewer with serene sovereign authority while sweeping ribbons of roaring dark-cobalt translucent ethereal blue flames curl dramatically sideways behind the shoulders like liquid starlight. Directly behind the head and silhouette burns a colossal molten-gold and crimson solar eclipse ring against abyssal midnight-indigo clouds and towering ruined dark gothic spires, carving razor-sharp incandescent gold rim light along whipping hair and billowing cloak edges while plunging the lower corners into velvety deep shadow with floating stone shards.",
+      "original_prompt": "1girl, solo, silver-grey-haired sovereign woman with dark mechanical horns and fitted dark navy-black high-collar cloak, horizontal 16:9 sharp fierce Japanese 2D anime illustration, dramatic low-angle waist-up portrait looking upward at the poised commanding figure standing atop dark shattered stone ruins under a tempestuous midnight sky, crisp delicate 2D linework, clean cel-painterly shading, razor-sharp atmospheric chiaroscuro, drifting incandescent embers and thin chromatic light threads slicing through deep shadows. Poised level head gazing ice-cold downward directly at the viewer with serene sovereign authority while sweeping ribbons of roaring dark-cobalt translucent ethereal blue flames curl dramatically sideways behind the shoulders like liquid starlight. Directly behind the head and silhouette burns a colossal molten-gold and crimson solar eclipse ring against abyssal midnight-indigo clouds and towering ruined dark gothic spires, carving razor-sharp incandescent gold rim light along whipping hair and billowing cloak edges while plunging the lower corners into velvety deep shadow with floating stone shards.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_84",
+      "title": "百叶窗畔 · 午后拿铁暖阳",
+      "category": "电影光影与胶片",
+      "summary": "木质百叶窗斜切金色光带 + 咖啡馆端杯热气与牛角包静物 + 通透清亮日常轻厚涂",
+      "tags": [
+        "百叶窗光",
+        "午后咖啡",
+        "日常抓拍",
+        "暖阳厚涂"
+      ],
+      "thumb": "sg_84.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, long silver-grey-haired woman with heterochromatic eyes and dark horns in cream knitted turtleneck under draped dark-navy coat",
+      "scene_pose_block": "horizontal 16:9 bright airy Japanese 2D anime daily-life illustration, clean delicate 2D linework, natural anime facial proportions, warm afternoon sunlight streaming through a large cafe window with wooden venetian blinds casting soft dappled golden light strips across a cozy wooden table and sleeves, shimmering floating dust motes and creamy shallow bokeh. Seated quietly near the sunlit window in cozy casual off-duty knitwear, holding a warm steaming ceramic latte mug gently with both hands near the chest, glancing slightly sideways toward the viewer in a quiet unguarded moment with relaxed mildly distracted expression and softly closed lips. Bright cozy cafe interior background with lush potted green plants, sunlit street cars softly blurred beyond the glass, and a ceramic plate with a flaky half-eaten croissant resting beside the cup in the foreground, peaceful everyday warmth.",
+      "original_prompt": "1girl, solo, long silver-grey-haired woman with heterochromatic eyes and dark horns in cream knitted turtleneck under draped dark-navy coat, horizontal 16:9 bright airy Japanese 2D anime daily-life illustration, clean delicate 2D linework, natural anime facial proportions, warm afternoon sunlight streaming through a large cafe window with wooden venetian blinds casting soft dappled golden light strips across a cozy wooden table and sleeves, shimmering floating dust motes and creamy shallow bokeh. Seated quietly near the sunlit window in cozy casual off-duty knitwear, holding a warm steaming ceramic latte mug gently with both hands near the chest, glancing slightly sideways toward the viewer in a quiet unguarded moment with relaxed mildly distracted expression and softly closed lips. Bright cozy cafe interior background with lush potted green plants, sunlit street cars softly blurred beyond the glass, and a ceramic plate with a flaky half-eaten croissant resting beside the cup in the foreground, peaceful everyday warmth.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_85",
+      "title": "雨夜便利店 · 霓虹汽水街拍",
+      "category": "广角鱼眼与破壁",
+      "summary": "夏夜湿润便利店雨棚下俯视抓拍 + 透明雨伞冷调霓虹与冰柠汽水罐 + 塑料零食袋虚化前景",
+      "tags": [
+        "便利店雨夜",
+        "霓虹湿街",
+        "日常抓拍",
+        "透明雨伞"
+      ],
+      "thumb": "sg_85.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl with crimson hair tie in oversized pale-blue tee, knit vest and denim overall shorts",
+      "scene_pose_block": "horizontal 16:9 cinematic medium-wide candid snapshot framed at slightly elevated eye-level 35mm lens with shallow depth of field, delicate crisp 2D anime linework and luminous semi-painterly atmospheric shading. Standing half-turned under the glowing awning just outside a convenience store on a humid summer rainy night, one hand loosely gripping the handle of a clear rain-beaded vinyl umbrella while the other holds a chilled can of lemon soda near the chest, paused mid-motion as if listening to the rain with a quiet distant sideways gaze and faint suspended breath. Softly blurred in the near foreground are a crinkled convenience-store plastic bag of snacks, a glowing neon sign edge reflecting on wet glass, and curved clear umbrella ribs; behind, automatic sliding doors spill warm white light onto rain-slicked asphalt mirroring muted magenta and teal neon signage with a shadowed parked bicycle.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl with crimson hair tie in oversized pale-blue tee, knit vest and denim overall shorts, horizontal 16:9 cinematic medium-wide candid snapshot framed at slightly elevated eye-level 35mm lens with shallow depth of field, delicate crisp 2D anime linework and luminous semi-painterly atmospheric shading. Standing half-turned under the glowing awning just outside a convenience store on a humid summer rainy night, one hand loosely gripping the handle of a clear rain-beaded vinyl umbrella while the other holds a chilled can of lemon soda near the chest, paused mid-motion as if listening to the rain with a quiet distant sideways gaze and faint suspended breath. Softly blurred in the near foreground are a crinkled convenience-store plastic bag of snacks, a glowing neon sign edge reflecting on wet glass, and curved clear umbrella ribs; behind, automatic sliding doors spill warm white light onto rain-slicked asphalt mirroring muted magenta and teal neon signage with a shadowed parked bicycle.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_86",
+      "title": "暮紫河岸 · 落叶热茶长椅",
+      "category": "电影光影与胶片",
+      "summary": "蓝紫晚霞河畔公园长椅侧坐 + 琥珀暖街灯逆光勾勒发丝 + 银杏飘落与热奶茶微雾",
+      "tags": [
+        "暮紫河岸",
+        "晚霞长椅",
+        "秋日落叶",
+        "诗意微凉"
+      ],
+      "thumb": "sg_86.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in cream oatmeal knit cardigan over white blouse and pleated corduroy skirt",
+      "scene_pose_block": "horizontal 16:9 widescreen cinematic candid three-quarter view seated sideways on a weathered wooden park bench at dusk, 50mm lens shallow depth of field, crisp refined 2D anime linework and luminous atmospheric painterly shading. Relaxed posture slightly turned toward camera with one shoulder dipped and back leaning gently against wooden slats, resting fingertips lightly on a small vintage music box in the lap while the other hand idly tucks a windblown strand behind the ear, gentle wry half-smile and softly flushed cheeks. Softly blurred foreground accents include a paper cup of steaming warm milk tea with thin white vapor curling upward, fluttering paper corners, and drifting golden ginkgo leaves; behind stretches a quiet riverside promenade lined with glowing amber streetlamps and shimmering water reflections under a sweeping cool blue-violet twilight sky.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in cream oatmeal knit cardigan over white blouse and pleated corduroy skirt, horizontal 16:9 widescreen cinematic candid three-quarter view seated sideways on a weathered wooden park bench at dusk, 50mm lens shallow depth of field, crisp refined 2D anime linework and luminous atmospheric painterly shading. Relaxed posture slightly turned toward camera with one shoulder dipped and back leaning gently against wooden slats, resting fingertips lightly on a small vintage music box in the lap while the other hand idly tucks a windblown strand behind the ear, gentle wry half-smile and softly flushed cheeks. Softly blurred foreground accents include a paper cup of steaming warm milk tea with thin white vapor curling upward, fluttering paper corners, and drifting golden ginkgo leaves; behind stretches a quiet riverside promenade lined with glowing amber streetlamps and shimmering water reflections under a sweeping cool blue-violet twilight sky.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_87",
+      "title": "复古书房 · 窗畔斜阳翻书",
+      "category": "厚涂华丽插画",
+      "summary": "秋日旧书店窗边暖琥珀斜阳 + 斑驳树影洒满翻开精装书页 + 瓷杯陶瓶古典静物光影",
+      "tags": [
+        "旧书店光",
+        "秋日斜阳",
+        "文艺静物",
+        "古典厚涂"
+      ],
+      "thumb": "sg_87.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in cream cable-knit turtleneck under oversized oatmeal tweed jacket and wine-red plaid skirt",
+      "scene_pose_block": "horizontal 16:9 widescreen cinematic medium-full shot at eye level, three-quarter side angle seated beside a sunlit wooden window inside a cozy autumn secondhand bookshop, delicate crisp 2D linework and rich warm-amber vs cool-slate painterly rendering. Seated relaxed on a wooden chair leaning slightly toward a sunlit table in an unposed reading moment, one elbow resting by the edge while the other slender hand hovers mid-motion over an open hardcover book, glancing sideways toward the viewer with a gentle quiet half-suppressed smile. Softly blurred foreground accents include a white porcelain teacup on a saucer at lower left, a rustic clay vase holding a slender crimson blossom stem, and out-of-focus vintage hardcover book spines; warm late-afternoon sunlight slants through lace half-curtains casting dappled foliage shadows and floating golden dust motes across tall wooden bookshelves.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in cream cable-knit turtleneck under oversized oatmeal tweed jacket and wine-red plaid skirt, horizontal 16:9 widescreen cinematic medium-full shot at eye level, three-quarter side angle seated beside a sunlit wooden window inside a cozy autumn secondhand bookshop, delicate crisp 2D linework and rich warm-amber vs cool-slate painterly rendering. Seated relaxed on a wooden chair leaning slightly toward a sunlit table in an unposed reading moment, one elbow resting by the edge while the other slender hand hovers mid-motion over an open hardcover book, glancing sideways toward the viewer with a gentle quiet half-suppressed smile. Softly blurred foreground accents include a white porcelain teacup on a saucer at lower left, a rustic clay vase holding a slender crimson blossom stem, and out-of-focus vintage hardcover book spines; warm late-afternoon sunlight slants through lace half-curtains casting dappled foliage shadows and floating golden dust motes across tall wooden bookshelves.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_88",
+      "title": "温室棱光 · 铁艺树影近景",
+      "category": "梦幻通透与星光",
+      "summary": "28mm极近视角玻璃温室晨光 + 锈蚀铁艺窗格斜切前景 + 举起微光玻璃片遮阳空气感",
+      "tags": [
+        "玻璃温室",
+        "光束遮阳",
+        "前景框景",
+        "清冷通透"
+      ],
+      "thumb": "sg_88.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized cream-oatmeal chunky knit cardigan over pale lilac cotton tee",
+      "scene_pose_block": "horizontal 16:9 intimate chest-up narrative close-up shot with a 28mm lens very close to the face inside a sunlit vintage glass greenhouse, crisp delicate 2D anime linework and cool luminous white-green morning lighting. Leaning forward slightly with one hand raised mid-turn holding a tiny translucent prism shard a hand's width from the cheek so a bright beam of sunlight catches its edge, while the other hand lifts halfway near the brow gently shielding the eyes against the glare; serene focused half-narrowed gaze with a pinpoint white catchlight. Rusted thin iron greenhouse glazing ribs and climbing vine shadows cut striking diagonal lines across the blurred foreground as one bright morning wedge of light slices across the face carrying suspended sunlit dust motes and drifting pale petals, muted sage glass and cream tones with quiet solitary stillness.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized cream-oatmeal chunky knit cardigan over pale lilac cotton tee, horizontal 16:9 intimate chest-up narrative close-up shot with a 28mm lens very close to the face inside a sunlit vintage glass greenhouse, crisp delicate 2D anime linework and cool luminous white-green morning lighting. Leaning forward slightly with one hand raised mid-turn holding a tiny translucent prism shard a hand's width from the cheek so a bright beam of sunlight catches its edge, while the other hand lifts halfway near the brow gently shielding the eyes against the glare; serene focused half-narrowed gaze with a pinpoint white catchlight. Rusted thin iron greenhouse glazing ribs and climbing vine shadows cut striking diagonal lines across the blurred foreground as one bright morning wedge of light slices across the face carrying suspended sunlit dust motes and drifting pale petals, muted sage glass and cream tones with quiet solitary stillness.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_89",
+      "title": "天桥顶视 · 斑马线飞纸广角",
+      "category": "广角鱼眼与破壁",
+      "summary": "纯90度高空垂直俯拍十字路口 + 斜切雨后白斑马线大片留白 + 狂风卷起飞散纸页",
+      "tags": [
+        "纯顶俯拍",
+        "斑马线构图",
+        "大片留白",
+        "都市张力"
+      ],
+      "thumb": "sg_89.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized slate-blue wool duffel coat, charcoal pleated skirt and white canvas sneakers",
+      "scene_pose_block": "horizontal 16:9 widescreen 35mm cinematic shot looking straight down from high above a pedestrian overpass in a true bird's-eye vertical top-down angle, crisp graphic 2D anime linework and luminous polished rendering with bold geometric contrast. The figure is placed cleanly in the left third of the frame with chin lifted gazing straight up into the overhead lens while a wide expanse of deserted rain-slicked dark asphalt fills the right two-thirds as dramatic negative space; clutching a worn leather folder with one arm while the other hand pinches the corner of a loose wind-whipped paper sheet lifting upward. Far below, broad crisp white crosswalk stripes slash diagonally across the entire wet street mirroring coral-and-slate dusk sky, hard low sunset light stretching a long distorted shadow across the stripes as stray loose pages skitter past in the wind.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized slate-blue wool duffel coat, charcoal pleated skirt and white canvas sneakers, horizontal 16:9 widescreen 35mm cinematic shot looking straight down from high above a pedestrian overpass in a true bird's-eye vertical top-down angle, crisp graphic 2D anime linework and luminous polished rendering with bold geometric contrast. The figure is placed cleanly in the left third of the frame with chin lifted gazing straight up into the overhead lens while a wide expanse of deserted rain-slicked dark asphalt fills the right two-thirds as dramatic negative space; clutching a worn leather folder with one arm while the other hand pinches the corner of a loose wind-whipped paper sheet lifting upward. Far below, broad crisp white crosswalk stripes slash diagonally across the entire wet street mirroring coral-and-slate dusk sky, hard low sunset light stretching a long distorted shadow across the stripes as stray loose pages skitter past in the wind.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_90",
+      "title": "极限贴镜 · 14mm伸手递钥",
+      "category": "广角鱼眼与破壁",
+      "summary": "14mm超广角桶形畸变贴脸透视 + 前伸手掌与黄铜钥匙虚化压迫前景 + 锐利斜射百叶光柱",
+      "tags": [
+        "14mm鱼眼",
+        "伸手贴镜",
+        "极端透视",
+        "硬光切割"
+      ],
+      "thumb": "sg_90.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized slate-blue wool duffel coat over cream ribbed turtleneck",
+      "scene_pose_block": "horizontal 16:9 widescreen ultra-wide 14mm fisheye lens extreme close-up placed an arm's length from the face at eye level, dramatic barrel distortion pushing head and shoulders toward the left of frame while razor-sharp focus locks cleanly onto clear unobstructed eyes, crisp delicate 2D anime linework and luminous high-micro-contrast rendering. One arm thrusts straight forward toward the camera lens so the open palm and a small vintage dented brass key loom huge and softly out of focus in the near foreground while the face recedes into exaggerated depth, looking intently straight past the outstretched hand with calm resolute gaze. Behind, cool architectural concrete and a sleek steel railing slice a sharp diagonal across the frame as hard noon sunlight pours in as crisp parallel slats of light and shadow cutting across wind-whipped hair strands and glittering floating dust motes.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized slate-blue wool duffel coat over cream ribbed turtleneck, horizontal 16:9 widescreen ultra-wide 14mm fisheye lens extreme close-up placed an arm's length from the face at eye level, dramatic barrel distortion pushing head and shoulders toward the left of frame while razor-sharp focus locks cleanly onto clear unobstructed eyes, crisp delicate 2D anime linework and luminous high-micro-contrast rendering. One arm thrusts straight forward toward the camera lens so the open palm and a small vintage dented brass key loom huge and softly out of focus in the near foreground while the face recedes into exaggerated depth, looking intently straight past the outstretched hand with calm resolute gaze. Behind, cool architectural concrete and a sleek steel railing slice a sharp diagonal across the frame as hard noon sunlight pours in as crisp parallel slats of light and shadow cutting across wind-whipped hair strands and glittering floating dust motes.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_91",
+      "title": "天台仰望 · 垂直俯拍斜阳",
+      "category": "广角鱼眼与破壁",
+      "summary": "20mm超广角垂直俯拍玻璃天台 + 右三分构图与长斜光带 + 仰头张掌放飞飘散花瓣",
+      "tags": [
+        "高机位俯拍",
+        "斜阳长带",
+        "玻璃天台",
+        "诗意广角"
+      ],
+      "thumb": "sg_91.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in cream-oatmeal chunky knit cardigan over pale tee and slate-grey pleated skirt",
+      "scene_pose_block": "horizontal 16:9 widescreen crisp extreme high-angle vertical overhead wide shot looking straight down through an open iron-and-glass conservatory roof with a 20mm wide lens, placing the full figure cleanly in the right third of the frame while tiled floor and geometric roof shadows spread across the left as quiet negative space. Seen from directly above, head tipped back and chin lifted toward the open sky, one open hand raised at chest height with upturned palm relaxing as a pale petal slips free into the breeze, calm serene quiet expression following the drifting petal upward. Beneath spreads weathered mosaic tile and creeping wildflower clusters while thin iron glazing bars cast crisp geometric lines; one dramatic diagonal shaft of late-afternoon amber sunlight streams down through the open roof carrying swarms of glowing dust and petals against cool slate-teal shade.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in cream-oatmeal chunky knit cardigan over pale tee and slate-grey pleated skirt, horizontal 16:9 widescreen crisp extreme high-angle vertical overhead wide shot looking straight down through an open iron-and-glass conservatory roof with a 20mm wide lens, placing the full figure cleanly in the right third of the frame while tiled floor and geometric roof shadows spread across the left as quiet negative space. Seen from directly above, head tipped back and chin lifted toward the open sky, one open hand raised at chest height with upturned palm relaxing as a pale petal slips free into the breeze, calm serene quiet expression following the drifting petal upward. Beneath spreads weathered mosaic tile and creeping wildflower clusters while thin iron glazing bars cast crisp geometric lines; one dramatic diagonal shaft of late-afternoon amber sunlight streams down through the open roof carrying swarms of glowing dust and petals against cool slate-teal shade.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_92",
+      "title": "纯白雪原 · 极简顶拍蓝影",
+      "category": "梦幻通透与星光",
+      "summary": "超高调极简纯白大片留白 + 左下三分高机位俯拍 + 正午硬光拖出清冷淡蓝长影",
+      "tags": [
+        "极简留白",
+        "纯白高调",
+        "清冷蓝影",
+        "高机位俯拍"
+      ],
+      "thumb": "sg_92.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized ivory duffle coat with crimson toggles and slate-grey pleated skirt",
+      "scene_pose_block": "horizontal 16:9 widescreen ultra-high-key minimalist high-angle overhead shot placing the figure small in the lower-left third while a vast blank sunlit ivory-white expanse fills the right two-thirds as serene breath-taking negative space, crisp delicate 2D anime linework and airy translucent luminous rendering. Gently pinching a delicate thin crimson thread that rises straight upward out of frame, head tipped slightly up with clear unfocused serene gaze, cool porcelain skin and quiet hushed stillness. Crisp hard noon daylight presses a clean pale cool-blue shadow diagonally across the bright blank snow-white floor, with one or two faint shimmering dust motes drifting in an ultra-clean minimal cool palette.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized ivory duffle coat with crimson toggles and slate-grey pleated skirt, horizontal 16:9 widescreen ultra-high-key minimalist high-angle overhead shot placing the figure small in the lower-left third while a vast blank sunlit ivory-white expanse fills the right two-thirds as serene breath-taking negative space, crisp delicate 2D anime linework and airy translucent luminous rendering. Gently pinching a delicate thin crimson thread that rises straight upward out of frame, head tipped slightly up with clear unfocused serene gaze, cool porcelain skin and quiet hushed stillness. Crisp hard noon daylight presses a clean pale cool-blue shadow diagonally across the bright blank snow-white floor, with one or two faint shimmering dust motes drifting in an ultra-clean minimal cool palette.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_93",
+      "title": "素白窗光 · 指尖停蝶特写",
+      "category": "梦幻通透与星光",
+      "summary": "极简素白墙壁侧射硬窗光 + 指尖轻停浅色微光蝴蝶 + 利落剪影阴影与空气感特写",
+      "tags": [
+        "素白高调",
+        "指尖停蝶",
+        "硬窗光影",
+        "极简特写"
+      ],
+      "thumb": "sg_93.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized ivory duffle coat with dark crimson toggles",
+      "scene_pose_block": "horizontal 16:9 widescreen chest-up minimalist close-up portrait against a bare sunlit ivory-white wall, crisp delicate 2D anime linework and high-key airy cool desaturated rendering. Raising one slender hand gently into the frame with a single delicate pale luminous butterfly perched lightly atop the extended fingertip, wrist held completely still in hushed wonder; serene glassy gaze looking gently past the butterfly with softly parted lips and faint cool calm expression. Hard raking daylight from a tall window on the left carves bright porcelain highlights along hair strands and coat shoulders while casting a crisp graphic shadow of the raised hand and butterfly across the vast empty bright white wall behind, airless poetic hush.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized ivory duffle coat with dark crimson toggles, horizontal 16:9 widescreen chest-up minimalist close-up portrait against a bare sunlit ivory-white wall, crisp delicate 2D anime linework and high-key airy cool desaturated rendering. Raising one slender hand gently into the frame with a single delicate pale luminous butterfly perched lightly atop the extended fingertip, wrist held completely still in hushed wonder; serene glassy gaze looking gently past the butterfly with softly parted lips and faint cool calm expression. Hard raking daylight from a tall window on the left carves bright porcelain highlights along hair strands and coat shoulders while casting a crisp graphic shadow of the raised hand and butterfly across the vast empty bright white wall behind, airless poetic hush.",
+      "is_builtin": true
+    },
+    {
+      "id": "sg_94",
+      "title": "雨夜窗台 · 暖灯玻璃双像",
+      "category": "电影光影与胶片",
+      "summary": "肩后视角凝望超大拱形雨窗 + 玻璃水珠倒映柔和侧颜双像 + 室内暖橘台灯与冷蓝街雨",
+      "tags": [
+        "雨窗倒影",
+        "暖冷双像",
+        "复古磁带",
+        "电影叙事"
+      ],
+      "thumb": "sg_94.webp",
+      "base_model": "krea2",
+      "default_aspect": "16:9",
+      "loras": [
+        {
+          "filename": "su_v2_c1-st6000.safetensors",
+          "strength": 0.73
+        },
+        {
+          "filename": "Krea 2_Anime_Style V4.safetensors",
+          "strength": 0.45
+        },
+        {
+          "filename": "Niji_Aesthetic_krea2_krea2_3378721_epoch_15.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "96y0ttea-krea-2-base-epoch-10.safetensors",
+          "strength": 0.35
+        },
+        {
+          "filename": "Krea2Rella_c1-st8000.safetensors",
+          "strength": 0.3
+        },
+        {
+          "filename": "Lmnscnt_ILustEnhancer_v1.safetensors",
+          "strength": 0.15
+        }
+      ],
+      "triggers": [],
+      "triggers_prefix": "",
+      "original_character": "1girl, solo, wavy grey-sage-haired girl in oversized oatmeal-grey wool coat over pale lilac knit vest",
+      "scene_pose_block": "horizontal 16:9 widescreen cinematic over-the-shoulder 28mm composition placing the figure in the left third while a tall arched rain-streaked window glass fills the right two-thirds as luminous atmospheric negative space, crisp delicate 2D anime linework and rich warm-vs-cool filmic bloom. Standing close to the tall wet window with shoulder turned, resting one palm flat against the rain-beaded glass while the other hand pauses beside a scuffed vintage portable cassette player on the sill; a soft poignant twin reflection of her quiet face appears inside the rain-beaded glass pane looking down toward the blurred night street. In the softly blurred foreground sit a chipped enamel mug and a tiny stack of cassettes on the wooden sill; outside, dusk city rain dissolves into amber and slate-blue bokeh while a single warm tungsten desk lamp inside rim-lights hair curves against the dim bookshop interior.",
+      "original_prompt": "1girl, solo, wavy grey-sage-haired girl in oversized oatmeal-grey wool coat over pale lilac knit vest, horizontal 16:9 widescreen cinematic over-the-shoulder 28mm composition placing the figure in the left third while a tall arched rain-streaked window glass fills the right two-thirds as luminous atmospheric negative space, crisp delicate 2D anime linework and rich warm-vs-cool filmic bloom. Standing close to the tall wet window with shoulder turned, resting one palm flat against the rain-beaded glass while the other hand pauses beside a scuffed vintage portable cassette player on the sill; a soft poignant twin reflection of her quiet face appears inside the rain-beaded glass pane looking down toward the blurred night street. In the softly blurred foreground sit a chipped enamel mug and a tiny stack of cassettes on the wooden sill; outside, dusk city rain dissolves into amber and slate-blue bokeh while a single warm tungsten desk lamp inside rim-lights hair curves against the dim bookshop interior.",
+      "is_builtin": true
     }
-  ]
+  ],
+  "count": 94,
+  "version": "1.5.2"
 }

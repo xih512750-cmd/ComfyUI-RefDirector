@@ -2,7 +2,7 @@
 Built-in & User-Collected Visual Style Gallery Engine for ComfyUI-RefDirector (v1.7.0).
 
 Features:
-- 0-API, 0-Token, 0-VRAM offline cold-start visual gallery (72 curated Krea 2 style cards)
+- 0-API, 0-Token, 0-VRAM offline cold-start visual gallery (94 curated Krea 2 style cards)
 - Live local LoRA installation detection across ComfyUI's models/loras/ (portable basename match)
 - One-click user collection ("⭐ 收藏我的本地图到走廊"): parses ComfyUI PNG metadata
   (Krea2MultiLoraLoader / Power Lora Loader / LoraLoader / CLIPTextEncode / EmptyLatentImage)
@@ -144,7 +144,7 @@ def _annotate_card_for_ui(card: Dict[str, Any], installed_lookup: Dict[str, str]
     scope = "user" if str(out.get("scope") or "") == "user" else "builtin"
     out["scope"] = scope
     thumb = str(out.get("thumb") or "").strip()
-    out["thumb_url"] = f"/refstyle/gallery/thumb/{scope}/{thumb}" if thumb else ""
+    out["thumb_url"] = f"/refdirector/gallery/thumb/{scope}/{thumb}" if thumb else ""
 
     enriched_loras: List[Dict[str, Any]] = []
     installed_cnt = 0

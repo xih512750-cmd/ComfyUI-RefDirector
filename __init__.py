@@ -1,8 +1,8 @@
 """
-ComfyUI-RefDirector (v1.0.0) — High-Floor Visual Director & 72-Style Corridor Workbench.
+ComfyUI-RefDirector (v1.5.3) — High-Floor Visual Director & 94-Style Corridor Workbench.
 
 Companion plugin to ComfyUI-RefStyleLoRA (zero hard dependency; auto-shares API Key if both installed):
-  - 72-Card Fullscreen Visual Style Corridor (0-API offline start, weapon-clean char swap, gacha/batch queue)
+  - 94-Card Fullscreen Visual Style Corridor (0-API offline start, weapon-clean char swap, gacha/batch queue)
   - 136 Dual-Tier Built-In Characters + External JSON/CSV Library Bridge
   - 12-Theme Unlimited Outfit Gacha (AI unlimited + offline combinatorial) + 45 Curated Presets
   - Visual Director 4-Step Architect (1:1 Replicate / Break-Anchor Anti-OOC Divergence · 5-Part Micro-Expression ·
@@ -12,7 +12,7 @@ Companion plugin to ComfyUI-RefStyleLoRA (zero hard dependency; auto-shares API 
 
 from .rd_routes import register_routes
 
-__version__ = "1.5.1"
+__version__ = "1.5.3"
 __author__ = "抖音 · 歳歳念知音"
 __copyright__ = "仅供学习交流，转载请注明出处"
 __provenance_sig__ = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="

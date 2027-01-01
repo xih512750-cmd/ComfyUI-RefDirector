@@ -1,5 +1,5 @@
 /**
- * ComfyUI-RefDirector — Cinema Studio Guided 4-Step Visual Director Workbench (v1.5.0)
+ * ComfyUI-RefDirector — Cinema Studio Guided 4-Step Visual Director Workbench (v1.5.3)
  *
  * Online-First 4-Step Guided Flow (Primary Stage):
  *   Step 1: Auto-sync canvas LoRA loader with thumbnails & micro weight bars -> confirm Style Base LoRAs
@@ -10,7 +10,7 @@
  *           3-Block Color Prompt Viewer + 1-Click Write & Queue + Post-Gen 1-Sentence Surgical Refine
  *
  * Bottom Single Collapsible Box:
- *   Offline Floor Toolbox (0-API · 72 Gallery + 136 Built-in Characters + Offline Outfits)
+ *   Offline Floor Toolbox (0-API · 94 Gallery + 136 Built-in Characters + Offline Outfits)
  */
 
 import { app } from "../../../scripts/app.js";
@@ -111,7 +111,7 @@ function renderRefDirectorPanel(container) {
   root.dataset.rdSig = _RD_PROVENANCE_ID;
   root.tabIndex = 0;
 
-  const FRONTEND_VERSION = "1.5.1";
+  const FRONTEND_VERSION = "1.5.3";
   const state = {
     statusData: null,
     cachedConfig: null,
@@ -612,16 +612,16 @@ function renderRefDirectorPanel(container) {
     <!-- BOTTOM COLLAPSED BOX: OFFLINE FLOOR TOOLBOX                  -->
     <!-- ============================================================ -->
     <details class="rd-details rd-offline-box" data-role="offline-toolbox">
-      <summary style="color:#94a3b8; font-size:11px;">📦 离线保底工具箱（免 API · 72 画廊 / 136 内置角色 / 固定换装 · 备注：发散有限）</summary>
+      <summary style="color:#94a3b8; font-size:11px;">📦 离线保底工具箱（免 API · 94 画廊 / 136 内置角色 / 固定换装 · 备注：发散有限）</summary>
       <div style="display:flex; flex-direction:column; gap:9px; margin-top:8px;">
         <div style="font-size:10.5px; color:#94a3b8; background:rgba(8,11,19,0.72); border:1px solid var(--rd-hairline); border-radius:6px; padding:5px 7px; line-height:1.4;">
-          ℹ️ <b>离线版本说明</b>：未接 API 时可用这里保底出图（72 套画廊 + 136 个内置角色 + 离线穿搭），受限于固定词库<b>创意上限较低</b>；高上限原创大片请使用上方在线导演台。
+          ℹ️ <b>离线版本说明</b>：未接 API 时可用这里保底出图（94 套画廊 + 136 个内置角色 + 离线穿搭），受限于固定词库<b>创意上限较低</b>；高上限原创大片请使用上方在线导演台。
         </div>
 
         <div style="display:flex; flex-direction:column; gap:5px; padding-bottom:7px; border-bottom:1px solid var(--rd-hairline);">
-          <div style="font-size:11.5px; font-weight:700; color:#7dd3fc;">🏛️ 离线 72 套风格画廊（0 API 直接套用）</div>
+          <div style="font-size:11.5px; font-weight:700; color:#7dd3fc;">🏛️ 离线 94 套风格画廊（0 API 直接套用）</div>
           <div class="rd-btn-row" style="gap:5px;">
-            <button type="button" class="rd-btn rd-btn-sm" style="flex:1; border-color:rgba(56,189,248,0.4); color:#bae6fd;" data-act="open-gallery" data-role="gallery-btn">🏛️ 打开 72 套大屏画廊</button>
+            <button type="button" class="rd-btn rd-btn-sm" style="flex:1; border-color:rgba(56,189,248,0.4); color:#bae6fd;" data-act="open-gallery" data-role="gallery-btn">🏛️ 打开 94 套大屏画廊</button>
             <button type="button" class="rd-btn rd-btn-sm" style="border-color:rgba(52,211,153,0.4); color:#a7f3d0;" data-act="open-gallery-chars">🎭 大屏挑内置角色</button>
           </div>
         </div>
