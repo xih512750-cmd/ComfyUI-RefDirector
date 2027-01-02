@@ -17,7 +17,7 @@
 [![License: PolyForm Strict 1.0.0](https://img.shields.io/badge/License-PolyForm%20Strict%201.0.0-red.svg)](LICENSE)
 [![Zero VRAM](https://img.shields.io/badge/VRAM-0%20VRAM%20%7C%20requests%20only-brightgreen)]()
 
-## ✨ 核心能力（v1.5.3 — 94 套画廊同 LoRA 配方可折叠合并 · 四维正交广谱发散矩阵 · 3 组跨界分镜 · ⚡ 妄想破局 · 一键自动更新）
+## ✨ 核心能力（v1.6.0 — 全栈 4 层单向解耦 · 数据 JSON 外置 · 94 套画廊折叠合并 · 四维广谱发散 · 3 组分镜 · ⚡ 妄想破局）
 1. **🎬 在线 AI 四步发散工作台（暗夜电影工作台 · 一步步低门槛引导）**：
    - **① 画风底子（全主流 LoRA 加载器兼容 + 缩略图与内嵌权重条）**：自动同步当前 ComfyUI 画布及子图内所有已启用的 LoRA（支持 `LoraManager`、`Power Lora Loader (rgthree)`、`Krea2MultiLoraLoader`、链式原生 `LoraLoader`、`CR LoRA Stack`），自带本地封面缩略图与轻量滑块微调；
    - **② 角色锁外貌 + 🪪 角色外貌档案本**：自动识别画布/本机角色 LoRA，首次生成自动 4 级抓预览图锁死真实发色、发型、刘海、瞳色、发饰与身高年龄并永久存档（仓外 `char_profiles/`），顶部 **「🪪 档案本」** 一键复用与管理；
@@ -37,7 +37,7 @@ git clone https://github.com/xih512750-cmd/ComfyUI-RefDirector.git
 cd ComfyUI-RefDirector
 pip install -r requirements.txt
 ```
-> 或直接下载 Release 附件 **`ComfyUI-RefDirector-v1.5.3.zip`** 解压到 `ComfyUI/custom_nodes/ComfyUI-RefDirector/`，**彻底重启 ComfyUI** 并按 `Ctrl + Shift + R` 强刷浏览器，左侧栏即出现 **「🎬 视觉导演」**。（v1.4.0 及以上老用户可直接在插件顶部横幅点击 **「⬇️ 一键更新」** 自动升级！）
+> 或直接下载 Release 附件 **`ComfyUI-RefDirector-v1.6.0.zip`** 解压到 `ComfyUI/custom_nodes/ComfyUI-RefDirector/`，**彻底重启 ComfyUI** 并按 `Ctrl + Shift + R` 强刷浏览器，左侧栏即出现 **「🎬 视觉导演」**。（v1.4.0 及以上老用户可直接在插件顶部横幅点击 **「⬇️ 一键更新」** 自动升级！）
 
 📋 完整更新日志见：[CHANGELOG.md](CHANGELOG.md) ｜ 🔒 密钥仅保存在插件仓外 `ComfyUI/user/default/ComfyUI-RefDirector/secrets.json`（已装 `ComfyUI-RefStyleLoRA` 时自动共享密钥）。
 

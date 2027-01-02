@@ -1,0 +1,2402 @@
+{
+  "fidelity_labels_zh": {
+    "high": "高度还原",
+    "medium": "中度还原"
+  },
+  "major_groups": {
+    "VOCALOID": "VOCALOID",
+    "Vsinger": "VOCALOID",
+    "原神": "原神",
+    "崩坏：星穹铁道": "崩坏：星穹铁道",
+    "鸣潮": "鸣潮",
+    "绝区零": "绝区零",
+    "明日方舟": "明日方舟",
+    "蔚蓝档案": "蔚蓝档案",
+    "Fate": "Fate"
+  },
+  "characters": [
+    {
+      "id": "hatsune_miku",
+      "name_zh": "初音未来",
+      "name_en": "Hatsune Miku",
+      "franchise_zh": "VOCALOID",
+      "franchise_en": "Vocaloid",
+      "danbooru_tag": "hatsune miku",
+      "aliases": [
+        "miku",
+        "初音",
+        "葱娘",
+        "chuyin"
+      ],
+      "identity_anchor": "Hatsune Miku from Vocaloid, iconic extremely long vibrant turquoise-teal twin tails held by black-and-magenta square ribbon hairclips, straight blunt teal bangs, bright teal-aqua anime eyes",
+      "canonical_outfit": "sleeveless silver-grey collared vest with teal trim, matching long turquoise necktie, detached black forearm sleeves with glowing cyan equalizer panels, pleated black-and-teal miniskirt and thigh-high boots",
+      "hair_eye_lock": "vibrant turquoise-teal twin tails and bright aqua eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "kagamine_rin",
+      "name_zh": "镜音铃",
+      "name_en": "Kagamine Rin",
+      "franchise_zh": "VOCALOID",
+      "franchise_en": "Vocaloid",
+      "danbooru_tag": "kagamine rin",
+      "aliases": [
+        "rin",
+        "镜音双子",
+        "jingyinling"
+      ],
+      "identity_anchor": "Kagamine Rin from Vocaloid, short golden-blonde bob haircut with four white hairpins on the left bang, oversized crisp white ribbon bow headband on top of her head, bright sky-blue eyes",
+      "canonical_outfit": "sleeveless white sailor-collar top with yellow ribbon tie and black shoulder straps, black shorts with yellow belt accents, detached black sleeves and leg warmers",
+      "hair_eye_lock": "golden-blonde short bob, large white bow headband, sky-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "megurine_luka",
+      "name_zh": "巡音流歌",
+      "name_en": "Megurine Luka",
+      "franchise_zh": "VOCALOID",
+      "franchise_en": "Vocaloid",
+      "danbooru_tag": "megurine luka",
+      "aliases": [
+        "luka",
+        "巡音",
+        "xunyin"
+      ],
+      "identity_anchor": "Megurine Luka from Vocaloid, long flowing pastel sakura-pink hair with subtle waves and layered bangs framing her cheeks, calm mature blue-aqua eyes, small gold earpiece",
+      "canonical_outfit": "black sleeveless halter-neck gown with gold trim, thigh-high side slit revealing detached black thigh-high stockings and sleek metallic accents",
+      "hair_eye_lock": "long pastel pink hair and calm blue-aqua eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "luo_tianyi",
+      "name_zh": "洛天依",
+      "name_en": "Luo Tianyi",
+      "franchise_zh": "Vsinger",
+      "franchise_en": "Vsinger",
+      "danbooru_tag": "luo tianyi",
+      "aliases": [
+        "tianyi",
+        "天依",
+        "luotianyi"
+      ],
+      "identity_anchor": "Luo Tianyi from Vsinger, ash-grey medium-long hair tied in twin low bun loops decorated with delicate blue-and-gold Chinese knot ornaments, bright emerald-green eyes",
+      "canonical_outfit": "white-and-sky-blue modern Chinese-style cropped jacket with bell sleeves, pleated navy-blue miniskirt with jade pendant, white thigh-high socks",
+      "hair_eye_lock": "ash-grey hair with twin side buns and bright emerald-green eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "furina",
+      "name_zh": "芙宁娜",
+      "name_en": "Furina",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "furina (genshin impact)",
+      "aliases": [
+        "focalors",
+        "水神",
+        "芙芙",
+        "funingna"
+      ],
+      "identity_anchor": "Furina from Genshin Impact, shoulder-length snowy-white hair with pale-blue inner streaks and twin long wispy back ribbons, small tilted navy-and-gold top hat with blue gemstone crest, unmistakable heterochromatic droplet-pupil eyes (deep sapphire blue and light ice blue)",
+      "canonical_outfit": "aristocratic royal-blue and white theatrical tailcoat vest with ruffled white jabot cravat, gold trim, dark blue shorts, white fingerless gloves, mismatched knee socks and heeled brogues",
+      "hair_eye_lock": "white-and-pale-blue hair, tilted mini top hat, heterochromatic blue droplet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "raiden_shogun",
+      "name_zh": "雷电将军",
+      "name_en": "Raiden Shogun",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "raiden shogun",
+      "aliases": [
+        "raiden ei",
+        "巴尔泽布",
+        "影",
+        "雷神",
+        "leidian"
+      ],
+      "identity_anchor": "Raiden Shogun (Raiden Ei) from Genshin Impact, regal long deep-violet hair tied in a thick braided low ponytail down her back, ornate golden fan-and-flower hairpin on the right side, sharp glowing violet eyes with a beauty mark beneath her right eye",
+      "canonical_outfit": "layered lavender, magenta, and deep-purple stylized kimono robe with short pleated front skirt, crimson waist obi sash with electro tassel, black thigh-high stockings and heeled sandals",
+      "hair_eye_lock": "long braided deep-violet hair, golden floral hairpin, violet eyes with under-eye mole",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "hu_tao",
+      "name_zh": "胡桃",
+      "name_en": "Hu Tao",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "hu tao (genshin impact)",
+      "aliases": [
+        "hutao",
+        "堂主",
+        "往生堂"
+      ],
+      "identity_anchor": "Hu Tao from Genshin Impact, long dark-brown hair fading to crimson at the tips styled in twin tails, dark brown trilby-style funeral director hat adorned with red plum blossoms and a talisman crest, vivid crimson eyes with distinctive four-petal white plum-blossom pupils",
+      "canonical_outfit": "long dark-brown Mandarin-collar coat with red lining, gold brocade trim and long split coattails, black shorts, crimson rings, white socks and dark loafers",
+      "hair_eye_lock": "dark-brown twin tails, plum-blossom hat, crimson flower-pupil eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "ganyu",
+      "name_zh": "甘雨",
+      "name_en": "Ganyu",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "ganyu (genshin impact)",
+      "aliases": [
+        "椰羊",
+        "ganyu"
+      ],
+      "identity_anchor": "Ganyu from Genshin Impact, long periwinkle-blue hair gathered loosely at the nape, curved black-and-red qilin horns curving backward from her crown, gentle lavender-to-gold gradient eyes",
+      "canonical_outfit": "sleek black full-body bodysuit under a white-and-ice-blue draped apron bodice with gold neck bell, detached white sleeves with cyan gradient cuffs, dark thigh-high boots",
+      "hair_eye_lock": "periwinkle-blue hair, curved black-and-red qilin horns, violet-gold eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "nahida",
+      "name_zh": "纳西妲",
+      "name_en": "Nahida",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "nahida (genshin impact)",
+      "aliases": [
+        "小草神",
+        "草神",
+        "lesser lord kusanali",
+        "naxida"
+      ],
+      "identity_anchor": "Nahida from Genshin Impact, petite youthful elf-eared girl with snowy-white hair transitioning to pastel-green tips styled in a side ponytail, glowing emerald leaf hairpin, luminous bright green eyes with four-point star-cross pupils",
+      "canonical_outfit": "delicate white-and-emerald layered petal dress resembling a blooming lotus with gold filigree trim, detached ruffled cuffs and golden ankle ornaments",
+      "hair_eye_lock": "white-to-green hair, pointed elf ears, green cross-pupil eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "kamisato_ayaka",
+      "name_zh": "神里绫华",
+      "name_en": "Kamisato Ayaka",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "kamisato ayaka",
+      "aliases": [
+        "ayaka",
+        "绫华",
+        "白鹭公主",
+        "shenlilinghua"
+      ],
+      "identity_anchor": "Kamisato Ayaka from Genshin Impact, pale ice-blue straight hair with blunt hime-cut sidelocks and a high ponytail crowned with a gold-and-navy horned crest ornament, serene pale-violet eyes with a tiny mole under her left eye",
+      "canonical_outfit": "navy, sky-blue, and ivory armored pleated skirt dress with crimson silk cords, metallic breastplate over white under-robe, sakura-patterned detached sleeves",
+      "hair_eye_lock": "pale ice-blue high ponytail with hime-cut bangs and serene pale-violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "keqing",
+      "name_zh": "刻晴",
+      "name_en": "Keqing",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "keqing (genshin impact)",
+      "aliases": [
+        "玉衡星",
+        "keqing"
+      ],
+      "identity_anchor": "Keqing from Genshin Impact, long lilac-lavender hair styled with twin pointed cat-ear-like hair buns on top of her head and twin flowing back tails, sharp amethyst-purple eyes",
+      "canonical_outfit": "layered royal-violet, white, and black Liyue-style dress with ruffled petal skirt, golden feather accents, detached sleeves, sheer dark tights and heeled ankle boots",
+      "hair_eye_lock": "lilac-lavender twin cat-ear hair buns and sharp amethyst eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "yae_miko",
+      "name_zh": "八重神子",
+      "name_en": "Yae Miko",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "yae miko",
+      "aliases": [
+        "神子",
+        "狐狸宫司",
+        "bachongshenzi"
+      ],
+      "identity_anchor": "Yae Miko from Genshin Impact, long flowing sakura-pink hair tied low at the back, drooping pink fox ears adorned with dangling golden shrine earrings, sly elegant purple eyes",
+      "canonical_outfit": "ornate white-and-crimson off-shoulder shrine maiden miko outfit with golden crest ornaments, wide flowing sleeves, pleated red wrap skirt and gold leg accents",
+      "hair_eye_lock": "long sakura-pink hair, drooping pink fox ears with gold earrings, sly violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "yelan",
+      "name_zh": "夜兰",
+      "name_en": "Yelan",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "yelan (genshin impact)",
+      "aliases": [
+        "yelan"
+      ],
+      "identity_anchor": "Yelan from Genshin Impact, sleek asymmetrical dark navy-blue bob haircut with sharp fringe over one eyebrow, cool emerald-teal eyes, tiny mole near her lip",
+      "canonical_outfit": "form-fitting black-and-cobalt blue spy bodysuit with translucent mesh cutouts, draped white fur-trimmed dark jacket resting over her shoulders, turquoise gemstone necklace",
+      "hair_eye_lock": "asymmetrical dark navy-blue bob and cool emerald-teal eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "eula",
+      "name_zh": "优菈",
+      "name_en": "Eula",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "eula (genshin impact)",
+      "aliases": [
+        "浪花骑士",
+        "youla"
+      ],
+      "identity_anchor": "Eula from Genshin Impact, asymmetrical icy-cyan medium bob hair with long front strand and a black-and-silver hairpin on the right side, piercing pale-amber-to-violet gradient eyes",
+      "canonical_outfit": "tailored navy-blue and white aristocratic knight bodysuit with high-collared white cravat, short asymmetrical blue cape over one shoulder, sleek thigh-high boots",
+      "hair_eye_lock": "icy-cyan asymmetrical bob hair and pale amber-violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "shenhe",
+      "name_zh": "申鹤",
+      "name_en": "Shenhe",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "shenhe (genshin impact)",
+      "aliases": [
+        "shenhe"
+      ],
+      "identity_anchor": "Shenhe from Genshin Impact, long silver-white hair transitioning to icy-grey braided loosely down her back with red spirit-binding tassel cords, ethereal pale-gold-and-cyan gradient eyes",
+      "canonical_outfit": "sleek black bodysuit with hip cutouts layered beneath a white-and-turquoise crane-motif cropped tabard, crimson braided ropes and long translucent sleeves",
+      "hair_eye_lock": "long silver-white braided hair with red cords and ethereal pale eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "nilou",
+      "name_zh": "妮露",
+      "name_en": "Nilou",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "nilou (genshin impact)",
+      "aliases": [
+        "nilou"
+      ],
+      "identity_anchor": "Nilou from Genshin Impact, vivid fiery-red long wavy hair framed by a sheer white veil headdress topped with a golden curved horn-shaped crest and blue lotus jewel, warm teal-blue eyes",
+      "canonical_outfit": "Sumeru dancer costume in deep teal, ivory, and gold brocade with flowing translucent silk sleeves, jeweled waist sash and gold anklets",
+      "hair_eye_lock": "vivid red wavy hair, white veil with golden horn crest, teal eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "klee",
+      "name_zh": "可莉",
+      "name_en": "Klee",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "klee (genshin impact)",
+      "aliases": [
+        "火花骑士",
+        "keli"
+      ],
+      "identity_anchor": "Klee from Genshin Impact, petite cheerful elf-eared girl with golden-blonde twin pigtails, crimson newsboy beret topped with a white feather and brown clover emblem, bright ruby-red eyes",
+      "canonical_outfit": "crimson flared coat dress with white fluffy trim, brown leather backpack, white ruffled shorts, cozy brown boots and red scarf",
+      "hair_eye_lock": "golden-blonde pigtails, red feathered beret, elf ears and ruby-red eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "zhongli",
+      "name_zh": "钟离",
+      "name_en": "Zhongli",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "zhongli (genshin impact)",
+      "aliases": [
+        "摩拉克斯",
+        "岩王帝君",
+        "zhongli"
+      ],
+      "identity_anchor": "Zhongli from Genshin Impact, tall composed gentleman with dark-brown hair fading to warm amber-gold tips tied in a long slim rat-tail ponytail, sharp glowing amber-gold eyes with crimson eyeliner",
+      "canonical_outfit": "tailored dark-brown and obsidian-black long aristocratic coat with golden diamond-pattern lapel, white waistcoat, dark gloves and glowing geo crest cufflinks",
+      "hair_eye_lock": "dark-brown-to-amber hair with slim ponytail and sharp amber-gold eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "xiao",
+      "name_zh": "魈",
+      "name_en": "Xiao",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "xiao (genshin impact)",
+      "aliases": [
+        "降魔大圣",
+        "xiao"
+      ],
+      "identity_anchor": "Xiao from Genshin Impact, sharp-featured young man with messy dark-teal-and-black layered hair, small purple diamond mark on his forehead, fierce golden-amber eyes with red eyeliner",
+      "canonical_outfit": "sleeveless white-and-dark-teal adeptus tunic with purple silk shoulder sash, emerald arm tattoo on his right arm, armored black-and-gold left gauntlet and hanging yaksha mask",
+      "hair_eye_lock": "messy dark-teal-black hair, forehead diamond mark, sharp golden eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "wanderer",
+      "name_zh": "流浪者 / 散兵",
+      "name_en": "Wanderer",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "wanderer (genshin impact)",
+      "aliases": [
+        "scaramouche",
+        "散兵",
+        "阿帽",
+        "liulangzhe"
+      ],
+      "identity_anchor": "Wanderer (Scaramouche) from Genshin Impact, indigo-blue jellyfish-cut layered bob hair, large wide-brimmed blue-and-gold Inazuman kasa hat with white hanging tassels, sharp indigo eyes with red eyeliner",
+      "canonical_outfit": "royal-blue, white, and black layered Inazuma-Sumeru travel robes with teal scarf collar, golden lotus chest ornament and dark shorts with leg wraps",
+      "hair_eye_lock": "indigo-blue layered bob, wide blue-gold kasa hat, sharp indigo eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "robin_hsr",
+      "name_zh": "知更鸟",
+      "name_en": "Robin",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "robin (honkai: star rail)",
+      "aliases": [
+        "robin",
+        "zhigengniao"
+      ],
+      "identity_anchor": "Robin from Honkai: Star Rail, long voluminous pastel periwinkle-blue wavy hair, delicate small white feathered Halovian wings sprouting behind both ears, floating golden double-ring halo above her head, sparkling aqua-violet eyes with tiny mole beneath her right eye",
+      "canonical_outfit": "elegant ivory-white and royal-violet idol evening gown with asymmetrical ruffled hem, gold musical-clef filigree, sheer dark gloves and delicate feathered shoulder shawl",
+      "hair_eye_lock": "pastel periwinkle-blue wavy hair, ear wings, golden halo, sparkling aqua-violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "firefly_hsr",
+      "name_zh": "流萤",
+      "name_en": "Firefly",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "firefly (honkai: star rail)",
+      "aliases": [
+        "liuying",
+        "萨姆",
+        "sam"
+      ],
+      "identity_anchor": "Firefly from Honkai: Star Rail, long silky silver-ash hair styled with a sleek black-and-teal ribbon headband and twin pale-green feather hairpins on the left side, gentle luminous cyan-to-sunset-pink gradient eyes",
+      "canonical_outfit": "cream-white cropped jacket with dark teal lapel and green bow tie over a pleated white-and-olive-green belted skirt, sheer black thigh-high stockings and ankle boots",
+      "hair_eye_lock": "long silver-ash hair, black headband with pale-green feathers, cyan-pink gradient eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "kafka_hsr",
+      "name_zh": "卡芙卡",
+      "name_en": "Kafka",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "kafka (honkai: star rail)",
+      "aliases": [
+        "kafuka",
+        "kafka"
+      ],
+      "identity_anchor": "Kafka from Honkai: Star Rail, poised femme-fatale with layered wine-magenta hair, stylish translucent dark-tinted sunglasses perched atop her head, hypnotic dull-violet eyes with faint rings",
+      "canonical_outfit": "crisp white ruffled button-up blouse beneath a dark-plum jacket draped effortlessly over her shoulders, black leather shorts, wine-red gloves and spiderweb-patterned dark tights",
+      "hair_eye_lock": "wine-magenta hair, sunglasses resting on head, hypnotic violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "acheron_hsr",
+      "name_zh": "黄泉",
+      "name_en": "Acheron",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "acheron (honkai: star rail)",
+      "aliases": [
+        "huangquan",
+        "雷电忘川守芽衣"
+      ],
+      "identity_anchor": "Acheron from Honkai: Star Rail, long flowing deep-violet hair with windswept bangs, calm melancholic amethyst eyes with faint pale-lavender flower-like rings, subtle crimson mark near her collarbone",
+      "canonical_outfit": "asymmetrical black-and-deep-purple cropped leather jacket over a sleek dark-violet ribboned halter top, high-slit shorts, single black thigh-high stocking and strapped boots",
+      "hair_eye_lock": "long deep-violet hair and calm amethyst eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "sparkle_hsr",
+      "name_zh": "花火",
+      "name_en": "Sparkle",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "sparkle (honkai: star rail)",
+      "aliases": [
+        "hanabi",
+        "huahuo"
+      ],
+      "identity_anchor": "Sparkle from Honkai: Star Rail, mischievous girl with long dark-brown-black hair in asymmetrical twin tails, white-and-red kitsune fox mask pinned sideways on the right side of her head, vivid magenta-pink eyes with butterfly-shaped pupils",
+      "canonical_outfit": "vibrant crimson-and-black stylized short kimono dress decorated with golden goldfish motifs, knotted red obi bow, black fingerless gloves and red-strapped sandals",
+      "hair_eye_lock": "dark twin tails, sideways red-white fox mask, pink butterfly-pupil eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "silver_wolf_hsr",
+      "name_zh": "银狼",
+      "name_en": "Silver Wolf",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "silver wolf (honkai: star rail)",
+      "aliases": [
+        "yinlang",
+        "silverwolf"
+      ],
+      "identity_anchor": "Silver Wolf from Honkai: Star Rail, petite gamer girl with silver-grey hair gathered in a high voluminous drill-like ponytail, glowing holographic pink visor shades pushed onto her forehead, cool grey-violet eyes",
+      "canonical_outfit": "cropped cyber-punk black-and-purple techwear jacket over a dark cutout bodysuit, asymmetrical shorts with glowing cyan straps and chunky sneaker boots",
+      "hair_eye_lock": "silver-grey high ponytail, glowing visor on forehead, grey-violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "jingliu_hsr",
+      "name_zh": "镜流",
+      "name_en": "Jingliu",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "jingliu (honkai: star rail)",
+      "aliases": [
+        "jingliu"
+      ],
+      "identity_anchor": "Jingliu from Honkai: Star Rail, long cascading snow-white hair fading to pale ice-blue at the tips, sharp piercing crimson-red eyes, cool serene immortal aura",
+      "canonical_outfit": "flowing dark-navy, obsidian, and cyan Xianzhou swordmaster robe with silver crescent-moon filigree, detached sleeves and dark armored boots",
+      "hair_eye_lock": "long snow-white-to-ice-blue hair and piercing crimson-red eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "black_swan_hsr",
+      "name_zh": "黑天鹅",
+      "name_en": "Black Swan",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "black swan (honkai: star rail)",
+      "aliases": [
+        "heitiane",
+        "blackswan"
+      ],
+      "identity_anchor": "Black Swan from Honkai: Star Rail, wavy lavender-lilac long hair framed by a sheer black lace veil headdress pinned with golden sun-and-crescent charms, mysterious glowing lilac eyes",
+      "canonical_outfit": "seductive deep-violet and obsidian-black sheer lace halter dress with gold chain belts, long dark gloves and thigh-high lace stockings",
+      "hair_eye_lock": "wavy lavender hair, black lace veil with gold charms, glowing lilac eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "ruan_mei_hsr",
+      "name_zh": "阮·梅",
+      "name_en": "Ruan Mei",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "ruan mei (honkai: star rail)",
+      "aliases": [
+        "阮梅",
+        "ruanmei"
+      ],
+      "identity_anchor": "Ruan Mei from Honkai: Star Rail, graceful long dark-brown hair with a delicate golden-and-jade plum-blossom hairpin tucked on the side, calm jade-teal eyes",
+      "canonical_outfit": "refined teal, ivory, and black modern cheongsam dress embroidered with golden plum branches, flowing translucent shawl and sleek black gloves",
+      "hair_eye_lock": "long dark-brown hair, jade plum hairpin, calm jade-teal eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "march_7th_hsr",
+      "name_zh": "三月七",
+      "name_en": "March 7th",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "march 7th (honkai: star rail)",
+      "aliases": [
+        "sanyueqi",
+        "小三月"
+      ],
+      "identity_anchor": "March 7th from Honkai: Star Rail, cheerful girl with bouncy pastel sakura-pink bob hair and a tiny blue-and-pink hairpin, sparkling dual-tone cyan-to-pink gradient eyes",
+      "canonical_outfit": "white-and-sky-blue asymmetrical trailblazer blouse with gold trim, pleated navy skirt with hanging vintage camera strap, mismatched socks and boots",
+      "hair_eye_lock": "pastel pink bob hair and sparkling cyan-to-pink gradient eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "bronya_hsr",
+      "name_zh": "布洛妮娅",
+      "name_en": "Bronya",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "bronya (honkai: star rail)",
+      "aliases": [
+        "buluoniya",
+        "大鸭鸭"
+      ],
+      "identity_anchor": "Bronya Rand from Honkai: Star Rail, long silver-grey hair styled in elegant twin spiraling drill curls at the ends, composed steel-grey eyes",
+      "canonical_outfit": "regal white-and-navy Belobog Supreme Guardian uniform dress with gold epaulets, royal blue capelet, pleated white skirt and dark thigh-high boots",
+      "hair_eye_lock": "silver-grey hair with twin drill curls and steel-grey eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "fu_xuan_hsr",
+      "name_zh": "符玄",
+      "name_en": "Fu Xuan",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "fu xuan (honkai: star rail)",
+      "aliases": [
+        "fuxuan",
+        "太卜"
+      ],
+      "identity_anchor": "Fu Xuan from Honkai: Star Rail, petite dignified diviner with long pastel-pink hair tied in twin braided side loops with golden ornaments, glowing golden omniscia eye-crest gem centered on her forehead, vivid golden-amber eyes",
+      "canonical_outfit": "white, magenta, and gold Xianzhou diviner dress with scalloped collar, sheer white tights patterned with celestial lines and delicate golden anklets",
+      "hair_eye_lock": "long pastel-pink hair, glowing forehead gem, golden-amber eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "jinhsi_wuwa",
+      "name_zh": "今汐",
+      "name_en": "Jinhsi",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "jinhsi (wuthering waves)",
+      "aliases": [
+        "jinxi",
+        "今州令尹"
+      ],
+      "identity_anchor": "Jinhsi from Wuthering Waves, long flowing snowy-white hair with soft cyan-tinted inner highlights and delicate crystalline hair ornaments, clear pale-gold-to-cyan eyes",
+      "canonical_outfit": "graceful ivory-white, pale-celadon, and obsidian silk cheongsam-inspired gown adorned with silver-blue dragon-scale filigree, sheer flowing sleeves and white heels",
+      "hair_eye_lock": "long snowy-white hair with pale cyan sheen and pale gold-cyan eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "changli_wuwa",
+      "name_zh": "长离",
+      "name_en": "Changli",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "changli (wuthering waves)",
+      "aliases": [
+        "changli"
+      ],
+      "identity_anchor": "Changli from Wuthering Waves, long lustrous silver-pink hair transitioning to warm vermilion-crimson at the ends with a golden phoenix-feather hairpin, alluring glowing amber-gold eyes",
+      "canonical_outfit": "layered ivory-white and fiery crimson phoenix-motif silk robe with gold embroidery, draped translucent sash, open-back cut and elegant crimson heels",
+      "hair_eye_lock": "silver-pink hair fading to crimson ends, golden phoenix hairpin, amber-gold eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "shorekeeper_wuwa",
+      "name_zh": "守岸人",
+      "name_en": "Shorekeeper",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "shorekeeper (wuthering waves)",
+      "aliases": [
+        "shouanren",
+        "the shorekeeper"
+      ],
+      "identity_anchor": "Shorekeeper from Wuthering Waves, serene ethereal woman with long pale glacier-blue hair fading into translucent crystalline tips, delicate glowing blue butterfly-crystal hairpiece, luminous starlight-aqua eyes",
+      "canonical_outfit": "flowing iridescent white-and-midnight-blue starry chiffon veil dress draped gracefully over her shoulders with crystalline butterfly motifs and dark sheer stockings",
+      "hair_eye_lock": "pale glacier-blue long hair, glowing blue butterfly hairpiece, starlight-aqua eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "camellya_wuwa",
+      "name_zh": "椿",
+      "name_en": "Camellya",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "camellya (wuthering waves)",
+      "aliases": [
+        "chun",
+        "山茶花"
+      ],
+      "identity_anchor": "Camellya from Wuthering Waves, tousled silvery-white twin pigtails transitioning to deep crimson-red tips, delicate white camellia flower ornament on her hair, playful hypnotic crimson eyes",
+      "canonical_outfit": "asymmetrical white-and-obsidian gothic ballerina dress adorned with crimson vine embroidery and blooming camellia petals, dark lace gloves and strapped heels",
+      "hair_eye_lock": "silver-white pigtails with crimson tips and hypnotic crimson eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "yinlin_wuwa",
+      "name_zh": "吟霖",
+      "name_en": "Yinlin",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "yinlin (wuthering waves)",
+      "aliases": [
+        "yinlin"
+      ],
+      "identity_anchor": "Yinlin from Wuthering Waves, long fiery crimson-red hair styled in twin flowing tails with black-and-gold hair accessories, slightly pointed elf-like ears, sharp emerald-green eyes",
+      "canonical_outfit": "form-fitting black-and-crimson leather spy cheongsam dress with gold geometric buckles, sheer black thigh-high stockings and sleek crimson-heeled boots",
+      "hair_eye_lock": "long fiery crimson twin tails and sharp emerald-green eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "ellen_joe_zzz",
+      "name_zh": "艾莲·乔",
+      "name_en": "Ellen Joe",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "ellen joe",
+      "aliases": [
+        "艾莲",
+        "鲨鱼妹",
+        "ailian",
+        "ellen"
+      ],
+      "identity_anchor": "Ellen Joe from Zenless Zone Zero, sleek black short bob haircut with bold crimson-red inner bangs and hairclips, sharp crimson eyes, large glossy dark-grey shark tail extending behind her",
+      "canonical_outfit": "stylish black-and-white Victoria Housekeeping gothic maid dress with ruffled white apron, lace headband, sheer dark thigh-high stockings and chunky platform Mary Janes",
+      "hair_eye_lock": "black bob with red inner bangs, crimson eyes, large glossy shark tail",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "hoshimi_miyabi_zzz",
+      "name_zh": "星见雅",
+      "name_en": "Hoshimi Miyabi",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "hoshimi miyabi",
+      "aliases": [
+        "雅",
+        "星见雅",
+        "xingjianya",
+        "miyabi"
+      ],
+      "identity_anchor": "Hoshimi Miyabi from Zenless Zone Zero, long straight raven-black hair, tall upright black-and-white fox ears atop her head, composed sharp crimson eyes",
+      "canonical_outfit": "crisp white-and-navy Section 6 uniform shirt with crimson tie, dark haori coat with blue flame trim, pleated black skirt and sleek armored left gauntlet",
+      "hair_eye_lock": "long raven-black hair, tall upright black fox ears, sharp crimson eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "zhu_yuan_zzz",
+      "name_zh": "朱鸢",
+      "name_en": "Zhu Yuan",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "zhu yuan",
+      "aliases": [
+        "zhuyuan"
+      ],
+      "identity_anchor": "Zhu Yuan from Zenless Zone Zero, long dark-black hair tied in a crisp high ponytail with subtle bright-vermilion inner streaks, earnest warm amber-red eyes",
+      "canonical_outfit": "sleek navy-blue and white PubSec tactical officer jacket over a fitted dark bodysuit with high-visibility orange stripes, utility belt and combat boots",
+      "hair_eye_lock": "black high ponytail with vermilion inner streak and warm amber-red eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "jane_doe_zzz",
+      "name_zh": "简·杜",
+      "name_en": "Jane Doe",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "jane doe (zenless zone zero)",
+      "aliases": [
+        "简",
+        "鼠鼠",
+        "janedoe"
+      ],
+      "identity_anchor": "Jane Doe from Zenless Zone Zero, tousled dark-charcoal hair with crimson underside highlights, rounded rat ears pinned with metallic ear piercings, sly golden-amber eyes, slender dark-grey rat tail with a spiked cuff",
+      "canonical_outfit": "cropped black-and-crimson biker jacket over a torn dark bodysuit, fitted dark shorts, fishnet-patterned distressed tights and combat boots",
+      "hair_eye_lock": "charcoal-red messy hair, pierced rat ears, sly amber eyes, slender tail",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "nicole_demara_zzz",
+      "name_zh": "妮可·德玛拉",
+      "name_en": "Nicole Demara",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "nicole demara",
+      "aliases": [
+        "妮可",
+        "nike",
+        "nicole"
+      ],
+      "identity_anchor": "Nicole Demara from Zenless Zone Zero, voluminous wavy bubblegum-pink hair tied in playful asymmetrical side pigtails with dark hairpins, bright emerald-green eyes",
+      "canonical_outfit": "cropped black-and-white urban streetwear top with pink ribbon accent, distressed denim micro-shorts, asymmetrical thigh-high stockings and street sneakers",
+      "hair_eye_lock": "voluminous pink wavy pigtails and bright emerald-green eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "amiya_ak",
+      "name_zh": "阿米娅",
+      "name_en": "Amiya",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "amiya (arknights)",
+      "aliases": [
+        "amiya",
+        "驴",
+        "阿米娅"
+      ],
+      "identity_anchor": "Amiya from Arknights, chestnut-brown medium hair, tall upright dark-brown Cautus bunny ears atop her head, earnest clear turquoise-blue eyes",
+      "canonical_outfit": "oversized slate-blue Rhodes Island hooded coat with rolled cuffs over a white collared shirt, dark skirt, black tights and multiple black-gold finger rings",
+      "hair_eye_lock": "chestnut-brown hair, tall brown bunny ears, turquoise-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "texas_ak",
+      "name_zh": "德克萨斯",
+      "name_en": "Texas",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "texas (arknights)",
+      "aliases": [
+        "dekesasi",
+        "德狗"
+      ],
+      "identity_anchor": "Texas from Arknights, cool sleek black wolf ears with subtle grey inner tips, shoulder-length jet-black hair, calm piercing golden-amber eyes, fluffy dark-black wolf tail",
+      "canonical_outfit": "crisp dark-navy tactical jacket with orange inner lining over a white shirt, fitted dark shorts, utility thigh strap and rugged black boots",
+      "hair_eye_lock": "jet-black hair, black wolf ears, golden-amber eyes, fluffy black wolf tail",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "lappland_ak",
+      "name_zh": "拉普兰德",
+      "name_en": "Lappland",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "lappland (arknights)",
+      "aliases": [
+        "lapulande",
+        "拉狗"
+      ],
+      "identity_anchor": "Lappland from Arknights, wild silver-white layered hair with dark-grey undersides, pointed white-and-black wolf ears, fierce ecstatic silver-grey eyes, fluffy silver wolf tail",
+      "canonical_outfit": "tattered charcoal-grey and white asymmetric tactical coat with leather belts, dark scarf, bandages around limbs and heavy combat boots",
+      "hair_eye_lock": "wild silver-white hair, wolf ears and tail, fierce silver-grey eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "skadi_ak",
+      "name_zh": "斯卡蒂",
+      "name_en": "Skadi",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "skadi (arknights)",
+      "aliases": [
+        "sikadi",
+        "蒂蒂"
+      ],
+      "identity_anchor": "Skadi from Arknights, very long cascading snowy-white hair, dark wide-brimmed Abyssal Hunter bicorne hat adorned with crimson ribbons, calm melancholic crimson-red eyes",
+      "canonical_outfit": "dramatic black-and-crimson Abyssal Hunter long coat with flared collar over a sleek dark dress, crimson scarf and tall black leather boots",
+      "hair_eye_lock": "very long snowy-white hair, crimson-red eyes, dark Abyssal Hunter hat",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "exusiai_ak",
+      "name_zh": "能天使",
+      "name_en": "Exusiai",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "exusiai (arknights)",
+      "aliases": [
+        "nengtianshi",
+        "阿能"
+      ],
+      "identity_anchor": "Exusiai from Arknights, short spiky vibrant crimson-red hair, glowing bright golden halo ring floating behind her head, cheerful amber-gold eyes, subtle glowing feathered light-wings at her back",
+      "canonical_outfit": "streetwise black-and-white Penguin Logistics bomber jacket over a grey hoodie, dark shorts, red belt straps and chunky sneakers",
+      "hair_eye_lock": "short spiky red hair, glowing golden halo, cheerful amber eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "surtr_ak",
+      "name_zh": "史尔特尔",
+      "name_en": "Surtr",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "surtr (arknights)",
+      "aliases": [
+        "42姐",
+        "shierteer"
+      ],
+      "identity_anchor": "Surtr from Arknights, long fiery scarlet-red straight hair, two small curved black-obsidian Sarkaz demon horns peeking from her bangs, cool aloof violet-purple eyes",
+      "canonical_outfit": "sleek black-and-crimson asymmetric leather mini-dress layered with an off-shoulder dark streetwear jacket, silver chains and laced boots",
+      "hair_eye_lock": "long fiery scarlet-red hair, small black demon horns, violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "w_ak",
+      "name_zh": "W / 维什戴尔",
+      "name_en": "W",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "w (arknights)",
+      "aliases": [
+        "wisadel",
+        "维什戴尔",
+        "蟑螂"
+      ],
+      "identity_anchor": "W from Arknights, long ash-silver hair with red inner tips and two long curved black Sarkaz demon horns crowned by black-and-red antenna-like hair strands, mischievous crimson-red eyes",
+      "canonical_outfit": "tactical black-and-scarlet cropped mercenary jacket with red ribbon ties, dark pleated skirt, utility grenades on thigh strap and combat boots",
+      "hair_eye_lock": "ash-silver-and-red hair, curved black horns, mischievous crimson eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "shiroko_ba",
+      "name_zh": "砂狼白子",
+      "name_en": "Sunaookami Shiroko",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "shiroko (blue archive)",
+      "aliases": [
+        "白子",
+        "baizi",
+        "shiroko"
+      ],
+      "identity_anchor": "Sunaookami Shiroko from Blue Archive, medium ash-silver wolf-cut hair with a tiny hairpin, pointed grey wolf ears atop her head, luminous cyan concentric-ring halo above her head, calm turquoise-cyan eyes",
+      "canonical_outfit": "crisp white-and-navy Abydos High School sailor uniform wrapped with a long pale-cyan knitted scarf, pleated navy skirt and white athletic socks",
+      "hair_eye_lock": "ash-silver hair, grey wolf ears, cyan ring halo, turquoise eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "arona_ba",
+      "name_zh": "阿罗娜",
+      "name_en": "Arona",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "arona (blue archive)",
+      "aliases": [
+        "aluona",
+        "arona"
+      ],
+      "identity_anchor": "Arona from Blue Archive, bright sky-blue bob hair pinned with white-and-pink whale hairclips, floating translucent cyan-ring halo above her head, sparkling sapphire-blue eyes",
+      "canonical_outfit": "crisp white-and-sky-blue futuristic sailor dress with flowing translucent ribbon tie, pleated white skirt and cute sky-blue shoes",
+      "hair_eye_lock": "sky-blue bob hair, floating cyan halo, sapphire-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "mika_ba",
+      "name_zh": "圣园未花",
+      "name_en": "Misono Mika",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "mika (blue archive)",
+      "aliases": [
+        "未花",
+        "weihua",
+        "mika"
+      ],
+      "identity_anchor": "Misono Mika from Blue Archive, long wavy peach-pink hair transitioning to pale lavender at the ends, delicate white feathered angel wings on her back, ornate golden starry halo above her head, sparkling golden-amber eyes",
+      "canonical_outfit": "elegant white-and-sky-blue Trinity Tea Party princess dress with golden lace trim, ruffled sleeves, starry blue inner skirt lining and white ribbon heels",
+      "hair_eye_lock": "long peach-pink wavy hair, white angel wings, golden starry halo, amber eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "hina_ba",
+      "name_zh": "空崎日奈",
+      "name_en": "Sorasaki Hina",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "hina (blue archive)",
+      "aliases": [
+        "日奈",
+        "rinai",
+        "hina"
+      ],
+      "identity_anchor": "Sorasaki Hina from Blue Archive, petite girl with extraordinarily voluminous cascading pale-lilac-white hair, two slender curved obsidian demon horns, dark geometric crimson-glowing Gehenna halo, weary yet sharp violet eyes",
+      "canonical_outfit": "oversized black-and-gold Gehenna Prefect Team military coat draped over her shoulders, crisp white shirt with crimson tie, pleated black skirt and dark demon tail",
+      "hair_eye_lock": "voluminous pale-lilac-white hair, curved black horns, violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "hoshino_ba",
+      "name_zh": "小鸟游星野",
+      "name_en": "Takanashi Hoshino",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "hoshino (blue archive)",
+      "aliases": [
+        "星野",
+        "大叔",
+        "xingye",
+        "hoshino"
+      ],
+      "identity_anchor": "Takanashi Hoshino from Blue Archive, petite sleepy-eyed girl with long pastel-pink hair and a stray ahoge strand, floating pink concentric-ring Eye-of-Horus halo, distinctive heterochromatic eyes (sky-blue and warm golden-amber)",
+      "canonical_outfit": "neat white Abydos school shirt with navy tie, dark utility tactical harness vest, pleated navy skirt and white socks",
+      "hair_eye_lock": "long pastel-pink hair, pink concentric halo, blue-and-gold heterochromatic eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "yuuka_ba",
+      "name_zh": "早濑优香",
+      "name_en": "Hayase Yuuka",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "yuuka (blue archive)",
+      "aliases": [
+        "优香",
+        "youxiang",
+        "yuuka"
+      ],
+      "identity_anchor": "Hayase Yuuka from Blue Archive, long deep-indigo-purple hair styled in neat twin tails held by dark ribbons, clean geometric blue Millennium halo above her head, sharp indigo eyes",
+      "canonical_outfit": "tailored white-and-navy Millennium Science School blazer with blue tie, pleated grey-blue skirt, dark thigh-high stockings and neat loafers",
+      "hair_eye_lock": "deep-indigo twin tails, blue geometric halo, indigo eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "artoria_fate",
+      "name_zh": "阿尔托莉雅 (Saber)",
+      "name_en": "Artoria Pendragon",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "artoria pendragon (fate)",
+      "aliases": [
+        "saber",
+        "呆毛王",
+        "吾王",
+        "altria",
+        "aertuoliya"
+      ],
+      "identity_anchor": "Artoria Pendragon (Saber) from Fate, noble golden-blonde hair braided into a neat crown bun tied with a royal-blue ribbon and her unmistakable single upright ahoge strand, clear emerald-green eyes",
+      "canonical_outfit": "classic royal-blue knee-length gown layered with polished silver knight breastplate, gauntlets, and armored waist faulds trimmed in gold",
+      "hair_eye_lock": "golden-blonde bun with upright ahoge and emerald-green eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "jalter_fate",
+      "name_zh": "贞德·Alter (黑贞)",
+      "name_en": "Jeanne d'Arc Alter",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "jeanne d'arc alter (fate)",
+      "aliases": [
+        "黑贞",
+        "jalter",
+        "heizhen"
+      ],
+      "identity_anchor": "Jeanne d'Arc Alter from Fate, choppy pale ash-blonde short hair, dark metallic engraved circlet headpiece across her forehead, fierce golden-amber eyes",
+      "canonical_outfit": "gothic obsidian-black and silver armored dress with dark fur-trimmed shoulder cape, purple-lined cloak, gauntlets and thigh-high armored boots",
+      "hair_eye_lock": "ash-blonde short hair, dark metallic forehead circlet, fierce golden eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "rin_tohsaka_fate",
+      "name_zh": "远坂凛",
+      "name_en": "Rin Tohsaka",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "tohsaka rin",
+      "aliases": [
+        "远坂凛",
+        "yuanbanlin",
+        "rin"
+      ],
+      "identity_anchor": "Rin Tohsaka from Fate, long lustrous jet-black hair tied in twin side tails with crisp black ribbon bows, sharp intelligent turquoise-blue eyes",
+      "canonical_outfit": "iconic bright crimson turtleneck sweater with a white cross emblem on the chest, pleated black miniskirt and black thigh-high stockings",
+      "hair_eye_lock": "long jet-black twin tails with black ribbons and turquoise-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "morgan_fate",
+      "name_zh": "摩根",
+      "name_en": "Morgan",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "morgan (fate)",
+      "aliases": [
+        "morgan le fay",
+        "mogen",
+        "妖精女王"
+      ],
+      "identity_anchor": "Morgan from Fate/Grand Order, regal pale silver-white long flowing hair beneath a dark sheer lace veil crown, cool icy turquoise-blue eyes",
+      "canonical_outfit": "majestic obsidian-black and icy-blue gothic queen gown with plunging neckline, silver embroidery, translucent dark veil sleeves and tall slit skirt",
+      "hair_eye_lock": "long pale silver-white hair, dark veil crown, icy turquoise-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "frieren",
+      "name_zh": "芙莉莲",
+      "name_en": "Frieren",
+      "franchise_zh": "葬送的芙莉莲",
+      "franchise_en": "Sousou no Frieren",
+      "danbooru_tag": "frieren",
+      "aliases": [
+        "fulilian",
+        "葬送的芙莉莲"
+      ],
+      "identity_anchor": "Frieren from Sousou no Frieren, petite serene elf mage with pale silver-white hair tied in high twin tails, prominent long pointed elf ears wearing dangling crimson gem earrings, calm pale emerald-green eyes",
+      "canonical_outfit": "crisp white-and-gold trimmed mage coat and capelet over a striped shirt, black belted skirt, warm cream scarf, dark tights and brown leather boots",
+      "hair_eye_lock": "pale silver-white twin tails, long elf ears with red earrings, emerald eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "fern_frieren",
+      "name_zh": "费伦",
+      "name_en": "Fern",
+      "franchise_zh": "葬送的芙莉莲",
+      "franchise_en": "Sousou no Frieren",
+      "danbooru_tag": "fern (sousou no frieren)",
+      "aliases": [
+        "feilun",
+        "fern"
+      ],
+      "identity_anchor": "Fern from Sousou no Frieren, very long straight deep-violet hair pinned on one side with a silver butterfly hairclip, composed calm violet eyes",
+      "canonical_outfit": "classic full-length black hooded mage coat worn over a long crisp white dress with buttoned collar and simple dark shoes",
+      "hair_eye_lock": "long straight deep-violet hair, silver butterfly hairclip, calm violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "rem_rezero",
+      "name_zh": "雷姆",
+      "name_en": "Rem",
+      "franchise_zh": "Re:从零开始的异世界生活",
+      "franchise_en": "Re:Zero",
+      "danbooru_tag": "rem (re:zero)",
+      "aliases": [
+        "leimu",
+        "rem"
+      ],
+      "identity_anchor": "Rem from Re:Zero, soft sky-blue bob haircut sweeping neatly over her right eye, adorned with a pink ribbon and white hairpins on the left bang, gentle bright sky-blue eye",
+      "canonical_outfit": "classic black-and-white ruffled maid dress with white lace headband, detached white cuffs, sheer white thigh-high stockings and black Mary Janes",
+      "hair_eye_lock": "sky-blue bob covering right eye, pink ribbon hairpin, sky-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "emilia_rezero",
+      "name_zh": "爱蜜莉雅",
+      "name_en": "Emilia",
+      "franchise_zh": "Re:从零开始的异世界生活",
+      "franchise_en": "Re:Zero",
+      "danbooru_tag": "emilia (re:zero)",
+      "aliases": [
+        "aimiliya",
+        "emt",
+        "emilia"
+      ],
+      "identity_anchor": "Emilia from Re:Zero, long lustrous silver-white hair styled with a side braid adorned by a delicate white rose and green-crystal hair ornament, pointed half-elf ears, vivid amethyst-violet eyes",
+      "canonical_outfit": "elegant white-and-lavender fantasy tunic dress with gold trim, sheer white thigh-high stockings and matching white-purple heeled boots",
+      "hair_eye_lock": "long silver-white hair with white flower braid, half-elf ears, amethyst eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "kurumi_dal",
+      "name_zh": "时崎狂三",
+      "name_en": "Kurumi Tokisaki",
+      "franchise_zh": "约会大作战",
+      "franchise_en": "Date A Live",
+      "danbooru_tag": "tokisaki kurumi",
+      "aliases": [
+        "狂三",
+        "kuangsan",
+        "kurumi"
+      ],
+      "identity_anchor": "Kurumi Tokisaki from Date A Live, long jet-black hair tied in asymmetrical twin tails (one long, one shorter) with black ribbons, unmistakable heterochromatic eyes (vivid crimson right eye and glowing golden clock-face left eye)",
+      "canonical_outfit": "ornate crimson-and-black gothic Lolita Astral Dress with ruffled tiers, lace corset, sheer stockings and delicate black lace choker",
+      "hair_eye_lock": "asymmetrical black twin tails, crimson right eye and golden clock left eye",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "misaka_mikoto",
+      "name_zh": "御坂美琴",
+      "name_en": "Misaka Mikoto",
+      "franchise_zh": "某科学的超电磁炮",
+      "franchise_en": "Toaru",
+      "danbooru_tag": "misaka mikoto",
+      "aliases": [
+        "炮姐",
+        "超电磁炮",
+        "yubanmeiqin",
+        "mikoto"
+      ],
+      "identity_anchor": "Misaka Mikoto from Toaru Kagaku no Railgun, chestnut-brown shoulder-length bob hair with a tiny silver hairpin, energetic warm chestnut-brown eyes",
+      "canonical_outfit": "classic Tokiwadai Middle School uniform with cream cable-knit sweater vest over white collared shirt, pleated grey-plaid skirt and loose white socks",
+      "hair_eye_lock": "chestnut-brown bob hair with small hairpin and brown eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "asuna_sao",
+      "name_zh": "亚丝娜",
+      "name_en": "Asuna Yuuki",
+      "franchise_zh": "刀剑神域",
+      "franchise_en": "Sword Art Online",
+      "danbooru_tag": "asuna (sao)",
+      "aliases": [
+        "yasina",
+        "asuna",
+        "结城明日奈"
+      ],
+      "identity_anchor": "Asuna Yuuki from Sword Art Online, very long straight warm chestnut-orange hair with two thin braids meeting at the back in a half-up loop, gentle hazel-brown eyes",
+      "canonical_outfit": "iconic crisp white-and-crimson Knights of the Blood Oath tunic dress with red-trimmed leather breastplate, pleated skirt, white thigh-high stockings and red-white boots",
+      "hair_eye_lock": "long chestnut-orange half-braided hair and warm hazel-brown eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "2b_nier",
+      "name_zh": "2B",
+      "name_en": "YoRHa No.2 Type B",
+      "franchise_zh": "尼尔：机械纪元",
+      "franchise_en": "NieR:Automata",
+      "danbooru_tag": "2b (nier:automata)",
+      "aliases": [
+        "yorha 2b",
+        "2b小姐姐",
+        "nier 2b"
+      ],
+      "identity_anchor": "2B (YoRHa No.2 Type B) from NieR:Automata, crisp platinum-silver short bob haircut, sleek black headband and signature black tactical blindfold (or piercing pale blue-grey eyes when unmasked) with a small beauty mark near the left corner of her lips",
+      "canonical_outfit": "iconic gothic black velvet YoRHa combat dress with high collar, feathered shoulder trim, silver embroidered high-slit skirt, white chest cutout, black gloves and thigh-high heeled boots",
+      "hair_eye_lock": "platinum-silver bob, black blindfold or blue-grey eyes, beauty mark near lip",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "tifa_ff7",
+      "name_zh": "蒂法·洛克哈特",
+      "name_en": "Tifa Lockhart",
+      "franchise_zh": "最终幻想VII",
+      "franchise_en": "Final Fantasy VII",
+      "danbooru_tag": "tifa lockhart",
+      "aliases": [
+        "蒂法",
+        "difa",
+        "tifa"
+      ],
+      "identity_anchor": "Tifa Lockhart from Final Fantasy VII, very long straight jet-black hair tied near the bottom in a dolphin-tail silhouette, expressive warm crimson-red eyes",
+      "canonical_outfit": "fitted crisp white crop tank top with black sports under-layer and twin suspenders, pleated black miniskirt, dark red leather fingerless combat gloves, black thigh-high socks and red combat boots",
+      "hair_eye_lock": "very long straight black hair and warm crimson-red eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "elysia_hi3",
+      "name_zh": "爱莉希雅",
+      "name_en": "Elysia",
+      "franchise_zh": "崩坏3",
+      "franchise_en": "Honkai Impact 3rd",
+      "danbooru_tag": "elysia (honkai impact)",
+      "aliases": [
+        "爱莉",
+        "粉色妖精小姐",
+        "ailixiya",
+        "elysia"
+      ],
+      "identity_anchor": "Elysia from Honkai Impact 3rd, long wavy iridescent pastel-pink hair with delicate pointed elf ears, radiant sparkling sky-blue-to-violet crystalline eyes",
+      "canonical_outfit": "ornate white, magenta, and obsidian crystal-elf gown with gold filigree, sheer ruffled veil sleeves, crystal rose embellishments and sheer dark stockings",
+      "hair_eye_lock": "long wavy pastel-pink hair, pointed elf ears, sparkling blue-violet eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "reimu_touhou",
+      "name_zh": "博丽灵梦",
+      "name_en": "Reimu Hakurei",
+      "franchise_zh": "东方Project",
+      "franchise_en": "Touhou",
+      "danbooru_tag": "hakurei reimu",
+      "aliases": [
+        "灵梦",
+        "红白",
+        "lingmeng",
+        "reimu"
+      ],
+      "identity_anchor": "Reimu Hakurei from Touhou Project, dark-brown hair with side hair tubes tied with white paper ribbons, oversized bright red ribbon bow resting at the back of her head, warm crimson-brown eyes",
+      "canonical_outfit": "classic crimson-and-white shrine maiden miko outfit with yellow necktie, wide detached white sleeves tied with red ribbons and pleated red skirt",
+      "hair_eye_lock": "dark-brown hair, huge red hair bow, crimson-brown eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "marisa_touhou",
+      "name_zh": "雾雨魔理沙",
+      "name_en": "Marisa Kirisame",
+      "franchise_zh": "东方Project",
+      "franchise_en": "Touhou",
+      "danbooru_tag": "kirisame marisa",
+      "aliases": [
+        "魔理沙",
+        "黑白",
+        "molisha",
+        "marisa"
+      ],
+      "identity_anchor": "Marisa Kirisame from Touhou Project, wavy golden-blonde hair with a small left side braid, large black pointed witch hat decorated with a crisp white ribbon bow, bright golden-amber eyes",
+      "canonical_outfit": "classic black-and-white witch outfit with ruffled white blouse, black waistcoat, white frilled apron over black skirt and sturdy boots",
+      "hair_eye_lock": "wavy golden-blonde hair, large black witch hat with white bow, golden eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "zero_two",
+      "name_zh": "零二 (02)",
+      "name_en": "Zero Two",
+      "franchise_zh": "DARLING in the FRANXX",
+      "franchise_en": "Darling in the Franxx",
+      "danbooru_tag": "zero two (darling in the franxx)",
+      "aliases": [
+        "02",
+        "ling'er",
+        "zerotwo"
+      ],
+      "identity_anchor": "Zero Two from Darling in the Franxx, very long flowing pastel sakura-pink hair, two small pointed crimson horns growing from her crown held by a white headband, sharp teal-green eyes with vivid red eyeliner",
+      "canonical_outfit": "iconic bright crimson military jacket uniform with white trim, golden cords, black tie, short skirt and white thigh-high boots",
+      "hair_eye_lock": "long pastel-pink hair, small red horns with white headband, sharp teal eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "sakurajima_mai",
+      "name_zh": "樱岛麻衣",
+      "name_en": "Mai Sakurajima",
+      "franchise_zh": "青春猪头少年",
+      "franchise_en": "Seishun Buta Yarou",
+      "danbooru_tag": "sakurajima mai",
+      "aliases": [
+        "麻衣学姐",
+        "yingdaomayi",
+        "mai"
+      ],
+      "identity_anchor": "Mai Sakurajima from Seishun Buta Yarou, sleek very long straight jet-black hair with a small golden bunny-shaped hairclip pinned on her right bang, composed cool sapphire-blue eyes",
+      "canonical_outfit": "neat cream-beige school blazer over a white collared shirt with red plaid ribbon tie, pleated red plaid skirt and dark tights",
+      "hair_eye_lock": "long straight black hair, bunny hairclip on bang, cool sapphire-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "kitagawa_marin",
+      "name_zh": "喜多川海梦",
+      "name_en": "Marin Kitagawa",
+      "franchise_zh": "更衣人偶坠入爱河",
+      "franchise_en": "Sono Bisque Doll",
+      "danbooru_tag": "kitagawa marin",
+      "aliases": [
+        "海梦",
+        "haimeng",
+        "marin"
+      ],
+      "identity_anchor": "Marin Kitagawa from Sono Bisque Doll, stylish long blonde gyaru hair fading into bright sakura-pink tips, multiple silver ear piercings, lively bright rosy-pink eyes with long lashes",
+      "canonical_outfit": "trendy loose white Japanese school shirt with blue striped necktie, black choker, pleated plaid miniskirt and colorful bracelets",
+      "hair_eye_lock": "long blonde hair with pink tips, ear piercings, lively rosy-pink eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "yor_forger",
+      "name_zh": "约尔·福杰",
+      "name_en": "Yor Forger",
+      "franchise_zh": "间谍过家家",
+      "franchise_en": "Spy x Family",
+      "danbooru_tag": "yor forger",
+      "aliases": [
+        "约尔",
+        "荆棘公主",
+        "yueer",
+        "yor"
+      ],
+      "identity_anchor": "Yor Forger from Spy x Family, long jet-black hair styled in twin braided buns looped around a gleaming golden rose-thorn headband with hanging rose pendants, gentle yet striking crimson-red eyes",
+      "canonical_outfit": "iconic off-shoulder black halter Thorn Princess evening dress with red satin inner lining, golden trim, long fingerless black gloves and tall gold-accented boots",
+      "hair_eye_lock": "jet-black hair with golden thorn-rose headband and crimson eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "makima_csm",
+      "name_zh": "玛奇玛",
+      "name_en": "Makima",
+      "franchise_zh": "链锯人",
+      "franchise_en": "Chainsaw Man",
+      "danbooru_tag": "makima (chainsaw man)",
+      "aliases": [
+        "maqima",
+        "makima"
+      ],
+      "identity_anchor": "Makima from Chainsaw Man, long light-reddish-amber hair styled in a single loose low braid down her back with soft bangs, unmistakable hypnotic golden-yellow eyes with concentric dark rings",
+      "canonical_outfit": "crisp white button-up dress shirt, slim black necktie, high-waisted black trousers and a long tailored dark trench coat",
+      "hair_eye_lock": "light-amber braided hair and golden concentric-ring eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "hitori_gotoh",
+      "name_zh": "后藤一里 (波奇)",
+      "name_en": "Hitori Gotoh",
+      "franchise_zh": "孤独摇滚！",
+      "franchise_en": "Bocchi the Rock!",
+      "danbooru_tag": "gotoh hitori",
+      "aliases": [
+        "波奇",
+        "波奇酱",
+        "bocchi",
+        "houtengyili"
+      ],
+      "identity_anchor": "Hitori Gotoh (Bocchi) from Bocchi the Rock!, long straight bright pastel-pink hair pinned on the right side with iconic yellow-and-blue cube hair ornaments, shy translucent cyan-blue eyes",
+      "canonical_outfit": "oversized bright pink zip-up tracksuit jersey over a pleated dark grey school skirt, white socks and simple loafers",
+      "hair_eye_lock": "long pastel-pink hair, yellow-and-blue cube hairclips, cyan-blue eyes",
+      "fidelity": "high",
+      "fidelity_label": "高度还原"
+    },
+    {
+      "id": "arlecchino_gi",
+      "name_zh": "阿蕾奇诺 (仆人)",
+      "name_en": "Arlecchino",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "arlecchino (genshin impact)",
+      "aliases": [
+        "仆人",
+        "puren",
+        "aleiqinuo",
+        "knave"
+      ],
+      "identity_anchor": "Arlecchino from Genshin Impact, tall aristocratic woman with snowy-white hair streaked boldly with jet-black locks tied in a low ponytail, unmistakable black sclera eyes marked with glowing crimson X-shaped pupils",
+      "canonical_outfit": "sharp tailored white, crimson, and obsidian-black Fatui tailcoat suit with high ruffled collar, dark waistcoat, red diamond accents and blackened clawed hands",
+      "hair_eye_lock": "white hair with black streaks, black eyes with crimson X-pupils",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "navia_gi",
+      "name_zh": "娜维娅",
+      "name_en": "Navia",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "navia (genshin impact)",
+      "aliases": [
+        "naweiya",
+        "大小姐"
+      ],
+      "identity_anchor": "Navia from Genshin Impact, long golden-blonde hair cascading in voluminous ringlets beneath an ornate dark-brown-and-gold wide-brimmed Fontainian hat with blue rose and white feathers, bright sapphire-blue eyes",
+      "canonical_outfit": "opulent golden-yellow, ivory, and dark-chocolate ruffled Victorian-inspired corset dress with black-and-gold striped ribbons, lace fingerless gloves and heeled lace-up boots",
+      "hair_eye_lock": "long golden curly hair, wide feathered hat, sapphire-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "clorinde_gi",
+      "name_zh": "克洛琳德",
+      "name_en": "Clorinde",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "clorinde (genshin impact)",
+      "aliases": [
+        "keluolinde"
+      ],
+      "identity_anchor": "Clorinde from Genshin Impact, composed duelist with long dark-indigo-violet hair tied low behind her, sleek dark-violet Fontainian tricorn hat trimmed with gold and a silver plume, cool sharp violet eyes",
+      "canonical_outfit": "crisp white button-up shirt with black necktie beneath a deep-navy belted corset dress and short royal-blue shoulder capelet, sheer black tights and tall heeled boots",
+      "hair_eye_lock": "long dark-violet hair, navy tricorn hat, sharp violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "mavuika_gi",
+      "name_zh": "玛薇卡 (火神)",
+      "name_en": "Mavuika",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "mavuika (genshin impact)",
+      "aliases": [
+        "火神",
+        "maweika",
+        "pyro archon"
+      ],
+      "identity_anchor": "Mavuika from Genshin Impact, radiant warrior woman with long flame-red hair transitioning to blazing golden-orange tips, bold crimson sunglasses pushed up or worn, glowing golden-sun eyes with sun-ring pupils",
+      "canonical_outfit": "form-fitting obsidian-black leather biker bodysuit adorned with blazing gold tribal filigree, metallic zipper down the front, flame-patterned trim and armored boots",
+      "hair_eye_lock": "long flame-red-to-gold hair and glowing golden sun-ring eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "xilonen_gi",
+      "name_zh": "希诺宁",
+      "name_en": "Xilonen",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "xilonen (genshin impact)",
+      "aliases": [
+        "xinuoning"
+      ],
+      "identity_anchor": "Xilonen from Genshin Impact, tanned athletic woman with voluminous sun-bleached blonde hair streaked with dark ocelot spots, fluffy spotted ocelot ears atop her head, sharp golden-emerald eyes and spotted leopard tail",
+      "canonical_outfit": "cropped cream-white fur-collared streetwear jacket over a dark geometric halter top, ultra-short distressed denim shorts, chunky gold bracelets and high-top roller sneakers",
+      "hair_eye_lock": "spotted blonde hair, ocelot ears and tail, tanned skin, golden-green eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "citlali_gi",
+      "name_zh": "茜特菈莉",
+      "name_en": "Citlali",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "citlali (genshin impact)",
+      "aliases": [
+        "黑曜石奶奶",
+        "qintelali",
+        "xitelali"
+      ],
+      "identity_anchor": "Citlali from Genshin Impact, pastel bubblegum-pink hair fading to icy-cyan tips pinned with dark tribal feathered ornaments and twin woven front braids, vivid rosy-pink-to-violet eyes",
+      "canonical_outfit": "off-shoulder translucent white, lilac, and deep-plum Natlan shaman dress decorated with glowing cyan tribal patterns, golden bracelets and strapped sandals",
+      "hair_eye_lock": "pink-to-cyan braided hair with feather ornament and rosy-violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "yoimiya_gi",
+      "name_zh": "宵宫",
+      "name_en": "Yoimiya",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "yoimiya (genshin impact)",
+      "aliases": [
+        "xiaogong"
+      ],
+      "identity_anchor": "Yoimiya from Genshin Impact, energetic girl with warm strawberry-blonde hair tied in a messy high bun decorated with red floral rope ornaments and long wispy side locks, bright warm amber-gold eyes",
+      "canonical_outfit": "festive crimson-and-white half-worn Inazuman kimono draped off one shoulder over wrapped white chest bandages, gold goldfish-motif obi sash, dark shorts and asymmetrical leg wraps",
+      "hair_eye_lock": "messy strawberry-blonde high bun with red cords and bright amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "kokomi_gi",
+      "name_zh": "珊瑚宫心海",
+      "name_en": "Sangonomiya Kokomi",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "sangonomiya kokomi",
+      "aliases": [
+        "心海",
+        "xinhai",
+        "kokomi"
+      ],
+      "identity_anchor": "Sangonomiya Kokomi from Genshin Impact, long pastel salmon-pink hair fading to pale aqua-blue tips tied in a neat ribboned ponytail with pearl-shell hair ornaments, shimmering deep periwinkle-violet eyes",
+      "canonical_outfit": "delicate lavender, pastel-blue, and ivory mermaid-inspired Watatsumi priestess tunic with flowing translucent split coattails, blue ribbon bow and sheer pearl thigh-high stockings",
+      "hair_eye_lock": "pink-to-aqua long hair with shell ornaments and shimmering periwinkle eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "mona_gi",
+      "name_zh": "莫娜",
+      "name_en": "Mona",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "mona (genshin impact)",
+      "aliases": [
+        "mona"
+      ],
+      "identity_anchor": "Mona from Genshin Impact, long dark-indigo-black hair tied in twin low tails, iconic oversized deep-navy-and-gold astrologer witch hat adorned with golden compass stars, bright emerald-teal eyes",
+      "canonical_outfit": "glossy royal-blue, burgundy, and gold starry astrologer bodysuit with sheer dark tights, golden starry shoulder capelet and heeled boots",
+      "hair_eye_lock": "dark-indigo twin tails, large navy-gold witch hat, emerald-teal eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "fischl_gi",
+      "name_zh": "菲谢尔",
+      "name_en": "Fischl",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "fischl (genshin impact)",
+      "aliases": [
+        "皇女",
+        "feixieer"
+      ],
+      "identity_anchor": "Fischl from Genshin Impact, bright golden-blonde hair styled in twin tails with black ribbon bows, signature black eyepatch covering her left eye, sharp emerald-green right eye",
+      "canonical_outfit": "ornate black-and-violet gothic raven corset dress with sheer lace panels, ruffled purple-lined split coattails, detached lace gloves and mismatched dark stockings",
+      "hair_eye_lock": "golden-blonde twin tails, black eyepatch over left eye, emerald right eye",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "venti_gi",
+      "name_zh": "温迪",
+      "name_en": "Venti",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "venti (genshin impact)",
+      "aliases": [
+        "风神",
+        "巴巴托斯",
+        "wendi"
+      ],
+      "identity_anchor": "Venti from Genshin Impact, youthful bard with dark navy-black hair styled in twin short braids fading vividly to glowing teal-cyan tips, green beret decorated with a white Cecilia flower, sparkling teal-green eyes",
+      "canonical_outfit": "crisp white ruffled poet blouse with green ribbon bow, emerald-green Mondstadt bard capelet, dark green shorts, white tights and laced shoes",
+      "hair_eye_lock": "navy-to-teal twin short braids, green flower beret, teal eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "kazuha_gi",
+      "name_zh": "枫原万叶",
+      "name_en": "Kaedehara Kazuha",
+      "franchise_zh": "原神",
+      "franchise_en": "Genshin Impact",
+      "danbooru_tag": "kaedehara kazuha",
+      "aliases": [
+        "万叶",
+        "wanye",
+        "kazuha"
+      ],
+      "identity_anchor": "Kaedehara Kazuha from Genshin Impact, gentle wandering samurai with tousled platinum-blonde hair accented by a single bold crimson-red streak on the right side tied in a low ponytail, calm warm scarlet-red eyes",
+      "canonical_outfit": "layered crimson, obsidian-black, and ivory Inazuma ronin haori patterned with autumn maple leaves, dark scarf, single armored sleeve and traditional sandals",
+      "hair_eye_lock": "platinum-blonde hair with single red streak and calm scarlet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "feixiao_hsr",
+      "name_zh": "飞霄",
+      "name_en": "Feixiao",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "feixiao (honkai: star rail)",
+      "aliases": [
+        "feixiao",
+        "天击将军"
+      ],
+      "identity_anchor": "Feixiao from Honkai: Star Rail, commanding Foxian general with long snowy-white hair tied in a high sweeping ponytail, tall upright snowy-white fox ears clearly visible above her hair, fierce glowing turquoise-teal eyes",
+      "canonical_outfit": "crisp white, dark-teal, and crimson Xianzhou general coat with gold-trimmed shoulder armor over a fitted black sleeveless turtleneck, belted shorts and tall tactical boots",
+      "hair_eye_lock": "snowy-white high ponytail, tall white fox ears, fierce turquoise eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "the_herta_hsr",
+      "name_zh": "大黑塔",
+      "name_en": "The Herta",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "the herta (honkai: star rail)",
+      "aliases": [
+        "黑塔",
+        "herta",
+        "daheita"
+      ],
+      "identity_anchor": "The Herta from Honkai: Star Rail, proud genius witch with long wavy chestnut-brown hair beneath an extravagant oversized deep-violet-and-gold pointed witch hat adorned with keyhole ornaments and blue roses, sharp amethyst-purple eyes",
+      "canonical_outfit": "layered deep-violet, ivory, and gold baroque witch dress with giant satin bow, ruffled sleeves, sheer starry stockings and ornate heeled boots",
+      "hair_eye_lock": "wavy brown hair, grand violet-gold witch hat, sharp amethyst eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "castorice_hsr",
+      "name_zh": "瑕蝶",
+      "name_en": "Castorice",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "castorice (honkai: star rail)",
+      "aliases": [
+        "xiadie",
+        "castorice"
+      ],
+      "identity_anchor": "Castorice from Honkai: Star Rail, ethereal gentle maiden with long wavy pastel-lavender hair framed by delicate golden-and-purple butterfly floral hair ornaments and slightly pointed ears, dreamy pale-violet-to-pink eyes",
+      "canonical_outfit": "flowing lavender, ivory, and dark-plum Amphoreus greco-fantasy gown adorned with translucent butterfly motifs, sheer draped shawl and golden lace sandals",
+      "hair_eye_lock": "long wavy lavender hair with butterfly hairpieces and dreamy violet-pink eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "lingsha_hsr",
+      "name_zh": "灵砂",
+      "name_en": "Lingsha",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "lingsha (honkai: star rail)",
+      "aliases": [
+        "lingsha"
+      ],
+      "identity_anchor": "Lingsha from Honkai: Star Rail, graceful Vidyadhara woman with long silky dark-brown hair tied in a loose side loop with red-and-gold floral hairpins, slightly pointed ears, vivid glowing vermilion-red eyes and subtle crimson-tinted fingertips",
+      "canonical_outfit": "refined ivory-white, crimson, and dark-obsidian Xianzhou silk dress with flowing translucent sleeves, incense-motif gold trim and crimson gradient accents",
+      "hair_eye_lock": "long dark-brown hair with red hairpins and glowing vermilion-red eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "topaz_hsr",
+      "name_zh": "托帕",
+      "name_en": "Topaz",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "topaz (honkai: star rail)",
+      "aliases": [
+        "tuopa",
+        "topaz"
+      ],
+      "identity_anchor": "Topaz from Honkai: Star Rail, sharp-witted IPC executive with choppy silver-white short bob hair accented by a bold crimson streak on the left fringe, bright icy-blue eyes with crimson-ringed highlights",
+      "canonical_outfit": "sleek white, obsidian, and crimson tailored corporate bodysuit with cut-out waist, gold-buttoned half-capelet and high-gloss dark thigh boots",
+      "hair_eye_lock": "silver-white bob with crimson streak and icy-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "huohuo_hsr",
+      "name_zh": "藿藿",
+      "name_en": "Huohuo",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "huohuo (honkai: star rail)",
+      "aliases": [
+        "huohuo"
+      ],
+      "identity_anchor": "Huohuo from Honkai: Star Rail, timid petite Foxian girl with soft mint-green hair and drooping mint-green fox ears, small black-and-green judge cap pinned with a paper talisman, big teary pale-amber eyes and a glowing spectral green flame tail",
+      "canonical_outfit": "oversized sage-green, white, and dark-teal Ten-Lords Commission robe jacket with wide sleeves, white pleated skirt and dark flats",
+      "hair_eye_lock": "mint-green hair, drooping fox ears, talisman cap, spectral green flame tail",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "tingyun_hsr",
+      "name_zh": "停云",
+      "name_en": "Tingyun",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "tingyun (honkai: star rail)",
+      "aliases": [
+        "忘归人",
+        "tingyun",
+        "fugue"
+      ],
+      "identity_anchor": "Tingyun from Honkai: Star Rail, charming Foxian envoy with long dark-chestnut hair, upright chestnut-brown fox ears with white inner fluff, gentle warm emerald-green eyes and a large fluffy dark-brown fox tail",
+      "canonical_outfit": "elegant crimson, gold, and ivory Xianzhou silk cheongsam dress with wide fluttering sleeves, golden bells and red tassel accents",
+      "hair_eye_lock": "dark-chestnut hair, upright fox ears, fluffy fox tail, emerald eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "aventurine_hsr",
+      "name_zh": "砂金",
+      "name_en": "Aventurine",
+      "franchise_zh": "崩坏：星穹铁道",
+      "franchise_en": "Honkai: Star Rail",
+      "danbooru_tag": "aventurine (honkai: star rail)",
+      "aliases": [
+        "shajin",
+        "aventurine"
+      ],
+      "identity_anchor": "Aventurine from Honkai: Star Rail, charismatic young man with stylish tousled honey-blonde hair, unmistakable tri-color concentric eyes (deep indigo outer ring, vivid magenta middle, bright cyan pupil), gold spade earrings",
+      "canonical_outfit": "luxurious teal-green and obsidian fur-trimmed IPC gambling coat with spade-shaped chest cutout, layered gold chains, black gloves and stylish dark trousers",
+      "hair_eye_lock": "honey-blonde hair and signature magenta-cyan-indigo concentric eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "carlotta_wuwa",
+      "name_zh": "珂莱塔",
+      "name_en": "Carlotta",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "carlotta (wuthering waves)",
+      "aliases": [
+        "kelaita",
+        "carlotta"
+      ],
+      "identity_anchor": "Carlotta from Wuthering Waves, refined aristocratic girl with long silvery-white hair styled in twin low ribbons with delicate crimson-and-black bow ornaments, sparkling crystalline sapphire-violet eyes",
+      "canonical_outfit": "tailored ivory-white, burgundy-crimson, and obsidian Rinascita noble dress with off-shoulder ruffled collar, jeweled corset, dark sheer tights and sleek crimson-soled heels",
+      "hair_eye_lock": "silvery-white hair with crimson ribbon bows and crystalline blue-violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "phoebe_wuwa",
+      "name_zh": "菲比",
+      "name_en": "Phoebe",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "phoebe (wuthering waves)",
+      "aliases": [
+        "feibi",
+        "phoebe"
+      ],
+      "identity_anchor": "Phoebe from Wuthering Waves, warm-hearted acolyte with long golden-blonde hair styled in a thick side braid, crisp white-and-gold wide-brimmed liturgical hat adorned with a blue ribbon, bright sky-blue eyes",
+      "canonical_outfit": "elegant white, sky-blue, and gold Order acolyte capelet dress with pleated skirt, golden sun emblems, white tights and polished brown ankle boots",
+      "hair_eye_lock": "golden-blonde braided hair, white-gold wide hat, bright sky-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "zani_wuwa",
+      "name_zh": "赞妮",
+      "name_en": "Zani",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "zani (wuthering waves)",
+      "aliases": [
+        "zanni",
+        "zani"
+      ],
+      "identity_anchor": "Zani from Wuthering Waves, weary cool bank guard woman with tousled silver-white hair with dark undersides, two curved dark obsidian devil horns on her forehead, sharp tired amber-gold eyes and slender dark demon tail",
+      "canonical_outfit": "crisp fitted white dress shirt with loosened crimson tie and black leather shoulder holster, dark pinstripe high-waisted trousers and dark jacket draped over her shoulders",
+      "hair_eye_lock": "silver-white hair, curved obsidian horns, tired amber eyes, dark tail",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "zhezhi_wuwa",
+      "name_zh": "折枝",
+      "name_en": "Zhezhi",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "zhezhi (wuthering waves)",
+      "aliases": [
+        "zhezhi"
+      ],
+      "identity_anchor": "Zhezhi from Wuthering Waves, shy painter girl with soft dark-grey-brown hair tied in twin braided side tails with red ribbon ties, round thin-rimmed glasses, gentle turquoise-blue eyes",
+      "canonical_outfit": "artistic ivory-white, pale-cyan, and crimson painter smock dress accented with ink-brush tassels, detached sleeves and dark strapped shoes",
+      "hair_eye_lock": "dark twin braided tails, round glasses, gentle turquoise eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "encore_wuwa",
+      "name_zh": "安可",
+      "name_en": "Encore",
+      "franchise_zh": "鸣潮",
+      "franchise_en": "Wuthering Waves",
+      "danbooru_tag": "encore (wuthering waves)",
+      "aliases": [
+        "anke",
+        "encore"
+      ],
+      "identity_anchor": "Encore from Wuthering Waves, cheerful petite girl with wavy pastel-pink hair styled in fluffy twin buns with dark hair ribbons, sparkling bright turquoise-blue eyes",
+      "canonical_outfit": "cute white-and-black wool-inspired fantasy tunic dress with fluffy sleeves, crimson capelet accents, mismatched socks and tiny buckled boots",
+      "hair_eye_lock": "pastel-pink twin buns and bright turquoise-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "burnice_zzz",
+      "name_zh": "柏妮思",
+      "name_en": "Burnice White",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "burnice white",
+      "aliases": [
+        "bonisi",
+        "burnice"
+      ],
+      "identity_anchor": "Burnice White from Zenless Zone Zero, energetic biker girl with bright golden-blonde hair styled in twin playful side tails, glossy red-tinted visor glasses resting on her head, vibrant crimson-red eyes",
+      "canonical_outfit": "fiery red-and-black cropped leather biker vest with flame trim, black leather miniskirt with chains, dark arm warmers and heavy platform combat boots",
+      "hair_eye_lock": "golden-blonde twin tails, red visor shades on head, vibrant red eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "astra_yao_zzz",
+      "name_zh": "耀嘉音",
+      "name_en": "Astra Yao",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "astra yao",
+      "aliases": [
+        "yaojiayin",
+        "astrayao"
+      ],
+      "identity_anchor": "Astra Yao from Zenless Zone Zero, glamorous New Eridu pop diva with long lustrous jet-black hair adorned with golden star-and-butterfly hairpins and delicate white pearl earrings, radiant warm golden-amber eyes",
+      "canonical_outfit": "dazzling crimson-red, ivory-white, and gold retro-modern singer dress with sheer shawl, gold vinyl-record brooch, long dark gloves and elegant heels",
+      "hair_eye_lock": "long jet-black hair with golden star pins and warm golden-amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "evelyn_zzz",
+      "name_zh": "伊芙琳",
+      "name_en": "Evelyn Chevalier",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "evelyn chevalier",
+      "aliases": [
+        "yifulin",
+        "evelyn"
+      ],
+      "identity_anchor": "Evelyn Chevalier from Zenless Zone Zero, sharp poised bodyguard with sleek pale-blonde hair tied back in a high tidy ponytail, piercing cool silver-blue eyes",
+      "canonical_outfit": "sleek tailored black leather cropped jacket over a crisp white vest top with crimson tie, form-fitting black trousers with gold chains, leather gloves and stiletto boots",
+      "hair_eye_lock": "pale-blonde sleek high ponytail and piercing silver-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "yanagi_zzz",
+      "name_zh": "月城柳",
+      "name_en": "Tsukishiro Yanagi",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "tsukishiro yanagi",
+      "aliases": [
+        "柳",
+        "yuechengliu",
+        "yanagi"
+      ],
+      "identity_anchor": "Tsukishiro Yanagi from Zenless Zone Zero, poised office-warrior woman with long soft pastel-pink hair, thin rectangular silver-framed glasses, calm pale-blue eyes",
+      "canonical_outfit": "crisp white short-sleeve collared office shirt with dark tie and Section 6 blue shoulder pauldron, fitted dark pencil skirt, sheer black tights and sleek heels",
+      "hair_eye_lock": "long pastel-pink hair, rectangular glasses, calm pale-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "qingyi_zzz",
+      "name_zh": "青衣",
+      "name_en": "Qingyi",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "qingyi (zenless zone zero)",
+      "aliases": [
+        "qingyi"
+      ],
+      "identity_anchor": "Qingyi from Zenless Zone Zero, petite android officer with pale jade-green hair tied in twin fluffy low buns with dark mechanical bands, bright emerald-green eyes",
+      "canonical_outfit": "sporty white, dark-navy, and orange PubSec cropped jacket over a dark sleeveless tank top, pleated utility shorts, mechanical leg joints and chunky sneakers",
+      "hair_eye_lock": "pale jade-green twin low buns and bright emerald-green eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "anby_zzz",
+      "name_zh": "安比·德玛拉",
+      "name_en": "Anby Demara",
+      "franchise_zh": "绝区零",
+      "franchise_en": "Zenless Zone Zero",
+      "danbooru_tag": "anby demara",
+      "aliases": [
+        "安比",
+        "anbi",
+        "anby"
+      ],
+      "identity_anchor": "Anby Demara from Zenless Zone Zero, stoic girl with crisp silver-white chin-length bob haircut, oversized glossy neon-green-and-black headphones around her head or neck, calm golden-amber eyes",
+      "canonical_outfit": "cropped lime-green, charcoal, and white Cunning Hares techwear jacket over a dark pleated mini-dress, orange-accented straps and sturdy street boots",
+      "hair_eye_lock": "silver-white bob hair, green-black headphones, calm golden-amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "chen_ak",
+      "name_zh": "陈",
+      "name_en": "Ch'en",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "ch'en (arknights)",
+      "aliases": [
+        "陈sir",
+        "chen",
+        "老陈"
+      ],
+      "identity_anchor": "Ch'en from Arknights, disciplined Lungmen officer with long deep navy-blue hair tied in a high ponytail with crimson ribbons, curved dark-grey dragon horns growing from her temples, fierce crimson-red eyes and a dark dragon tail",
+      "canonical_outfit": "crisp dark-navy and white L.G.D. police officer uniform jacket with red lapel accents, black shorts, tactical belt and tall dark boots",
+      "hair_eye_lock": "deep navy high ponytail, curved dragon horns, crimson eyes, dragon tail",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "muelsyse_ak",
+      "name_zh": "缪尔赛思",
+      "name_en": "Muelsyse",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "muelsyse (arknights)",
+      "aliases": [
+        "缪缪",
+        "miuersaisi"
+      ],
+      "identity_anchor": "Muelsyse from Arknights, graceful elf scientist with long wavy golden-blonde hair framed by delicate pointed elf ears and subtle botanical hair ornaments, bright clear emerald-green eyes",
+      "canonical_outfit": "sleek white-and-emerald Rhine Lab ecological coat over a fitted dark tunic, translucent water-droplet accents and crisp white boots",
+      "hair_eye_lock": "long wavy golden-blonde hair, pointed elf ears, bright emerald eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "kaltsit_ak",
+      "name_zh": "凯尔希",
+      "name_en": "Kal'tsit",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "kal'tsit (arknights)",
+      "aliases": [
+        "kaierxi",
+        "老女人"
+      ],
+      "identity_anchor": "Kal'tsit from Arknights, stern calm doctor with pale ash-blonde-grey medium hair, upright pale lynx-cat ears atop her head, sharp cool emerald-green eyes",
+      "canonical_outfit": "crisp white-and-obsidian Rhodes Island medical lab coat layered over a sleek black high-neck dress with emerald collar straps and dark boots",
+      "hair_eye_lock": "ash-blonde-grey hair, upright lynx ears, sharp emerald eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "mudrock_ak",
+      "name_zh": "泥岩",
+      "name_en": "Mudrock",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "mudrock (arknights)",
+      "aliases": [
+        "niyan",
+        "mudrock"
+      ],
+      "identity_anchor": "Mudrock from Arknights, gentle Sarkaz woman with long flowing silver-white hair, two slender curved dark-grey demon horns, calm luminous crimson-red eyes",
+      "canonical_outfit": "fitted dark-charcoal tactical undersuit with heavy weathered armored gauntlets, utility straps and rugged combat boots",
+      "hair_eye_lock": "long silver-white hair, dark curved demon horns, luminous crimson eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "silverash_ak",
+      "name_zh": "银灰",
+      "name_en": "SilverAsh",
+      "franchise_zh": "明日方舟",
+      "franchise_en": "Arknights",
+      "danbooru_tag": "silverash (arknights)",
+      "aliases": [
+        "yinhui",
+        "silverash"
+      ],
+      "identity_anchor": "SilverAsh from Arknights, aristocratic snow-leopard gentleman with swept-back silver-grey hair, rounded silver snow-leopard ears, piercing icy-blue eyes and a thick spotted snow-leopard tail",
+      "canonical_outfit": "luxurious charcoal-black military trench coat with heavy white fur collar draped over a tailored formal waistcoat, crimson tie and leather gloves",
+      "hair_eye_lock": "swept silver-grey hair, snow-leopard ears and tail, icy-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "asuna_ba",
+      "name_zh": "一之濑明日奈",
+      "name_en": "Ichinose Asuna",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "asuna (blue archive)",
+      "aliases": [
+        "明日奈",
+        "mingrinai"
+      ],
+      "identity_anchor": "Ichinose Asuna from Blue Archive, radiant tall girl with extraordinarily long straight warm-brown hair, delicate blue geometric Millennium halo above her head, bright cheerful sapphire-blue eyes",
+      "canonical_outfit": "classic black-and-white C&C ruffled maid dress with crisp white apron, lace headband, sheer dark thigh-high stockings and sleek loafers",
+      "hair_eye_lock": "very long straight brown hair, blue Millennium halo, sapphire-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "aru_ba",
+      "name_zh": "陆八魔阿露",
+      "name_en": "Rikuhachima Aru",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "aru (blue archive)",
+      "aliases": [
+        "阿露",
+        "alu",
+        "aru"
+      ],
+      "identity_anchor": "Rikuhachima Aru from Blue Archive, theatrical girl with long wavy salmon-pink hair, two sleek curved obsidian demon horns, dark crimson cross-ring halo above her head, vivid golden-amber eyes",
+      "canonical_outfit": "black-and-crimson fur-trimmed boss trench coat draped dramatically over her shoulders, crisp white shirt with red tie, pleated dark skirt and black demon tail",
+      "hair_eye_lock": "long wavy salmon-pink hair, curved black horns, golden-amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "aris_ba",
+      "name_zh": "天童爱丽丝",
+      "name_en": "Tendou Aris",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "aris (blue archive)",
+      "aliases": [
+        "爱丽丝",
+        "ailisi",
+        "alice"
+      ],
+      "identity_anchor": "Tendou Aris from Blue Archive, sweet petite girl with ultra-long straight jet-black hair reaching past her knees, bright cyan geometric square-ring halo above her head, innocent clear sapphire-blue eyes",
+      "canonical_outfit": "crisp white-and-navy Millennium sailor-style jacket with oversized cyan ribbon tie, pleated dark skirt and dark loafers",
+      "hair_eye_lock": "ultra-long straight black hair, cyan geometric halo, sapphire-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "kisaki_ba",
+      "name_zh": "龙华妃咲",
+      "name_en": "Ryuuge Kisaki",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "kisaki (blue archive)",
+      "aliases": [
+        "妃咲",
+        "feixiao_ba",
+        "kisaki"
+      ],
+      "identity_anchor": "Ryuuge Kisaki from Blue Archive, regal petite student council president with long jet-black hair tied in twin braided bun loops decorated with red tassels, glowing golden-crimson circular Shanhaijing halo, poised piercing dark-amber eyes",
+      "canonical_outfit": "ornate jet-black satin cheongsam embroidered with gleaming golden dragon motifs, high mandarin collar, sheer dark thigh-high stockings and sleek heels",
+      "hair_eye_lock": "jet-black twin braided buns with red tassels, crimson-gold halo, piercing dark eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "rio_ba",
+      "name_zh": "调月莉音",
+      "name_en": "Tsukatsuki Rio",
+      "franchise_zh": "蔚蓝档案",
+      "franchise_en": "Blue Archive",
+      "danbooru_tag": "rio (blue archive)",
+      "aliases": [
+        "莉音",
+        "liyin",
+        "rio"
+      ],
+      "identity_anchor": "Tsukatsuki Rio from Blue Archive, composed tall woman with very long straight jet-black hair with blunt fringe, sleek crimson-red geometric halo above her head, sharp crimson-red eyes",
+      "canonical_outfit": "tailored dark-charcoal Millennium executive blazer with crimson lining over a crisp white shirt, black pencil skirt, sheer black tights and crimson-soled heels",
+      "hair_eye_lock": "very long straight black hair, crimson geometric halo, sharp crimson eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "sakura_fate",
+      "name_zh": "间桐樱",
+      "name_en": "Sakura Matou",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "matou sakura",
+      "aliases": [
+        "jiantongying",
+        "sakura"
+      ],
+      "identity_anchor": "Sakura Matou from Fate, gentle girl with wavy deep-violet-purple shoulder-length hair pinned on the side with a bright red satin ribbon, soft melancholic violet eyes",
+      "canonical_outfit": "classic Homurahara Academy navy sailor-collar blazer with crisp white tie and pleated dark skirt (or cozy home apron over knit sweater)",
+      "hair_eye_lock": "wavy deep-violet hair with red ribbon and soft violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "mash_fate",
+      "name_zh": "玛修·基列莱特",
+      "name_en": "Mash Kyrielight",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "mash kyrielight",
+      "aliases": [
+        "学妹",
+        "maxiu",
+        "mash"
+      ],
+      "identity_anchor": "Mash Kyrielight from Fate/Grand Order, warm-hearted girl with soft pastel-lavender bob hair sweeping neatly over her right eye, thin red-rimmed oval glasses, gentle lilac-violet eye",
+      "canonical_outfit": "sleek obsidian-black and lavender Chaldea Demi-Servant armored dress with metallic shoulder pauldrons, white inner collar and armored boots",
+      "hair_eye_lock": "pastel-lavender bob covering right eye, red-rimmed glasses, lilac eye",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "ishtar_fate",
+      "name_zh": "伊什塔尔",
+      "name_en": "Ishtar",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "ishtar (fate)",
+      "aliases": [
+        "凛女神",
+        "yishitaer",
+        "ishtar"
+      ],
+      "identity_anchor": "Ishtar from Fate/Grand Order, radiant goddess with very long lustrous jet-black hair crowned by a golden crescent-and-feathered tiara headpiece, vivid glowing crimson-red eyes",
+      "canonical_outfit": "ornate royal-gold and crimson Babylonian goddess attire with jeweled collar, flowing translucent crimson waist sash, golden armbands and jeweled anklets",
+      "hair_eye_lock": "very long black hair, golden crescent tiara, glowing crimson eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "scathach_fate",
+      "name_zh": "斯卡哈",
+      "name_en": "Scathach",
+      "franchise_zh": "Fate",
+      "franchise_en": "Fate",
+      "danbooru_tag": "scathach (fate)",
+      "aliases": [
+        "师匠",
+        "sikaha",
+        "scathach"
+      ],
+      "identity_anchor": "Scathach from Fate/Grand Order, majestic warrior queen with very long flowing deep-crimson-violet hair, piercing glowing crimson-red eyes",
+      "canonical_outfit": "form-fitting obsidian-black and dark-violet Celtic warrior bodysuit accented with bright crimson sash ribbons, metallic silver shoulder trim and thigh-high boots",
+      "hair_eye_lock": "very long deep-crimson-violet hair and piercing crimson eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "kiana_hi3",
+      "name_zh": "琪亚娜",
+      "name_en": "Kiana Kaslana",
+      "franchise_zh": "崩坏3",
+      "franchise_en": "Honkai Impact 3rd",
+      "danbooru_tag": "kiana kaslana",
+      "aliases": [
+        "草履虫",
+        "qiyana",
+        "kiana"
+      ],
+      "identity_anchor": "Kiana Kaslana from Honkai Impact 3rd, radiant girl with long flowing snowy-white hair styled in a high sweeping ponytail (or twin braids), vivid glowing sapphire-blue eyes",
+      "canonical_outfit": "elegant white, royal-violet, and gold Herrscher of Finality combat gown with starry cape accents, sleek dark gloves and white heeled boots",
+      "hair_eye_lock": "long snowy-white hair and vivid sapphire-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "raiden_mei_hi3",
+      "name_zh": "雷电芽衣",
+      "name_en": "Raiden Mei",
+      "franchise_zh": "崩坏3",
+      "franchise_en": "Honkai Impact 3rd",
+      "danbooru_tag": "raiden mei",
+      "aliases": [
+        "芽衣",
+        "yayi",
+        "mei"
+      ],
+      "identity_anchor": "Raiden Mei from Honkai Impact 3rd, graceful tall woman with very long straight deep-indigo-violet hair, poised luminous violet-indigo eyes",
+      "canonical_outfit": "sleek crimson, obsidian, and violet cyber-samurai battlesuit with flowing red ribbon accents, armored gauntlets and tall heeled boots",
+      "hair_eye_lock": "very long deep-indigo-violet hair and luminous violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "gojo_satoru",
+      "name_zh": "五条悟",
+      "name_en": "Gojo Satoru",
+      "franchise_zh": "咒术回战",
+      "franchise_en": "Jujutsu Kaisen",
+      "danbooru_tag": "gojo satoru",
+      "aliases": [
+        "wutiaowu",
+        "gojo"
+      ],
+      "identity_anchor": "Gojo Satoru from Jujutsu Kaisen, tall charismatic sorcerer with spiky snowy-white hair, unmistakably luminous crystalline sky-blue Six Eyes with white eyelashes (or sleek black blindfold / round dark sunglasses)",
+      "canonical_outfit": "minimalist jet-black high-collared Jujutsu Tech uniform jacket with dark trousers and sleek black boots",
+      "hair_eye_lock": "spiky snowy-white hair and luminous crystalline sky-blue Six Eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "nezuko_kny",
+      "name_zh": "灶门祢豆子",
+      "name_en": "Nezuko Kamado",
+      "franchise_zh": "鬼灭之刃",
+      "franchise_en": "Kimetsu no Yaiba",
+      "danbooru_tag": "kamado nezuko",
+      "aliases": [
+        "祢豆子",
+        "midouzi",
+        "nezuko"
+      ],
+      "identity_anchor": "Nezuko Kamado from Kimetsu no Yaiba, long wavy black hair fading vividly into warm flame-orange tips pinned with a small pink ribbon, signature green bamboo muzzle tied with a red ribbon, big bright rosy-pink eyes",
+      "canonical_outfit": "classic pale-pink hemp-leaf patterned kimono with red-and-white checkered obi sash, dark brown haori coat and traditional leg wraps",
+      "hair_eye_lock": "wavy black-to-orange hair, green bamboo gag, bright pink eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "shinobu_kny",
+      "name_zh": "蝴蝶忍",
+      "name_en": "Shinobu Kocho",
+      "franchise_zh": "鬼灭之刃",
+      "franchise_en": "Kimetsu no Yaiba",
+      "danbooru_tag": "kocho shinobu",
+      "aliases": [
+        "hudieren",
+        "shinobu"
+      ],
+      "identity_anchor": "Shinobu Kocho from Kimetsu no Yaiba, graceful woman with jet-black hair fading to deep-violet tips pinned up at the back with a large pale-violet butterfly ornament, serene luminous deep-violet insect-like eyes",
+      "canonical_outfit": "dark Demon Slayer Corps uniform layered beneath an iconic ivory-white haori patterned like translucent teal-and-pink butterfly wings",
+      "hair_eye_lock": "black-to-violet hair with butterfly ornament and deep-violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "rei_eva",
+      "name_zh": "绫波丽",
+      "name_en": "Rei Ayanami",
+      "franchise_zh": "新世纪福音战士",
+      "franchise_en": "Neon Genesis Evangelion",
+      "danbooru_tag": "ayanami rei",
+      "aliases": [
+        "lingboli",
+        "rei"
+      ],
+      "identity_anchor": "Rei Ayanami from Neon Genesis Evangelion, quiet ethereal girl with short pale glacier-blue bob haircut with wispy bangs, piercing translucent ruby-red eyes",
+      "canonical_outfit": "iconic crisp white-and-black futuristic Plugsuit 00 (or classic white-and-blue Tokyo-3 school uniform with crimson ribbon)",
+      "hair_eye_lock": "short pale glacier-blue bob hair and ruby-red eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "asuka_eva",
+      "name_zh": "明日香",
+      "name_en": "Asuka Langley",
+      "franchise_zh": "新世纪福音战士",
+      "franchise_en": "Neon Genesis Evangelion",
+      "danbooru_tag": "souryuu asuka langley",
+      "aliases": [
+        "mingrixiang",
+        "asuka"
+      ],
+      "identity_anchor": "Asuka Langley from Neon Genesis Evangelion, fiery girl with very long wavy auburn-ginger hair clipped with twin red-and-white A10 interface clips on both sides, sharp sparkling sapphire-blue eyes",
+      "canonical_outfit": "iconic glossy crimson-red futuristic Plugsuit 02 (or crisp white-and-blue Tokyo-3 school uniform)",
+      "hair_eye_lock": "long wavy ginger hair, twin red interface hairclips, sapphire-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "chisato_lycoris",
+      "name_zh": "锦木千束",
+      "name_en": "Chisato Nishikigi",
+      "franchise_zh": "莉可丽丝",
+      "franchise_en": "Lycoris Recoil",
+      "danbooru_tag": "nishikigi chisato",
+      "aliases": [
+        "千束",
+        "qianshu",
+        "chisato"
+      ],
+      "identity_anchor": "Chisato Nishikigi from Lycoris Recoil, radiant cheerful girl with short golden-blonde bob haircut tied on the left side with a bright crimson-red satin ribbon bow, sparkling vivid crimson-red eyes",
+      "canonical_outfit": "iconic bright crimson-red First-Rank Lycoris belted school dress uniform with navy collar, white ribbon accents, dark navy socks and brown loafers",
+      "hair_eye_lock": "golden-blonde bob with red side ribbon and sparkling crimson eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "takina_lycoris",
+      "name_zh": "井之上泷奈",
+      "name_en": "Takina Inoue",
+      "franchise_zh": "莉可丽丝",
+      "franchise_en": "Lycoris Recoil",
+      "danbooru_tag": "inoue takina",
+      "aliases": [
+        "泷奈",
+        "longnai",
+        "takina"
+      ],
+      "identity_anchor": "Takina Inoue from Lycoris Recoil, composed girl with long straight lustrous jet-black hair with neat blunt bangs, cool clear slate-blue eyes",
+      "canonical_outfit": "crisp deep-navy Second-Rank Lycoris belted dress uniform with red-accented ribbon tie, white cuffs, dark socks and neat loafers",
+      "hair_eye_lock": "long straight jet-black hair and cool slate-blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "ai_hoshino",
+      "name_zh": "星野爱",
+      "name_en": "Ai Hoshino",
+      "franchise_zh": "我推的孩子",
+      "franchise_en": "Oshi no Ko",
+      "danbooru_tag": "hoshino ai",
+      "aliases": [
+        "小爱",
+        "xingyeai"
+      ],
+      "identity_anchor": "Ai Hoshino from Oshi no Ko, dazzling pop idol with long lustrous deep-violet hair tied on one side with a bright bunny-ear hair ornament, unmistakable glowing violet eyes sparkling with bright white six-pointed stars",
+      "canonical_outfit": "sparkling crimson-pink and white frilled B-Komachi stage idol dress adorned with golden stars, ribbons and sheer ruffled sleeves",
+      "hair_eye_lock": "long deep-violet hair, bunny hair ornament, glowing star-pupil violet eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "cc_geass",
+      "name_zh": "C.C.",
+      "name_en": "C.C.",
+      "franchise_zh": "叛逆的鲁路修",
+      "franchise_en": "Code Geass",
+      "danbooru_tag": "c.c.",
+      "aliases": [
+        "cc",
+        "魔女cc"
+      ],
+      "identity_anchor": "C.C. from Code Geass, enigmatic slender woman with very long cascading chartreuse-lime-green straight hair, calm piercing golden-amber eyes",
+      "canonical_outfit": "classic cream-white and black collared long-sleeve outfit (or sleek black Ashford Academy jacket with golden trim)",
+      "hair_eye_lock": "very long lime-green straight hair and piercing golden-amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "yukino_oregairu",
+      "name_zh": "雪之下雪乃",
+      "name_en": "Yukino Yukinoshita",
+      "franchise_zh": "我的青春恋爱物语果然有问题",
+      "franchise_en": "Oregairu",
+      "danbooru_tag": "yukinoshita yukino",
+      "aliases": [
+        "雪乃",
+        "xuenai",
+        "yukino"
+      ],
+      "identity_anchor": "Yukino Yukinoshita from Oregairu, elegant cool-beauty student with very long straight jet-black hair tied symmetrically with twin small red ribbons at the temples, clear sapphire-blue eyes",
+      "canonical_outfit": "crisp navy-blue Sobu High School blazer over white shirt with crimson ribbon bow, pleated plaid skirt and black thigh-high stockings",
+      "hair_eye_lock": "very long straight black hair with tiny red ribbons and cool blue eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "power_csm",
+      "name_zh": "帕瓦",
+      "name_en": "Power",
+      "franchise_zh": "链锯人",
+      "franchise_en": "Chainsaw Man",
+      "danbooru_tag": "power (chainsaw man)",
+      "aliases": [
+        "pawa",
+        "power"
+      ],
+      "identity_anchor": "Power from Chainsaw Man, wild chaotic Blood Fiend with long messy pale strawberry-blonde hair, two prominent crimson-red devil horns atop her head, sharp golden-red eyes with distinct cross-shaped pupils and tiny sharp fangs",
+      "canonical_outfit": "casual unbuttoned white Public Safety shirt with messy black necktie, dark blazer jacket and fitted dark trousers",
+      "hair_eye_lock": "messy strawberry-blonde hair, crimson devil horns, red-gold cross-pupil eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    },
+    {
+      "id": "ryo_bocchi",
+      "name_zh": "山田凉",
+      "name_en": "Ryo Yamada",
+      "franchise_zh": "孤独摇滚！",
+      "franchise_en": "Bocchi the Rock!",
+      "danbooru_tag": "yamada ryo",
+      "aliases": [
+        "凉",
+        "shantianliang",
+        "ryo"
+      ],
+      "identity_anchor": "Ryo Yamada from Bocchi the Rock!, cool deadpan bassist with asymmetrical royal-blue bob haircut (longer on one side) pinned with two tiny yellow hairpins, calm golden-amber eyes and a small mole on her chin",
+      "canonical_outfit": "minimalist dark-navy high school sailor blazer or oversized cool streetwear shirt with relaxed trousers",
+      "hair_eye_lock": "asymmetrical royal-blue bob with yellow hairpins and golden-amber eyes",
+      "fidelity": "medium",
+      "fidelity_label": "中度还原"
+    }
+  ]
+}

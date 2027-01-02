@@ -1,0 +1,1081 @@
+{
+  "outfit_categories": [
+    "日常通勤",
+    "华丽礼服",
+    "国风汉服",
+    "赛博机能",
+    "四季穿搭"
+  ],
+  "builtin_outfit_presets": [
+    {
+      "id": "out_01",
+      "name_zh": "白衬衫 + 格纹百褶裙",
+      "category": "日常通勤",
+      "prompt_en": "wearing a crisp tucked-in white button-up shirt with rolled cuffs, slim dark necktie, navy plaid pleated mini skirt, knee-high socks and brown leather loafers",
+      "tags": [
+        "学院",
+        "日常",
+        "衬衫"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_02",
+      "name_zh": "奶油针织开衫 + 碎花连衣裙",
+      "category": "日常通勤",
+      "prompt_en": "wearing a soft cream chunky-knit cardigan loosely draped over a light floral chiffon sundress, delicate pearl necklace and woven leather crossbody bag",
+      "tags": [
+        "温柔",
+        "约会",
+        "针织"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_03",
+      "name_zh": "复古牛仔夹克 + 白T热裤",
+      "category": "日常通勤",
+      "prompt_en": "wearing a cropped washed-indigo denim jacket over a fitted white rib-knit tee, high-waisted denim shorts, leather belt and classic canvas sneakers",
+      "tags": [
+        "街头",
+        "活力",
+        "牛仔"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_04",
+      "name_zh": "极简法式风衣 + 高领针织",
+      "category": "日常通勤",
+      "prompt_en": "wearing a tailored camel double-breasted trench coat with waist belt over an ivory ribbed turtleneck sweater, charcoal wide-leg trousers and ankle boots",
+      "tags": [
+        "通勤",
+        "法式",
+        "风衣"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_05",
+      "name_zh": "慵懒oversize卫衣 + 百褶短裙",
+      "category": "日常通勤",
+      "prompt_en": "wearing an oversized slouchy heather-grey zip-up hoodie slipping off one shoulder over a black cropped camisole, dark pleated skirt and white crew socks",
+      "tags": [
+        "宅家",
+        "慵懒",
+        "卫衣"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_06",
+      "name_zh": "知性小香风短外套 + 半裙",
+      "category": "日常通勤",
+      "prompt_en": "wearing an ivory tweed cropped collarless jacket with gold braided trim and pearl buttons over a silk blouse, matching high-waisted tweed mini skirt",
+      "tags": [
+        "名媛",
+        "小香风",
+        "通勤"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_07",
+      "name_zh": "日系水手服 · 夏日白蓝",
+      "category": "日常通勤",
+      "prompt_en": "wearing a classic crisp white Japanese summer sailor uniform with navy collar stripes, silk crimson neckerchief bow, navy pleated skirt and white socks",
+      "tags": [
+        "校园",
+        "水手服",
+        "清纯"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_08",
+      "name_zh": "日系水手服 · 暗黑金边",
+      "category": "日常通勤",
+      "prompt_en": "wearing a sleek matte-black Japanese sailor uniform with gold trim lines, deep crimson silk ribbon tie, dark pleated skirt and sheer black thigh-high stockings",
+      "tags": [
+        "校园",
+        "暗黑",
+        "酷飒"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_09",
+      "name_zh": "咖啡馆复古围裙女仆装",
+      "category": "日常通勤",
+      "prompt_en": "wearing a refined Victorian café maid dress in espresso-brown and cream with ruffled lace apron, puffed short sleeves, bow collar and Mary Jane shoes",
+      "tags": [
+        "女仆",
+        "复古",
+        "咖啡馆"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_10",
+      "name_zh": "都市干练西装套装",
+      "category": "日常通勤",
+      "prompt_en": "wearing a sharp tailored slate-charcoal blazer over a satin ivory camisole, slim silver pendant necklace, high-waisted tailored trousers and sleek heels",
+      "tags": [
+        "御姐",
+        "西装",
+        "职场"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_11",
+      "name_zh": "星河深蓝一字肩长礼服",
+      "category": "华丽礼服",
+      "prompt_en": "wearing an ethereal off-shoulder midnight-blue tulle evening gown shimmering with silver constellation embroidery, sheer elbow gloves and sapphire pendant",
+      "tags": [
+        "星空",
+        "晚礼服",
+        "梦幻"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_12",
+      "name_zh": "象牙白蕾丝婚纱礼服",
+      "category": "华丽礼服",
+      "prompt_en": "wearing an exquisite ivory satin and French lace bridal gown with delicate pearl bodice, layered cathedral veil, satin ribbon corset back and bouquet accents",
+      "tags": [
+        "婚纱",
+        "圣洁",
+        "蕾丝"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_13",
+      "name_zh": "暗红丝绒哥特束腰洋装",
+      "category": "华丽礼服",
+      "prompt_en": "wearing an ornate deep-crimson velvet Gothic Lolita dress with black Chantilly lace ruffles, gold chain cross accents, laced corset bodice and sheer black gloves",
+      "tags": [
+        "哥特",
+        "丝绒",
+        "巴洛克"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_14",
+      "name_zh": "香槟金亮片抹胸宴会裙",
+      "category": "华丽礼服",
+      "prompt_en": "wearing a luminous champagne-gold sequined strapless cocktail gown with draped silk shawl, diamond drop earrings and delicate gold wrist chain",
+      "tags": [
+        "宴会",
+        "鎏金",
+        "高贵"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_15",
+      "name_zh": "白金圣殿骑士礼装",
+      "category": "华丽礼服",
+      "prompt_en": "wearing an aristocratic white-and-gold ceremonial knight tunic with sculpted silver shoulder pauldrons, royal-blue inner capelet, gold aiguillette cords and leather gloves",
+      "tags": [
+        "骑士",
+        "史诗",
+        "礼装"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_16",
+      "name_zh": "芭蕾天鹅绒舞裙",
+      "category": "华丽礼服",
+      "prompt_en": "wearing a graceful classical ballet costume featuring a pearl-embroidered white velvet bodice, translucent layered organza tutu skirt and satin ribbon pointe shoes",
+      "tags": [
+        "芭蕾",
+        "优雅",
+        "舞台"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_17",
+      "name_zh": "黑金丝绸露背晚礼服",
+      "category": "华丽礼服",
+      "prompt_en": "wearing a sleek obsidian-black silk-satin backless evening gown with delicate gold chain shoulder straps, high side slit and matching black opera gloves",
+      "tags": [
+        "暗夜",
+        "黑金",
+        "魅惑"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_18",
+      "name_zh": "粉白洛可可甜系茶会裙",
+      "category": "华丽礼服",
+      "prompt_en": "wearing a pastel sakura-pink and cream Rococo tea-party dress adorned with silk bows, tiered Chantilly lace petticoat, rose corsages and pearl choker",
+      "tags": [
+        "洛可可",
+        "甜美",
+        "蕾丝"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_19",
+      "name_zh": "舞台歌姬流光演出服",
+      "category": "华丽礼服",
+      "prompt_en": "wearing a dazzling pop-idol stage performance dress with iridescent crystal bodice, layered asymmetrical chiffon skirt, holographic ribbons, choker and fingerless stage gloves",
+      "tags": [
+        "偶像",
+        "舞台",
+        "闪耀"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_20",
+      "name_zh": "青瓷宋制褙子百迭裙",
+      "category": "国风汉服",
+      "prompt_en": "wearing an elegant Song-dynasty celadon-jade sheer silk beizi outer robe embroidered with bamboo leaves over a cream inner camisole and pleated bai-die long skirt",
+      "tags": [
+        "宋制",
+        "清雅",
+        "汉服"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_21",
+      "name_zh": "朱红鎏金唐制齐胸襦裙",
+      "category": "国风汉服",
+      "prompt_en": "wearing a lavish Tang-dynasty crimson-and-gold chest-high ruqun silk gown with flowing translucent gold-dusted pibo ribbon shawl and ornate phoenix hairpin",
+      "tags": [
+        "唐制",
+        "华贵",
+        "红金"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_22",
+      "name_zh": "水墨竹影新中式侠女装",
+      "category": "国风汉服",
+      "prompt_en": "wearing a sleek Neo-Chinese martial heroine outfit in ink-black and snow-white silk with ink-wash bamboo embroidery, cinched jade-tasseled waist sash and billowing split sleeves",
+      "tags": [
+        "新中式",
+        "侠女",
+        "水墨"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_23",
+      "name_zh": "素白仙侠轻纱广袖长袍",
+      "category": "国风汉服",
+      "prompt_en": "wearing an ethereal snow-white xianxia immortal robe with gossamer pale-cyan layered sleeves, silver cloud embroidery, floating silk ribbons and jade waist pendant",
+      "tags": [
+        "仙侠",
+        "白衣",
+        "飘逸"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_24",
+      "name_zh": "暗红织金明制马面裙",
+      "category": "国风汉服",
+      "prompt_en": "wearing a refined Ming-dynasty cream silk stand-collar ao jacket with gold cloud frogs paired with a sumptuous deep-crimson gold-brocade mamian pleated skirt",
+      "tags": [
+        "明制",
+        "马面裙",
+        "端庄"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_25",
+      "name_zh": "改良旗袍 · 青花瓷韵",
+      "category": "国风汉服",
+      "prompt_en": "wearing a modern fitted ivory silk cheongsam qipao painted with cobalt blue-and-white porcelain floral motifs, delicate frog buttons, jade earrings and sheer shawl",
+      "tags": [
+        "旗袍",
+        "青花",
+        "温婉"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_26",
+      "name_zh": "红金贺岁绒边新中式斗篷",
+      "category": "国风汉服",
+      "prompt_en": "wearing a festive New Year crimson velvet Neo-Chinese capelet trimmed with plush white faux fur, golden cloud brocade dress underneath and red silk tassel knots",
+      "tags": [
+        "新年",
+        "贺岁",
+        "斗篷"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_27",
+      "name_zh": "敦煌飞天橘金飘带舞衣",
+      "category": "国风汉服",
+      "prompt_en": "wearing an opulent Dunhuang apsara dancer costume in mineral-turquoise, vermilion and antique gold silk with jeweled chest collar, waist chimes and billowing celestial ribbons",
+      "tags": [
+        "敦煌",
+        "飞天",
+        "异域"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_28",
+      "name_zh": "黑金锦衣暗纹立领风衣",
+      "category": "国风汉服",
+      "prompt_en": "wearing a cool contemporary Neo-Chinese black jacquard stand-collar long coat with subtle gold dragon-cloud embroidery, silver frog clasps and dark tailored innerwear",
+      "tags": [
+        "新中式",
+        "酷飒",
+        "黑金"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_29",
+      "name_zh": "暗黑机能风冲锋外套",
+      "category": "赛博机能",
+      "prompt_en": "wearing a sleek matte-black techwear cropped shell jacket with neon-cyan reflective straps, multi-pocket tactical harness, fingerless gloves and cargo straps",
+      "tags": [
+        "机能",
+        "街头",
+        "暗黑"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_30",
+      "name_zh": "纯白科幻战术紧身驾驶服",
+      "category": "赛博机能",
+      "prompt_en": "wearing a futuristic pearl-white and metallic-silver streamlined sci-fi plugsuit with subtle glowing cyan circuit seam lines and sleek carbon-fiber collar armor",
+      "tags": [
+        "科幻",
+        "驾驶服",
+        "未来"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_31",
+      "name_zh": "霓虹赛博透明PVC雨衣",
+      "category": "赛博机能",
+      "prompt_en": "wearing an iridescent translucent holographic PVC rain jacket over a sleek black cyber-street cropped top, neon-magenta utility belt and glowing visor straps",
+      "tags": [
+        "赛博朋克",
+        "霓虹",
+        "雨衣"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_32",
+      "name_zh": "星际宇航轻甲探索服",
+      "category": "赛博机能",
+      "prompt_en": "wearing a sleek pearl-white and champagne-gold lightweight sci-fi explorer spacesuit with glowing core emblem, articulated shoulder guards and utility wristbands",
+      "tags": [
+        "星际",
+        "科幻",
+        "探索"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_33",
+      "name_zh": "废土朋克皮夹克护目镜",
+      "category": "赛博机能",
+      "prompt_en": "wearing a weathered dark-brown cropped leather biker jacket with brass buckles, distressed scarf, tactical shoulder strap, fingerless leather gloves and denim cargo pants",
+      "tags": [
+        "废土",
+        "机车",
+        "皮衣"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_34",
+      "name_zh": "暗影特工战术风衣",
+      "category": "赛博机能",
+      "prompt_en": "wearing a sharp midnight-navy tactical long coat with asymmetrical lapels, matte-black turtleneck, leather shoulder holster strap and sleek dark combat boots",
+      "tags": [
+        "特工",
+        "战术",
+        "干练"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_35",
+      "name_zh": "Y2K千禧银色金属街头装",
+      "category": "赛博机能",
+      "prompt_en": "wearing a trendy Y2K metallic-silver cropped puffer vest over a mesh graphic long-sleeve top, pleated cargo mini skirt, chunky chain belt and futuristic headphones",
+      "tags": [
+        "Y2K",
+        "千禧",
+        "潮流"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_36",
+      "name_zh": "黑红工业风摇滚舞台装",
+      "category": "赛博机能",
+      "prompt_en": "wearing an edgy black-and-crimson punk rock outfit featuring a studded asymmetrical leather vest, plaid pleated skirt with silver chains, spiked choker and fishnet sleeves",
+      "tags": [
+        "摇滚",
+        "朋克",
+        "黑红"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_37",
+      "name_zh": "春日樱花针织背心套装",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a soft pastel-pink diamond-knit sweater vest layered over a puff-sleeve white blouse, airy cream pleated midi skirt and satin ribbon hair tie",
+      "tags": [
+        "春季",
+        "樱花",
+        "清新"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_38",
+      "name_zh": "盛夏海滨清凉泳装 + 防晒衫",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a stylish sailor-inspired navy-and-white sporty swimsuit layered under an unbuttoned breezy translucent white linen UV beach shirt and shell ankle bracelet",
+      "tags": [
+        "夏季",
+        "海边",
+        "泳装"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_39",
+      "name_zh": "夏日烟火祭典碎花浴衣",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a traditional pastel summer cotton yukata patterned with delicate morning glories and gold goldfish, tied cleanly with a bright satin obi sash and silk cord",
+      "tags": [
+        "夏季",
+        "浴衣",
+        "烟火"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_40",
+      "name_zh": "盛夏法式泡泡袖白连衣裙",
+      "category": "四季穿搭",
+      "prompt_en": "wearing an airy pure-white cotton-linen summer sundress with delicate puff sleeves, square neckline, lace hem trim and a woven straw sun hat hanging on back",
+      "tags": [
+        "夏季",
+        "白裙",
+        "治愈"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_41",
+      "name_zh": "秋日焦糖毛呢大衣 + 贝雷帽",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a warm caramel-brown wool beret, cozy oatmeal turtleneck sweater, plaid wool mini skirt, tailored espresso trench coat and warm knee-high boots",
+      "tags": [
+        "秋季",
+        "复古",
+        "大衣"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_42",
+      "name_zh": "秋日学院菱格毛衣 + 围巾",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a classic burgundy-and-cream argyle knit pullover sweater over a collared shirt, dark pleated skirt and a soft camel plaid cashmere scarf",
+      "tags": [
+        "秋季",
+        "学院",
+        "暖色"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_43",
+      "name_zh": "冬日奶白羊羔毛外套 + 围巾",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a plush milky-white shearling fleece winter jacket over a cable-knit turtleneck, thick cozy taupe fringed knit scarf, knitted mittens and earmuffs",
+      "tags": [
+        "冬季",
+        "落雪",
+        "软萌"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_44",
+      "name_zh": "冬日圣诞红白绒球斗篷",
+      "category": "四季穿搭",
+      "prompt_en": "wearing a cozy winter crimson velvet hooded capelet trimmed with fluffy white fur and pom-pom ties over a cream knitted sweater dress and warm winter boots",
+      "tags": [
+        "冬季",
+        "圣诞",
+        "节日"
+      ],
+      "source": "builtin"
+    },
+    {
+      "id": "out_45",
+      "name_zh": "居家软萌云朵睡衣",
+      "category": "四季穿搭",
+      "prompt_en": "wearing cozy pastel sky-blue and white striped cotton lounge pajamas with ruffled collar, soft knit cardigan and fluffy plush house slippers",
+      "tags": [
+        "居家",
+        "睡衣",
+        "治愈"
+      ],
+      "source": "builtin"
+    }
+  ],
+  "outfit_vibe_themes": [
+    {
+      "id": "random",
+      "icon": "🎲",
+      "label": "全类盲盒",
+      "desc": "从全部 12 大穿搭风格中随机抽选并无限原创发散",
+      "prompt_brief": "Surprise fashion blend — pick a fresh, visually striking aesthetic direction (daily chic, girlfriend date, Neo-Chinese, street Y2K, ethereal gown, campus, vacation, cyber, fantasy, etc.) and invent a completely original coordinated outfit."
+    },
+    {
+      "id": "daily",
+      "icon": "☕",
+      "label": "日常系",
+      "desc": "松弛感通勤、日系森女、法式随性、咖啡馆针织、复古牛仔等无限发散",
+      "prompt_brief": "Effortless everyday fashion (日常系): Japanese/Korean casual chic, relaxed French street wear, cozy knitwear layering, crisp shirts, vintage denim, café strolls, minimalist clean-fit silhouettes with authentic fabric textures and natural everyday accessories."
+    },
+    {
+      "id": "girlfriend",
+      "icon": "💕",
+      "label": "女友系",
+      "desc": "温柔约会、心动初恋、男友风宽松衬衫、露肩软糯针织、纯欲清甜等",
+      "prompt_brief": "Charming girlfriend date aesthetic (女友系): soft romantic silhouette, gentle pastel or warm cream palette, off-shoulder knitwear, airy chiffon skirts, oversized boyfriend shirt styling, delicate ribbons/chokers/pearl jewelry, sweet intimate date-night or afternoon charm."
+    },
+    {
+      "id": "ancient_cn",
+      "icon": "🏮",
+      "label": "古风系",
+      "desc": "宋制清雅、唐制华贵、明制端庄、新中式改良旗袍、水墨侠女、仙侠飘纱、敦煌等",
+      "prompt_brief": "Chinese traditional & Neo-Chinese aesthetic (古风系): richly varied across Song/Tang/Ming/Wei-Jin Hanfu, modern Neo-Chinese cheongsam, ink-wash wuxia martial attire, ethereal xianxia silk robes, or Dunhuang mineral-pigment silk with intricate embroidery, jade pendants, hairpins, and flowing sashes."
+    },
+    {
+      "id": "campus",
+      "icon": "🎓",
+      "label": "学院系",
+      "desc": "日系水手服变体、英伦格纹西装、复古常春藤针织背心、美术生背带裙等",
+      "prompt_brief": "Preppy & Academy aesthetic (学院系): creative takes on Japanese sailor uniforms, British blazer & argyle sweater vests, Ivy League pleated skirts, art-student pinafore dresses, ribbon ties, satchels, knee-high socks and classic loafers."
+    },
+    {
+      "id": "sweet_cool",
+      "icon": "⚡",
+      "label": "甜酷辣妹系",
+      "desc": "Y2K 辣妹、挂脖短上衣、皮衣叠纱裙、美式复古街头、金属链条与个性叠穿",
+      "prompt_brief": "Sweet-and-edgy street fashion (甜酷辣妹系): Y2K trends, cropped halter/zip tops, cropped leather or moto jackets layered with lace/pleated mini skirts, cargo hardware, silver chain belts, leg warmers, headphones, bold contrast styling."
+    },
+    {
+      "id": "luxury_gown",
+      "icon": "✨",
+      "label": "轻奢礼服系",
+      "desc": "高定晚宴长裙、星空薄纱、法式缎面鱼尾、香槟亮片、芭蕾优雅、歌剧院丝绒",
+      "prompt_brief": "Haute-couture & luxury eveningwear (轻奢礼服系): exquisite evening gowns, starry tulle, silk satin mermaid silhouettes, velvet opera dresses, ballet-inspired organza layers, crystal/pearl embroidery, opera gloves and statement jewelry."
+    },
+    {
+      "id": "cyber_tech",
+      "icon": "🛸",
+      "label": "赛博机能系",
+      "desc": "机能冲锋短外套、战术绑带、透明霓虹 PVC、科幻轻甲、废土机车皮衣",
+      "prompt_brief": "Cyberpunk & Techwear fashion (赛博机能系): technical shell jackets, holographic translucent PVC layers, asymmetric tactical straps and buckles, futuristic streamlined plugsuits, subtle glowing trim, utilitarian pockets and cyber streetwear."
+    },
+    {
+      "id": "fantasy_magic",
+      "icon": "🔮",
+      "label": "幻想魔法系",
+      "desc": "星象魔女斗篷、圣殿轻甲、精灵森系织花、蒸汽朋克马甲、童话洛可可茶会",
+      "prompt_brief": "High-fantasy & magical couture (幻想魔法系): astral witch cloaks, ornate ceremonial knight tunics, elven botanical silk embroidery, steampunk brass corsets, fairy-tale Rococo tea dresses, arcane trinkets and luminous fabric trims."
+    },
+    {
+      "id": "office_lady",
+      "icon": "💼",
+      "label": "职场御姐系",
+      "desc": "利落剪裁西装、真丝飘带衬衫、赫本风收腰大衣、高冷黑金大衣、建筑感剪裁",
+      "prompt_brief": "Sophisticated chic & modern executive woman (职场御姐系): sharply tailored blazers, flowing silk bow-blouses, belted architectural trench/wool coats, high-waisted pencil skirts or wide trousers, minimalist gold/silver jewelry and sleek heels."
+    },
+    {
+      "id": "vacation",
+      "icon": "🏖️",
+      "label": "度假海岛系",
+      "desc": "法式碎花露背长裙、轻透亚麻罩衫、夏日浴衣、波西米亚流苏、草编帽海风穿搭",
+      "prompt_brief": "Breezy resort & holiday fashion (度假海岛系): flowing floral backless maxi dresses, translucent linen cover-ups over resort swimwear, bohemian lace and woven straw sun hats, summer festival yukata, shell jewelry and airy coastal textures."
+    },
+    {
+      "id": "gothic_dark",
+      "icon": "🥀",
+      "label": "暗黑哥特系",
+      "desc": "哥特蕾丝束腰洋装、暗红丝绒斗篷、银饰暗黑摇滚、吸血鬼贵族复古礼装",
+      "prompt_brief": "Dark romantic & Gothic fashion (暗黑哥特系): dramatic black/burgundy velvet corsets, Chantilly lace tiers, Victorian high collars, antique silver crosses and chains, gothic aristocrat capes, sheer dark stockings and buckled boots."
+    },
+    {
+      "id": "sporty",
+      "icon": "🎾",
+      "label": "运动活力系",
+      "desc": "复古网球百褶裙、美式棒球夹克、芭蕾风运动套装、街头滑板卫衣、冬日滑雪风",
+      "prompt_brief": "Athleisure & sporty chic (运动活力系): crisp tennis pleated sets, vintage varsity bomber jackets, balletcore wrap athletic tops, energetic skater hoodies, sleek ski-resort puffer sets, sporty socks and stylish sneakers."
+    }
+  ],
+  "offline_weave_pools": {
+    "daily": {
+      "palettes": [
+        "oatmeal and cream",
+        "soft sage green and ivory",
+        "washed indigo and crisp white",
+        "warm caramel and milk-tea beige",
+        "misty slate-blue and off-white",
+        "muted terracotta and ecru",
+        "charcoal grey and soft blush"
+      ],
+      "tops": [
+        "a relaxed French linen button-up shirt with half-rolled sleeves",
+        "a cozy ribbed knit turtleneck sweater",
+        "a cropped waffle-knit cardigan with tortoiseshell buttons",
+        "a lightweight striped Breton cotton pullover",
+        "a slouchy half-zip sweatshirt",
+        "a tucked-in square-neck puff-sleeve cotton blouse",
+        "a soft cashmere boat-neck sweater"
+      ],
+      "layers": [
+        "",
+        "layered under an unbuttoned tailored trench coat",
+        "with a lightweight knit sweater casually draped over her shoulders",
+        "layered under a cropped washed denim jacket",
+        "paired with a structured tweed vest",
+        "under a relaxed oversized wool blazer"
+      ],
+      "bottoms": [
+        "high-waisted pleated wide-leg trousers",
+        "an airy A-line midi skirt with soft movement",
+        "vintage straight-leg denim jeans with a slim leather belt",
+        "a tailored mini wrap skirt",
+        "a flowy floral chiffon midi skirt",
+        "corduroy high-waisted culottes"
+      ],
+      "acc": [
+        "a minimalist gold pendant necklace and leather crossbody bag",
+        "delicate pearl stud earrings and a silk neck scarf",
+        "a vintage wristwatch and canvas tote bag",
+        "a soft wool beret and thin-rim glasses",
+        "a subtle ribbon hair clip and dainty layered bracelets"
+      ],
+      "shoes": [
+        "brown leather loafers with white crew socks",
+        "clean retro canvas sneakers",
+        "sleek suede ankle boots",
+        "ballet flats with delicate bow straps"
+      ]
+    },
+    "girlfriend": {
+      "palettes": [
+        "creamy vanilla and blush pink",
+        "powder blue and cloud white",
+        "warm peach-milk and ivory",
+        "soft lavender-mist and pearl white",
+        "champagne beige and rose-tea",
+        "pure snow white and muted berry"
+      ],
+      "tops": [
+        "a soft fluffy mohair off-shoulder sweater gently revealing one collarbone",
+        "an oversized crisp boyfriend button-up shirt worn loose with rolled cuffs",
+        "a delicate lace-trimmed camisole layered under a sheer knit cardigan",
+        "a sweet square-neck ruched milkmaid top with puff sleeves",
+        "a fitted ribbed sweetheart-neckline knit top",
+        "a silky satin tie-front blouse"
+      ],
+      "layers": [
+        "",
+        "with a fuzzy open-front pastel knit cardigan slipping lightly off one shoulder",
+        "draped with a soft cashmere shawl",
+        "paired with a cropped tweed bolero jacket"
+      ],
+      "bottoms": [
+        "a swaying high-waisted pleated mini skirt",
+        "a tiered airy chiffon sundress skirt with delicate lace hem",
+        "soft high-waisted light-wash denim shorts",
+        "a flowy bias-cut satin midi skirt",
+        "a cute ribbon-laced A-line skirt"
+      ],
+      "acc": [
+        "a dainty pearl choker, satin hair bow, and mini quilted chain bag",
+        "delicate rose-gold heart earrings and a sheer silk ribbon bracelet",
+        "a soft knit scarf and sparkling crystal hairpins",
+        "a delicate collarbone pendant and dainty ankle bracelet"
+      ],
+      "shoes": [
+        "glossy Mary Jane heels with sheer ankle socks",
+        "soft white ribbed knee-high socks and loafers",
+        "delicate strappy ribbon sandals",
+        "suede low-heel ankle boots"
+      ]
+    },
+    "ancient_cn": {
+      "palettes": [
+        "celadon jade and moonlight white",
+        "vermilion red and antique gold",
+        "ink-black and snow-white with silver accents",
+        "lotus pink and pale turquoise",
+        "deep peacock-blue and champagne gold",
+        "plum-crimson and ivory brocade"
+      ],
+      "tops": [
+        "a sheer Song-dynasty silk beizi outer robe embroidered with delicate bamboo motifs over a silk mo-xiong camisole",
+        "an ornate Tang-dynasty chest-high ruqun bodice woven with golden floral brocade",
+        "a tailored Ming-dynasty stand-collar ao jacket with cloud-shaped frog clasps",
+        "a modern fitted Neo-Chinese silk cheongsam top with translucent embroidered sleeves",
+        "a flowing xianxia layered gauze wrap robe with billowing wide sleeves",
+        "a crisp wuxia cross-collar silk tunic cinched tightly with a braided leather-and-silk waist belt"
+      ],
+      "layers": [
+        "with a translucent gold-dusted pibo silk ribbon shawl floating gently around her arms",
+        "draped in a fur-trimmed velvet ceremonial capelet",
+        "with fluttering sheer embroidered outer sleeves catching the breeze",
+        ""
+      ],
+      "bottoms": [
+        "a flowing pleated bai-die long silk skirt",
+        "a lavish gold-woven mamian pleated skirt",
+        "a multi-layered gossamer silk gradient skirt",
+        "a modern slit Neo-Chinese jacquard skirt with tassel sash"
+      ],
+      "acc": [
+        "an intricately carved jade waist pendant, silk tassel knots, and ornate hairpin",
+        "delicate pearl-drop ear ornaments and a painted silk folding fan",
+        "a gilded phoenix hair ornament and jade bangle",
+        "an embroidered silk sachet hanging at the waist"
+      ],
+      "shoes": [
+        "embroidered silk cloud-toe slippers",
+        "refined modern Neo-Chinese satin heels",
+        "sleek dark martial cloth boots with silk wraps"
+      ]
+    },
+    "campus": {
+      "palettes": [
+        "crisp navy and chalk white with crimson ribbon",
+        "burgundy and cream plaid",
+        "forest green and ivory",
+        "charcoal grey and sky blue",
+        "camel brown and classic navy"
+      ],
+      "tops": [
+        "a crisp Japanese sailor blouse with double-striped collar and silk bow tie",
+        "a fitted white Oxford button-up shirt with striped necktie",
+        "a diamond argyle V-neck knit vest layered over a collared blouse",
+        "a cream cable-knit cardigan with embroidered academy crest"
+      ],
+      "layers": [
+        "layered under a tailored gold-buttoned academy blazer",
+        "with a relaxed navy cardigan tied loosely at the waist",
+        ""
+      ],
+      "bottoms": [
+        "a crisp knife-pleated tartan mini skirt",
+        "a classic navy pleated academy skirt",
+        "a vintage corduroy pinafore suspender skirt",
+        "tailored academy plaid midi skirt"
+      ],
+      "acc": [
+        "a leather school satchel and ribbon hair tie",
+        "vintage round glasses and enamel crest pin",
+        "a knit plaid scarf and striped ribbon bow"
+      ],
+      "shoes": [
+        "polished dark brown penny loafers with navy knee-high socks",
+        "classic black Mary Jane shoes with white crew socks",
+        "clean retro leather oxfords"
+      ]
+    },
+    "sweet_cool": {
+      "palettes": [
+        "matte black and metallic silver with neon pink accents",
+        "charcoal grey and icy cyan",
+        "crimson plaid and obsidian black",
+        "chalk white and chrome silver",
+        "espresso brown and acid lime trim"
+      ],
+      "tops": [
+        "a sleek halter-neck cropped knit top with silver O-ring hardware",
+        "a fitted distressed graphic baby tee layered over sheer mesh sleeves",
+        "an asymmetrical off-shoulder zipped rib-knit crop top",
+        "a corset-seamed denim bustier top"
+      ],
+      "layers": [
+        "under a cropped boxy faux-leather moto jacket with silver zippers",
+        "paired with an oversized slouchy bomber jacket worn off-shoulder",
+        "layered with a distressed cropped denim bolero",
+        ""
+      ],
+      "bottoms": [
+        "a micro pleated cargo skirt with dangling silver pocket chains",
+        "baggy low-rise parachute cargo pants with cinched straps",
+        "a layered black tulle mini skirt over biker shorts",
+        "a distressed studded denim mini skirt with wide grommet belt"
+      ],
+      "acc": [
+        "futuristic silver headphones around her neck, stacked chain necklaces, and fingerless lace gloves",
+        "a spiked star choker, chunky silver rings, and a mini crescent shoulder bag",
+        "studded arm warmers and Y2K tinted sunglasses resting on her head"
+      ],
+      "shoes": [
+        "chunky platform combat boots with slouchy knit leg warmers",
+        "buckled Mary Jane platforms",
+        "retro high-top chunky sneakers"
+      ]
+    },
+    "luxury_gown": {
+      "palettes": [
+        "midnight starry navy and silver",
+        "champagne gold and ivory silk",
+        "deep opera crimson velvet and gold",
+        "ethereal pearl white and iridescent opal",
+        "emerald satin and antique gold",
+        "dusty rose-quartz and platinum"
+      ],
+      "tops": [
+        "an off-shoulder sculpted satin corset bodice with delicate crystal beadwork",
+        "a draped Grecian one-shoulder silk evening gown with jeweled brooch",
+        "a sweetheart-neck French lace haute-couture bodice",
+        "a sleek backless liquid-silk halter evening gown"
+      ],
+      "layers": [
+        "paired with a gossamer floor-sweeping starry tulle cape",
+        "draped with a luminous silk-organza shawl",
+        "accented with sheer crystal-dusted opera gloves",
+        ""
+      ],
+      "bottoms": [
+        "a billowing multi-tiered organza and tulle ballgown skirt",
+        "a fluid bias-cut mermaid gown skirt with subtle high side slit",
+        "a shimmering sequined A-line evening skirt trailing delicately"
+      ],
+      "acc": [
+        "sparkling diamond drop earrings, delicate tiara hairpiece, and tennis bracelet",
+        "a sapphire teardrop pendant necklace and pearl hair comb",
+        "intricate filigree gold ear cuffs and satin clutch"
+      ],
+      "shoes": [
+        "crystal-embellished satin stiletto heels",
+        "luminous champagne strappy evening sandals",
+        "pearl-trimmed silk ballet heels"
+      ]
+    },
+    "cyber_tech": {
+      "palettes": [
+        "matte obsidian black and neon cyan",
+        "pearl white, titanium silver and electric blue",
+        "gunmetal grey and hazard amber",
+        "holographic iridescent silver and dark violet"
+      ],
+      "tops": [
+        "a cropped waterproof technical shell jacket with articulated seams and reflective piping",
+        "a streamlined high-neck futuristic bodysuit with subtle luminous circuit seams",
+        "a tactical asymmetric mock-neck knit top with magnetic chest buckles"
+      ],
+      "layers": [
+        "layered under a translucent iridescent holographic PVC rain parka",
+        "fitted with modular utility chest straps and quick-release aluminum buckles",
+        "paired with a sculpted lightweight sci-fi shoulder mantle",
+        ""
+      ],
+      "bottoms": [
+        "multi-pocket articulated techwear cargo pants with hanging woven straps",
+        "a futuristic pleated tactical mini skirt with side utility pouches",
+        "sleek armored compression leggings with glowing trim lines"
+      ],
+      "acc": [
+        "cybernetic visor goggles resting on forehead, fingerless tactical gloves, and glowing wrist interface",
+        "a metallic crossbody sling pack and subtle neon lanyard tags"
+      ],
+      "shoes": [
+        "futuristic lug-sole techwear combat boots",
+        "sleek monochrome cyber high-top sneakers"
+      ]
+    },
+    "fantasy_magic": {
+      "palettes": [
+        "astral indigo, ivory and antique gold",
+        "emerald forest green and warm bronze",
+        "royal white, gold and sapphire blue",
+        "twilight plum and moonlit silver"
+      ],
+      "tops": [
+        "an ornate embroidered starlight mage tunic with scalloped gold trim",
+        "a laced velvet steampunk waistcoat over a billowing ruffled poet blouse",
+        "an aristocratic ceremonial knight bodice with delicate silver shoulder filigree",
+        "an elven botanical-embroidered silk blouse with gossamer flutter sleeves"
+      ],
+      "layers": [
+        "draped in an asymmetric hooded astral cloak fastened with a crescent-moon clasp",
+        "paired with a royal velvet half-capelet and golden aiguillette cords",
+        "accented with floating translucent enchanted ribbons"
+      ],
+      "bottoms": [
+        "a layered asymmetrical pleated skirt edged with constellation embroidery",
+        "a billowing fairy-tale tiered lace petticoat dress",
+        "tailored fantasy riding breeches with ornate waist sash"
+      ],
+      "acc": [
+        "an arcane crystal pendant, leather belt pouches, and delicate filigree hair ornaments",
+        "jeweled compass brooch, fingerless embroidered gloves, and tiny floating charm pins"
+      ],
+      "shoes": [
+        "laced knee-high leather adventurer boots with brass buckles",
+        "ornate gold-trimmed fantasy ankle boots"
+      ]
+    },
+    "office_lady": {
+      "palettes": [
+        "charcoal slate and ivory silk",
+        "camel tan and espresso brown",
+        "midnight navy and pearl white",
+        "crisp black and champagne gold"
+      ],
+      "tops": [
+        "a fluid silk pussy-bow blouse with refined pearl cufflinks",
+        "a sleek square-neck satin shell top",
+        "a fine-gauge cashmere mock-neck sweater",
+        "a crisp tailored French-cuff dress shirt"
+      ],
+      "layers": [
+        "layered under a sharply tailored double-breasted blazer with structured shoulders",
+        "worn under a belted architectural wool long coat",
+        "paired with a sleek tailored sleeveless vest"
+      ],
+      "bottoms": [
+        "a high-waisted tailored pencil skirt with subtle back vent",
+        "flowing pleated wide-leg wool trousers with sleek leather belt",
+        "a refined belted midi wrap skirt"
+      ],
+      "acc": [
+        "minimalist sculptural gold hoop earrings, a sleek leather wristwatch, and structured tote",
+        "delicate silk neck scarf, thin-rimmed glasses, and silver collarbone chain"
+      ],
+      "shoes": [
+        "pointed-toe glossy leather pumps",
+        "sleek minimalist leather ankle boots"
+      ]
+    },
+    "vacation": {
+      "palettes": [
+        "sunlit lemon yellow and crisp white",
+        "ocean turquoise and ivory linen",
+        "coral sunset pink and cream",
+        "sky-blue floral print and natural straw"
+      ],
+      "tops": [
+        "an airy backless floral sundress bodice with tied ribbon shoulder straps",
+        "a breezy unbuttoned translucent white linen beach shirt over a chic coastal halter swimsuit",
+        "a delicate eyelet-lace off-shoulder summer blouse",
+        "a pastel cotton summer yukata patterned with morning glories and gold motifs"
+      ],
+      "layers": [
+        "",
+        "paired with a lightweight crochet knit beach cover-up",
+        "tied with a bright satin obi sash and braided silk cord"
+      ],
+      "bottoms": [
+        "a wind-swept tiered maxi sundress skirt",
+        "flowy high-waisted linen resort shorts",
+        "a breezy slit sarong wrap skirt"
+      ],
+      "acc": [
+        "a wide-brimmed woven straw sun hat with ribbon trailing down her back and shell earrings",
+        "woven raffia beach bag, tinted resort sunglasses, and dainty layered anklets"
+      ],
+      "shoes": [
+        "laced espadrille wedge sandals",
+        "delicate leather flat resort sandals",
+        "traditional wooden geta sandals with patterned straps"
+      ]
+    },
+    "gothic_dark": {
+      "palettes": [
+        "obsidian black and deep blood-crimson",
+        "midnight velvet black and antique silver",
+        "charcoal lace and dusty violet",
+        "ebony satin and tarnished gold"
+      ],
+      "tops": [
+        "an ornate velvet lace-up corset bodice with sheer Victorian high lace collar",
+        "a dramatic ruffled gothic blouse with elongated bell sleeves",
+        "a black jacquard aristocratic tailcoat vest over a crimson jabot collar"
+      ],
+      "layers": [
+        "draped with a velvet-and-lace gothic capelet fastened with an antique silver chain",
+        "layered with sheer black lace fingerless opera sleeves",
+        ""
+      ],
+      "bottoms": [
+        "a sumptuous multi-tiered black Chantilly lace Gothic Lolita skirt",
+        "a sweeping asymmetric tattered chiffon and velvet maxi skirt",
+        "a high-waisted pleated dark tartan skirt adorned with silver cross chains"
+      ],
+      "acc": [
+        "a velvet cross choker, antique silver rings, and a delicate lace headdress ribbon",
+        "ornate gothic cameo brooch and miniature rose corsage"
+      ],
+      "shoes": [
+        "multi-buckle black leather Victorian platform boots with sheer patterned stockings",
+        "laced gothic platform Mary Janes"
+      ]
+    },
+    "sporty": {
+      "palettes": [
+        "crisp white and Wimbledon emerald green",
+        "cobalt blue and chalk white",
+        "soft sakura pink and heather grey",
+        "crimson red, cream and navy varsity"
+      ],
+      "tops": [
+        "a sleek collared polo knit top with contrast stripe trim",
+        "a fitted balletcore wrap athletic crop top with thumbhole sleeves",
+        "a retro varsity bomber jacket worn open over a fitted white tank",
+        "an energetic oversized zip-up track hoodie"
+      ],
+      "layers": [
+        "",
+        "with a lightweight windbreaker shell jacket tied around her waist",
+        "layered with a plush cropped puffer vest"
+      ],
+      "bottoms": [
+        "a crisp high-waisted pleated tennis mini skirt",
+        "sleek flared athletic leggings with contrast piping",
+        "relaxed sporty nylon track shorts"
+      ],
+      "acc": [
+        "a sporty visor cap, terry wristbands, and sleek wireless earbuds",
+        "a retro gym duffel strap and satin ponytail ribbon"
+      ],
+      "shoes": [
+        "clean retro court sneakers with striped athletic crew socks",
+        "sleek modern running sneakers"
+      ]
+    }
+  }
+}

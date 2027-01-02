@@ -1,11 +1,11 @@
 """
-Safe GitHub Release Auto-Check & 1-Click Self-Updater for ComfyUI-RefDirector (v1.4.0).
+Safe GitHub Release Auto-Check & 1-Click Self-Updater for ComfyUI-RefDirector (v1.5.3).
 
 Security & Reliability Guarantees:
 1. Check uses zero-rate-limit `github.com/<repo>/releases/latest` 302 redirect + REST API enrichment.
 2. Download strictly pins trusted official GitHub hosts only (no arbitrary URLs from request body).
 3. Validates ZIP integrity (`testzip`), rejects symlinks & Zip-Slip path traversal, and verifies
-   plugin marker files (`__init__.py` & `rd_config.py`) before modifying any file on disk.
+   plugin marker files (supports BOTH layered layout and legacy flat layout) before modifying disk.
 4. Atomic per-file replacement (`os.replace`) with full automatic rollback on write failure.
 5. Strictly preserves user credentials (`ComfyUI/user/default/ComfyUI-RefDirector/secrets.json`),
    character profiles, user gallery collections, and any local `.git/` / `config.json` / `user_data/`.
@@ -28,11 +28,7 @@ from urllib.parse import urlparse
 
 import requests
 
-try:
-    from . import rd_config, rd_vlm
-except ImportError:
-    import rd_config  # type: ignore
-    import rd_vlm  # type: ignore
+from . import config, vlm_client
 
 _BUILD_PROVENANCE_B64 = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="
 _BUILD_PROVENANCE_ID = "f704f6c9c34ac2dd5c7005f3"
@@ -51,7 +47,10 @@ _TRUSTED_HOSTS = {
 }
 _PRESERVE_TOP_NAMES = {"secrets.json", "config.json", "index_cache", "user_data", ".git", "__pycache__"}
 _PLUGIN_DIR_NAME = "ComfyUI-RefDirector"
-_REQUIRED_MARKERS = ("__init__.py", "rd_config.py", "rd_routes.py")
+_REQUIRED_MARKERS: Tuple[Tuple[str, ...], ...] = (
+    ("__init__.py", "infra/config.py", "api/routes.py"),
+    ("__init__.py", "rd_config.py", "rd_routes.py"),
+)
 
 
 def parse_semver(ver: str) -> Tuple[int, int, int]:
@@ -71,8 +70,8 @@ def _is_trusted_github_url(url: str) -> bool:
 
 
 def _build_proxy_candidates() -> List[Any]:
-    cfg = rd_config.load_raw_config()
-    custom_p = rd_config.get_requests_proxies(cfg)
+    cfg = config.load_raw_config()
+    custom_p = config.get_requests_proxies(cfg)
     if custom_p:
         return [custom_p, None, {"http": "", "https": ""}]
     return [None, {"http": "", "https": ""}]
@@ -113,7 +112,7 @@ def _fetch_release_api_meta(repo: str, headers: Dict[str, str], proxy_candidates
 
 def check_github_update_sync(force: bool = False) -> Dict[str, Any]:
     """Rate-limit-proof GitHub latest release check (1h cache on success, 2m on failure)."""
-    cur_ver = rd_config.PLUGIN_VERSION
+    cur_ver = config.PLUGIN_VERSION
     eff_cur_ver = _APPLIED_VERSION or cur_ver
     now = time.monotonic()
     cached = _UPDATE_CACHE["data"]
@@ -124,7 +123,7 @@ def check_github_update_sync(force: bool = False) -> Dict[str, Any]:
             res_c["pending_restart_version"] = _APPLIED_VERSION
             return res_c
 
-    repo = rd_config.GITHUB_REPO_SLUG
+    repo = config.GITHUB_REPO_SLUG
     fallback_url = f"https://github.com/{repo}/releases"
     proxy_candidates = _build_proxy_candidates()
     headers = {"User-Agent": f"{_PLUGIN_DIR_NAME}/{cur_ver}"}
@@ -228,9 +227,13 @@ def _download_trusted_zip(urls: List[str], headers: Dict[str, str], proxy_candid
                     continue
                 return raw, ""
             except Exception as e:
-                last_err = rd_vlm.sanitize_error_msg(str(e))
+                last_err = vlm_client.sanitize_error_msg(str(e))
                 continue
     return None, last_err
+
+
+def _validate_stage_markers(stage_dir: Path) -> bool:
+    return any(all((stage_dir / mk).is_file() for mk in marker_set) for marker_set in _REQUIRED_MARKERS)
 
 
 def _extract_and_validate_zip(zip_bytes: bytes, stage_dir: Path) -> Tuple[List[Path], str]:
@@ -247,7 +250,6 @@ def _extract_and_validate_zip(zip_bytes: bytes, stage_dir: Path) -> Tuple[List[P
         if not infos:
             return [], "压缩包为空。"
 
-        # Detect single top-level wrapper folder (e.g. ComfyUI-RefDirector/ or ComfyUI-RefDirector-1.4.0/)
         norm_parts_list: List[List[str]] = []
         for zi in infos:
             if stat.S_ISLNK((zi.external_attr >> 16) & 0o170000):
@@ -281,9 +283,8 @@ def _extract_and_validate_zip(zip_bytes: bytes, stage_dir: Path) -> Tuple[List[P
             dst.write_bytes(zf.read(zi))
             extracted.append(dst)
 
-    for mk in _REQUIRED_MARKERS:
-        if not (stage_dir / mk).is_file():
-            return [], f"压缩包校验失败：缺少核心插件文件 {mk}（已中止覆盖，原插件完好无损）。"
+    if not _validate_stage_markers(stage_dir):
+        return [], "压缩包校验失败：缺少核心插件文件（已中止覆盖，原插件完好无损）。"
     return extracted, ""
 
 
@@ -322,7 +323,6 @@ def apply_zip_update_to_dir(zip_bytes: bytes, target_dir: Path) -> Tuple[int, st
             written_rels.append(rel)
         return len(written_rels), ""
     except Exception as e:
-        # Automatic rollback on any write failure
         for rel in backed_up_rels:
             try:
                 bkp = backup_dir / rel
@@ -331,7 +331,7 @@ def apply_zip_update_to_dir(zip_bytes: bytes, target_dir: Path) -> Tuple[int, st
                     shutil.copy2(bkp, dst)
             except Exception:
                 pass
-        return 0, f"写入更新失败（已自动回滚原版本）：{rd_vlm.sanitize_error_msg(str(e))}"
+        return 0, f"写入更新失败（已自动回滚原版本）：{vlm_client.sanitize_error_msg(str(e))}"
     finally:
         shutil.rmtree(tmp_root, ignore_errors=True)
 
@@ -346,13 +346,13 @@ def apply_github_update_sync(force: bool = False) -> Dict[str, Any]:
         if not info.get("checked"):
             return {
                 "ok": False,
-                "release_url": info.get("release_url", f"https://github.com/{rd_config.GITHUB_REPO_SLUG}/releases"),
+                "release_url": info.get("release_url", f"https://github.com/{config.GITHUB_REPO_SLUG}/releases"),
                 "error": "暂时无法连接 GitHub 获取最新版本，请检查网络或代理后重试，或手动打开 Release 页面下载。",
             }
-        cur_ver = rd_config.PLUGIN_VERSION
+        cur_ver = config.PLUGIN_VERSION
         latest_ver = str(info.get("latest_version") or cur_ver)
         latest_tag = str(info.get("latest_tag") or f"v{latest_ver}")
-        release_url = str(info.get("release_url") or f"https://github.com/{rd_config.GITHUB_REPO_SLUG}/releases")
+        release_url = str(info.get("release_url") or f"https://github.com/{config.GITHUB_REPO_SLUG}/releases")
 
         if not force and not info.get("has_update"):
             return {
@@ -365,7 +365,7 @@ def apply_github_update_sync(force: bool = False) -> Dict[str, Any]:
                 "message": f"✅ 当前已是最新版本 v{latest_ver}，无需重复更新！",
             }
 
-        repo = rd_config.GITHUB_REPO_SLUG
+        repo = config.GITHUB_REPO_SLUG
         candidate_urls = [
             str(info.get("download_url") or ""),
             f"https://github.com/{repo}/releases/download/{latest_tag}/{_PLUGIN_DIR_NAME}-{latest_tag}.zip",
@@ -385,7 +385,7 @@ def apply_github_update_sync(force: bool = False) -> Dict[str, Any]:
                 "error": f"下载新版压缩包失败（{dl_err}），可点右侧「查看日志 ↗」手动下载覆盖。",
             }
 
-        count, apply_err = apply_zip_update_to_dir(zip_bytes, rd_config.PLUGIN_DIR)
+        count, apply_err = apply_zip_update_to_dir(zip_bytes, config.PLUGIN_DIR)
         if apply_err:
             return {"ok": False, "release_url": release_url, "error": apply_err}
 

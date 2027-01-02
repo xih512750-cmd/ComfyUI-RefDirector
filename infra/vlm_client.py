@@ -1,6 +1,6 @@
 """
 Lightweight Standalone Multimodal VLM Client, Token Tracker & Civitai LoRA Helper
-for ComfyUI-RefDirector (v1.0.0).
+for ComfyUI-RefDirector (v1.5.3).
 
 Zero local PyTorch vision weights / 0 VRAM:
   - OpenAI-compatible Chat Completions (DeepSeek, Gemini, DSH, SiliconFlow, Zhipu, LM Studio, custom)
@@ -16,7 +16,6 @@ import base64
 import contextvars
 import io
 import json
-import os
 import re
 import threading
 import time
@@ -27,10 +26,7 @@ from typing import Any, Dict, List, Optional, Sequence, Tuple
 import requests
 from PIL import Image, ImageOps
 
-try:
-    from . import rd_config
-except ImportError:
-    import rd_config  # type: ignore
+from . import config
 
 _BUILD_PROVENANCE_B64 = "5oqW6Z+zIMK3IOats+ats+W/teefpemfsyB8IENvbWZ5VUktUmVmRGlyZWN0b3IgfCDku4XkvpvlrabkuaDkuqTmtYHvvIzovazovb3or7fms6jmmI7lh7rlpIQ="
 _BUILD_PROVENANCE_ID = "f704f6c9c34ac2dd5c7005f3"
@@ -145,7 +141,7 @@ def _is_localhost_url(url: str) -> bool:
 def _build_proxy_candidates(url: str, cfg: Dict[str, Any]) -> List[Optional[Dict[str, str]]]:
     if _is_localhost_url(url):
         return [{"http": "", "https": ""}]
-    custom_p = rd_config.get_requests_proxies(cfg)
+    custom_p = config.get_requests_proxies(cfg)
     if custom_p:
         return [{"http": "", "https": ""}, custom_p] if _is_cn_direct_host(url) else [custom_p, {"http": "", "https": ""}]
     if _is_cn_direct_host(url):
@@ -189,7 +185,7 @@ def call_vlm_with_images(
     image_max_side: int = 1024,
     image_quality: int = 86,
 ) -> str:
-    pid, pdict, cfg = rd_config.get_active_provider_config(provider_override)
+    pid, pdict, cfg = config.get_active_provider_config(provider_override)
     if isinstance(override_config, dict):
         for k in ("protocol", "api_base", "model"):
             if str(override_config.get(k) or "").strip():
@@ -217,7 +213,7 @@ def call_vlm_with_images(
 
     is_local = _is_localhost_url(api_base)
     is_cn_dom = _is_cn_direct_host(api_base)
-    explicit_proxy = rd_config.get_requests_proxies(cfg)
+    explicit_proxy = config.get_requests_proxies(cfg)
     req_timeout = (15, max(25, int(timeout)))
 
     def _post_with_retry(target_url: str, body: Dict[str, Any], hdrs: Dict[str, str]) -> requests.Response:
@@ -286,7 +282,6 @@ def call_vlm_with_images(
     is_deepseek = ("deepseek" in low_model) or ("deepseek.com" in low_base)
     is_gemini = ("gemini" in low_model) or ("generativelanguage.googleapis.com" in low_base)
 
-    # Allocate generous max_tokens when thinking is enabled so reasoning tokens never starve final JSON content!
     eff_temp = float(temperature) if temperature is not None else 0.55
     eff_temp = max(0.0, min(1.3, eff_temp))
     if is_deepseek:
@@ -336,7 +331,6 @@ def call_vlm_with_images(
         raise RuntimeError(f"HTTP {resp.status_code}: {sanitize_error_msg(resp.text[:320])}")
 
     txt, reasoning = _extract_choice_text(resp.json())
-    # If thinking budget starved visible content, automatically retry ONCE with thinking disabled so user never gets empty output!
     if not txt and (is_deepseek or is_gemini) and eff_tm != "disabled":
         p_fast = {
             "model": model,
@@ -409,8 +403,8 @@ def search_civitai_models(
     q = str(query or "").strip()
     if not q:
         return []
-    cfg = rd_config.load_raw_config()
-    base_spec = rd_config.resolve_base_model_spec(base_model, custom_base_model)
+    cfg = config.load_raw_config()
+    base_spec = config.resolve_base_model_spec(base_model, custom_base_model)
     civ_bases = list(base_spec.get("civitai_bases") or [])
     headers = {"User-Agent": _HTTP_UA}
     civ_key = str(cfg.get("civitai_api_key") or "").strip()
@@ -495,7 +489,7 @@ def find_missing_lora_on_civitai(
         clean_q = re.sub(r"[^\w\s\-]+", " ", display_name).strip()
     if not clean_q:
         clean_q = stem
-    base_spec = rd_config.resolve_base_model_spec(base_model, custom_base_model)
+    base_spec = config.resolve_base_model_spec(base_model, custom_base_model)
     results = search_civitai_models(clean_q, base_model=base_model, custom_base_model=custom_base_model, limit=4, strict_base=True)
     return {
         "ok": True,
@@ -538,7 +532,7 @@ def download_and_install_civitai_lora(
     if parsed.scheme != "https" or not any(host == h or host.endswith("." + h) for h in _ALLOWED_DOWNLOAD_HOSTS):
         return {"ok": False, "error": f"安全拦截：不允许从非白名单域名下载 ({host or 'unknown'})。"}
 
-    comfy_root = rd_config._find_comfy_root()
+    comfy_root = config._find_comfy_root()
     if comfy_root is None:
         return {"ok": False, "error": "未能定位 ComfyUI 根目录，无法自动写入 models/loras/。"}
     loras_root = (comfy_root / "models" / "loras").resolve()
@@ -559,7 +553,7 @@ def download_and_install_civitai_lora(
     key = str(version_id or safe_fn)
     _set_dl_progress(key, {"status": "downloading", "percent": 1, "filename": safe_fn})
 
-    cfg = rd_config.load_raw_config()
+    cfg = config.load_raw_config()
     headers = {"User-Agent": _HTTP_UA}
     civ_key = str(cfg.get("civitai_api_key") or "").strip()
     if civ_key:
@@ -601,7 +595,6 @@ def download_and_install_civitai_lora(
             raise RuntimeError("下载文件过小，非有效 safetensors 权重")
         tmp_path.replace(dest_path)
 
-        # Save sidecar .civitai.info
         info_path = dest_path.with_suffix(".civitai.info")
         info_obj = {
             "id": version_id,

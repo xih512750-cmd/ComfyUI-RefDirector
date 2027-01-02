@@ -5,6 +5,17 @@
 
 # 📋 更新日志（Changelog）
 
+## v1.6.0（2027-01-02）— 全栈 4 层单向架构解耦 + 136 角色/45 穿搭数据 JSON 外置（零循环依赖 · 100% 无缝兼容）
+- **🏗️ 后端 Python 4 层彻底解耦（严格单向依赖：`api → services → domain → infra`）**：
+  - **静态数据与逻辑彻底分离（`assets/data/`）**：将原 `rd_characters.py` 中硬编码的 **136 位双档内置角色**与原 `rd_outfits.py` 中的 **45 套精选穿搭 / 13 氛围主题 / 12 织造词池**无损抽离至 `assets/data/builtin_characters.json` 与 `assets/data/outfit_presets.json`；
+  - **`infra/`（基础设施层）**：`config.py`、`vlm_client.py`、`lora_meta.py`、`updater.py`（彻底解除 `rd_routes ↔ rd_updater` 循环依赖，兼容新旧结构 ZIP 升级）；
+  - **`domain/`（纯业务层，零 HTTP / ComfyUI 依赖）**：`character_catalog.py`、`lora_audit.py`、`prompt_templates.py`、`creative_sampler.py`、`prompt_postprocess.py`、`outfit_rules.py`；
+  - **`services/`（应用编排层）**：`director_service.py`（拆解原 905 行巨型 `generate_director_prompt` 为清晰管线阶段）、`character_service.py`、`gallery_service.py`、`outfit_service.py`；
+  - **`api/`（薄接口适配层）**：`routes.py` 完整保留全部 33 条 `/refdirector/*` 路由契约；同时保留极薄 `rd_config.py` / `rd_routes.py` 兼容桥接壳，确保 `v1.4.x` / `v1.5.x` 老用户点击 **「⬇️ 一键更新」** 丝滑无阻升级至 `v1.6.0`。
+- **🧩 前端 JS 27 模块纯 ESM 重构（`web/js/`）**：
+  - 主入口 `refdirector_sidebar.js` 由 **3,196 行瘦身至 94 行（-97.1%）**，唯一调用 `app.registerExtension(...)`；
+  - 画布层拆为 `core/canvas/{graph_nodes,lora_io,prompt_io,resolution_seed,history,index}.js`，大屏画廊弹窗（原 2,914 行）拆为 `modal/` 下 6 个独立子模块，侧栏拆为 `components/` 下 11 个按步骤划分的高内聚模块；并顺手修复大屏画廊送入导演台时保留原装开关字段对齐细节。
+
 ## v1.5.3（2027-01-01）— 大屏画廊同 LoRA 配方自动合并 + 参考图折叠合集浏览 · 修复画廊缩略图路径
 - **📚 同 LoRA 配方自动合并与可折叠参考图浏览（`web/js/rd_gallery_modal.js`）**：
   - **94 张画廊卡片清爽聚合**：默认按「完全一致的风格 LoRA 组合」自动将 94 套参考图合并为 **52 组**（含 **15 组共 57 张同 LoRA 可折叠合集** + 37 张独立配方卡），不删任何原始卡片，**🎲 抽卡**、**🔁 轮跑** 与个人收藏 **⭐ 我的收藏** 100% 完整保留；
